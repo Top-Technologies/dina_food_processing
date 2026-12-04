@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <div t-name="dina_quality.LabSpreadsheetAction" class="o_action">
+        <SpreadsheetNavbar t-props="navbarProps">
+            <t t-set-slot="navbar-additional-actions">
+                <button
+                    t-if="data.inspection_id"
+                    class="btn btn-primary mx-1 py-0 px-1"
+                    t-on-click="saveToInspection"
+                    data-hotkey="s"
+                >
+                    Save &amp; Submit to Inspection
+                </button>
+            </t>
+        </SpreadsheetNavbar>
+        <SpreadsheetComponent model="model"/>
+    </div>
+</templates>

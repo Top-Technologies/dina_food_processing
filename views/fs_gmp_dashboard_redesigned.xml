@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dina_fs_gmp_dashboard_form_redesigned" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.gmp.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form string="GMP, Hygiene &amp; Sanitation Inspection" class="o_dina_qc">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_reinspections" type="object" class="oe_stat_button" icon="fa-refresh" invisible="reinspection_count == 0 and parent_id == False">
+                            <field name="reinspection_count" widget="statinfo" string="Re-Inspections"/>
+                        </button>
+                    </div>
+                    <!-- Header with DINA Brand and Meta Cards -->
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta">
+                                <span>Inspection No.</span>
+                                <field name="name" nolabel="1" class="dina_bigname"/>
+                            </div>
+                            <div class="dina_meta">
+                                <span>Date &amp; Time</span>
+                                <field name="inspection_datetime" nolabel="1"/>
+                            </div>
+                            <div class="dina_meta" invisible="round_number &lt;= 1">
+                                <span>Round</span>
+                                <field name="round_number" nolabel="1" widget="badge" decoration-warning="round_number &gt; 1"/>
+                            </div>
+                            <div class="dina_meta">
+                                <span>Status</span>
+                                <field name="state" nolabel="1" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="dina_title">
+                        <h1>GMP, Hygiene &amp; Sanitation</h1>
+                        <h3>Facility Hygiene &amp; Good Manufacturing Practice Audit</h3>
+                    </div>
+
+                    <!-- Hidden fields -->
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="parent_id" invisible="1"/>
+                    <field name="has_unresolved_fails" invisible="1"/>
+
+                    <!-- Section A: Inspection & Facility Details -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-file-text-o"/> A. Inspection &amp; Facility Details
+                        </div>
+                        <div class="dina_body">
+                            <div class="dina_grid6">
+                                <div class="dina_cell">
+                                    <label for="warehouse_id" string="Factory / Facility *"/>
+                                    <field name="warehouse_id" nolabel="1" placeholder="Select facility" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="area_id" string="Area / Department *"/>
+                                    <field name="area_id" nolabel="1" placeholder="Select area" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="line_id" string="Production Line"/>
+                                    <field name="line_id" nolabel="1" placeholder="Select line" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="shift" string="Shift *"/>
+                                    <field name="shift" nolabel="1" placeholder="Select shift" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="inspector_id" string="Inspector / Checked By *"/>
+                                    <field name="inspector_id" nolabel="1" placeholder="Select inspector" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="check_type_id" string="Audit Scope / Focus"/>
+                                    <field name="check_type_id" nolabel="1" placeholder="All 9 Check Types (Full GMP Audit)" domain="[('category', '=', 'gmp'), ('is_category', '=', False)]" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="dina_grid6" style="margin-top: 10px;">
+                                <div class="dina_cell">
+                                    <label for="production_id" string="Production Order (MO)"/>
+                                    <field name="production_id" nolabel="1" placeholder="Select MO (optional)" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="product_id" string="Product / Material"/>
+                                    <field name="product_id" nolabel="1" placeholder="Product" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="lot_id" string="Batch / Lot"/>
+                                    <field name="lot_id" nolabel="1" placeholder="Lot No." options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: GMP Checklist Inspection -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-check-square-o"/> B. GMP &amp; Sanitation Checklist Verification
+                        </div>
+                        <div class="dina_body">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom" class="dina_table" default_order="sequence, id">
+                                    <control>
+                                        <create string="Add Checklist Item"/>
+                                    </control>
+                                    <field name="sequence" string="#" width="40px"/>
+                                    <field name="check_type_id" string="Check Type" width="18%" readonly="1" options="{'no_open': True}"/>
+                                    <field name="name" string="Checklist Item" width="22%"/>
+                                    <field name="requirement" string="Requirement / Standard" width="26%"/>
+                                    <field name="frequency" string="Frequency" width="10%"/>
+                                    <field name="result" string="Conformity" width="170px" widget="dina_result_radio"/>
+                                    <field name="remarks" string="Remarks" width="16%" placeholder="Remarks / observations"/>
+                                    <field name="area" optional="hide"/>
+                                    <field name="equipment_id" optional="hide"/>
+                                    <field name="checked_by_id" optional="hide"/>
+                                    <field name="verified_by_id" optional="hide"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Non-Conformance & Corrective Action -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-exclamation-triangle"/> C. Non-Conformance &amp; Corrective Action (If Any)
+                        </div>
+                        <div class="dina_body">
+                            <field name="fail_line_ids" nolabel="1" context="{'default_result': 'fail'}">
+                                <list editable="bottom" class="dina_table">
+                                    <control>
+                                        <create string="Add Non-Conformity"/>
+                                    </control>
+                                    <field name="result" column_invisible="1"/>
+                                    <field name="inspection_datetime" string="Date" width="8%"/>
+                                    <field name="check_type_id" string="Check Type" width="12%"/>
+                                    <field name="name" string="Checklist Item / Issue" width="15%" required="1"/>
+                                    <field name="area" string="Area / Location" width="10%"/>
+                                    <field name="requirement" string="Non-Conformity Description" width="15%"/>
+                                    <field name="immediate_action" string="Immediate Action" width="12%"/>
+                                    <field name="corrective_action" string="Corrective Action" width="12%"/>
+                                    <field name="responsible_id" string="Responsible" width="10%"/>
+                                    <field name="due_date" string="Due Date" width="8%"/>
+                                    <field name="nc_status" string="Status" width="8%" widget="badge" decoration-warning="nc_status in ('not_started', 'in_progress')" decoration-success="nc_status == 'completed'"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Section D: Final Quality Decision & Sign-off -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-check-square-o"/> D. Final Food Safety Decision &amp; Verification
+                        </div>
+                        <div class="dina_body">
+                            <div class="dina_cell dina_decision" style="margin-bottom: 10px;">
+                                <label for="decision" string="Overall GMP Decision *"/>
+                                <field name="decision" nolabel="1" required="1" widget="radio" options="{'horizontal': true}"/>
+                            </div>
+                            <div class="dina_cell" style="margin-bottom: 10px;">
+                                <label for="decision_reason" string="Decision Comments / Reason (if Hold or Reject)"/>
+                                <field name="decision_reason" nolabel="1" placeholder="Enter comments or justification..."/>
+                            </div>
+                            <div class="dina_grid4">
+                                <div class="dina_cell">
+                                    <label for="inspector_id" string="Audited By *"/>
+                                    <field name="inspector_id" nolabel="1" required="1" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="inspection_datetime" string="Audit Date &amp; Time"/>
+                                    <field name="inspection_datetime" nolabel="1" readonly="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="verifier_id" string="Authorized / Verified By"/>
+                                    <field name="verifier_id" nolabel="1" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="verification_datetime" string="Verification Date &amp; Time"/>
+                                    <field name="verification_datetime" nolabel="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action Buttons -->
+                    <div class="dina_footer">
+                        <button name="action_draft" type="object" string="Cancel" icon="fa-arrow-left" class="btn_dina_cancel"/>
+                        <span class="dina_spacer"/>
+                        <button name="action_trigger_reinspection" type="object" string="Create Re-Inspection" icon="fa-refresh" class="btn_dina_draft" invisible="state != 'done' or not has_unresolved_fails"/>
+                        <button name="action_draft" type="object" string="Reset to Draft" icon="fa-undo" class="btn_dina_draft" invisible="state == 'draft'"/>
+                        <button name="action_save_draft" type="object" string="Save Draft" icon="fa-floppy-o" class="btn_dina_draft" invisible="state == 'done'"/>
+                        <button name="action_submit" type="object" string="Submit Inspection" icon="fa-check" class="btn_dina_submit" invisible="state == 'done'"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

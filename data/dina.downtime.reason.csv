@@ -1,0 +1,25 @@
+id,name,parent_id/id,planned,equipment_related
+dt_mechanical,Mechanical Failure,,False,True
+dt_mechanical_bearing,Bearing failure,dt_mechanical,False,True
+dt_electrical,Electrical Failure,,False,True
+dt_electrical_panel,Panel fault,dt_electrical,False,True
+dt_planned_maint,Planned Maintenance,,True,True
+dt_planned_service,Scheduled service,dt_planned_maint,True,True
+dt_raw,Raw Material Shortage,,False,False
+dt_raw_late,Late delivery,dt_raw,False,False
+dt_pack,Packaging Material Shortage,,False,False
+dt_pack_film,Film shortage,dt_pack,False,False
+dt_labour,Labour Shortage,,False,False
+dt_labour_absent,Absence,dt_labour,False,False
+dt_quality,Quality Issue,,False,False
+dt_quality_hold,QC hold,dt_quality,False,False
+dt_nosales,No Sales Order / Production Demand,,False,False
+dt_nosales_plan,No plan,dt_nosales,False,False
+dt_power,Power Failure,,False,False
+dt_power_out,Outage,dt_power,False,False
+dt_change,Changeover,,False,False
+dt_change_product,Product changeover,dt_change,False,False
+dt_clean,Cleaning & Sanitation,,True,False
+dt_clean_shift,End-of-shift cleaning,dt_clean,True,False
+dt_other,Others,,False,False
+dt_other_misc,Other,dt_other,False,False

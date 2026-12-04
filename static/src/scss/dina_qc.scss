@@ -1,0 +1,1320 @@
+$g: #0b6b3a; // Dina green
+$g2: #e8f4ec; // light green
+$o: #f28a1e; // Dina orange
+$line: #d5e3d9;
+
+.o_dina_qc {
+  background: #f7faf6 url('/dina_food_processing/static/description/logo.png') no-repeat -9999px;
+
+  &.o_form_view .o_form_sheet_bg {
+    background: #f7faf6;
+    padding: 0;
+  }
+
+  .o_form_sheet {
+    max-width: 100% !important;
+    width: 100%;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    padding: 14px 22px;
+  }
+
+  // ---------- header ----------
+  .dina_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .dina_brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    img {
+      height: 56px;
+    }
+
+    .dina_tag {
+      border-left: 1px solid #b9c9bd;
+      padding-left: 14px;
+      color: $g;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+  }
+
+  .dina_meta_cards {
+    display: flex;
+    gap: 10px;
+  }
+
+  .dina_meta {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
+    padding: 6px 14px;
+    min-width: 150px;
+
+    span {
+      display: block;
+      font-size: 11px;
+      color: $g;
+      font-weight: 600;
+    }
+
+    .o_field_widget {
+      font-weight: 700;
+      color: #123;
+    }
+
+    .dina_bigname {
+      font-size: 16px;
+    }
+  }
+
+  .dina_title {
+    margin: 6px 0 12px;
+
+    h1 {
+      color: $g;
+      font-weight: 800;
+      font-size: 26px;
+      margin: 0;
+    }
+
+    h3 {
+      color: $o;
+      font-size: 15px;
+      font-weight: 500;
+      margin: 2px 0 0;
+    }
+  }
+
+  // ---------- section cards ----------
+  .dina_card {
+    background: #fff;
+    border: 1px solid $line;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+  }
+
+  .dina_section {
+    background: $g;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .3px;
+    text-transform: uppercase;
+    padding: 7px 14px;
+
+    i {
+      margin-right: 8px;
+    }
+  }
+
+  .dina_body {
+    padding: 10px 12px;
+  }
+
+  .dina_two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+
+    @media (max-width: 992px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dina_stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // ---------- grid of labelled cells ----------
+  .dina_grid6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px 14px;
+
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .dina_grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px 14px;
+  }
+
+  .dina_grid_g {
+    display: grid;
+    grid-template-columns: 1.3fr 1.4fr 1fr 1fr;
+    gap: 8px 14px;
+  }
+
+  .dina_cell {
+    display: flex;
+    flex-direction: column;
+
+    >label,
+    >.o_form_label,
+    label:not(.form-check-label):not(.o_radio_label),
+    .o_form_label:not(.form-check-label):not(.o_radio_label) {
+      display: block !important;
+      border: none !important;
+      background: transparent !important;
+      padding: 0 0 4px 0 !important;
+      margin: 0 !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      color: $g !important;
+      text-align: left !important;
+      box-shadow: none !important;
+      min-height: auto !important;
+      outline: none !important;
+    }
+
+    .o_field_widget {
+      width: 100%;
+    }
+
+    .o_input,
+    input:not([type="radio"]):not([type="checkbox"]),
+    select {
+      border: 1px solid #c9d8cd !important;
+      border-radius: 5px;
+      padding: 4px 8px;
+      background: #fff;
+      min-height: 30px;
+      font-size: 13px;
+    }
+
+    .o_required_modifier .o_input,
+    .o_required_modifier input:not([type="radio"]):not([type="checkbox"]) {
+      border-color: #c9d8cd;
+    }
+  }
+
+  .dina_cell label[for]::after {
+    content: '';
+  }
+
+  // Field labels inside radio wraps must remain normal clean labels, never button pills
+  .dina_toggle>label,
+  .dina_decision>label,
+  .dina_severity_wrap>label,
+  .dina_verification_wrap>label,
+  .dina_status_wrap>label,
+  .dina_toggle>.o_form_label,
+  .dina_decision>.o_form_label,
+  .dina_severity_wrap>.o_form_label,
+  .dina_verification_wrap>.o_form_label,
+  .dina_status_wrap>.o_form_label {
+    display: block !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 0 4px 0 !important;
+    margin: 0 !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: $g !important;
+    box-shadow: none !important;
+    outline: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  // ---------- Horizontal Radio Button Groups (Toggle, Severity, Verification, Status, Decision) ----------
+  .dina_toggle .o_field_radio,
+  .dina_decision .o_field_radio,
+  .dina_severity_wrap .o_field_radio,
+  .dina_verification_wrap .o_field_radio,
+  .dina_status_wrap .o_field_radio {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+    align-items: center !important;
+
+    .o_radio_item,
+    .form-check {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      position: relative !important;
+      display: flex !important;
+
+      .o_radio_input,
+      .form-check-input {
+        position: absolute !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        margin: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+      }
+
+      label,
+      .form-check-label {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 32px !important;
+        border: 1.5px solid #c9d8cd !important;
+        border-radius: 6px !important;
+        padding: 4px 6px !important;
+        background: #fff !important;
+        cursor: pointer !important;
+        font-weight: 600 !important;
+        font-size: 11.5px !important;
+        color: #333 !important;
+        margin: 0 !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+        transition: all 0.2s ease !important;
+        box-sizing: border-box !important;
+      }
+    }
+  }
+
+  // Generic Toggle active state
+  .dina_toggle .o_field_radio {
+
+    .o_radio_input:checked+label,
+    .form-check-input:checked+.form-check-label,
+    .form-check:has(input:checked) label,
+    .form-check:has(input:checked) .form-check-label {
+      background: $o !important;
+      color: #fff !important;
+      border-color: $o !important;
+    }
+  }
+
+  // Decision radio (Accept, Hold, Reject) / (Continue, Hold, Stop)
+  .dina_decision {
+    >label,
+    >.o_form_label {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.5px !important;
+      color: $g !important;
+      margin-bottom: 6px !important;
+    }
+  }
+
+  .dina_decision .o_field_radio {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+
+    .o_radio_item,
+    .form-check {
+      flex: 1 1 130px !important;
+      min-width: 120px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      label,
+      .form-check-label {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-height: 38px !important;
+        border-radius: 8px !important;
+        padding: 6px 14px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.2px !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+        cursor: pointer !important;
+        box-sizing: border-box !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+    }
+
+    // Option 1: Continue Production / Accept / Release (Green)
+    .o_radio_item:nth-child(1),
+    .form-check:nth-child(1) {
+      label,
+      .form-check-label {
+        border: 2px solid #81c784 !important;
+        color: #1b7a38 !important;
+        background: #f4faf5 !important;
+
+        &:hover {
+          background: #e8f5ec !important;
+          border-color: #4caf50 !important;
+        }
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #2ea44f !important;
+        border-color: #2ea44f !important;
+        color: #ffffff !important;
+        box-shadow: 0 3px 8px rgba(46, 164, 79, 0.35) !important;
+      }
+    }
+
+    // Option 2: Hold Production / Hold (Orange / Amber)
+    .o_radio_item:nth-child(2),
+    .form-check:nth-child(2) {
+      label,
+      .form-check-label {
+        border: 2px solid #ffb74d !important;
+        color: #b45309 !important;
+        background: #fffbf2 !important;
+
+        &:hover {
+          background: #fef3c7 !important;
+          border-color: #f59e0b !important;
+        }
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #f59e0b !important;
+        border-color: #d97706 !important;
+        color: #ffffff !important;
+        box-shadow: 0 3px 8px rgba(245, 158, 11, 0.35) !important;
+      }
+    }
+
+    // Option 3: Stop & Correct / Reject (Red)
+    .o_radio_item:nth-child(3),
+    .form-check:nth-child(3) {
+      label,
+      .form-check-label {
+        border: 2px solid #e57373 !important;
+        color: #b91c1c !important;
+        background: #fdf3f3 !important;
+
+        &:hover {
+          background: #fee2e2 !important;
+          border-color: #ef4444 !important;
+        }
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #dc2626 !important;
+        border-color: #b91c1c !important;
+        color: #ffffff !important;
+        box-shadow: 0 3px 8px rgba(220, 38, 38, 0.35) !important;
+      }
+    }
+  }
+
+  // Severity buttons: High (red), Medium (orange), Low (green)
+  .dina_severity_wrap .o_field_radio {
+
+    .o_radio_item:nth-child(1),
+    .form-check:nth-child(1) {
+
+      label,
+      .form-check-label {
+        border-color: #ef9a9a !important;
+        color: #c62828 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #ffebee !important;
+        border-color: #d32f2f !important;
+        color: #c62828 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(2),
+    .form-check:nth-child(2) {
+
+      label,
+      .form-check-label {
+        border-color: #ffcc80 !important;
+        color: #e65100 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #f57c00 !important;
+        border-color: #f57c00 !important;
+        color: #fff !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(3),
+    .form-check:nth-child(3) {
+
+      label,
+      .form-check-label {
+        border-color: #a5d6a7 !important;
+        color: #2e7d32 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #e8f5e9 !important;
+        border-color: #388e3c !important;
+        color: #2e7d32 !important;
+        font-weight: 700 !important;
+      }
+    }
+  }
+
+  // Verification result: Effective (green), Partially Effective (orange), Not Effective (red)
+  .dina_verification_wrap .o_field_radio {
+
+    .o_radio_item:nth-child(1),
+    .form-check:nth-child(1) {
+
+      label,
+      .form-check-label {
+        border-color: #a5d6a7 !important;
+        color: #2e7d32 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #e8f5e9 !important;
+        border-color: #388e3c !important;
+        color: #2e7d32 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(2),
+    .form-check:nth-child(2) {
+
+      label,
+      .form-check-label {
+        border-color: #ffcc80 !important;
+        color: #e65100 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #fff3e0 !important;
+        border-color: #f57c00 !important;
+        color: #e65100 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(3),
+    .form-check:nth-child(3) {
+
+      label,
+      .form-check-label {
+        border-color: #ef9a9a !important;
+        color: #c62828 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #ffebee !important;
+        border-color: #d32f2f !important;
+        color: #c62828 !important;
+        font-weight: 700 !important;
+      }
+    }
+  }
+
+  // Status buttons: Open (green), In Progress (orange), Closed (blue)
+  .dina_status_wrap .o_field_radio {
+
+    .o_radio_item:nth-child(1),
+    .form-check:nth-child(1) {
+
+      label,
+      .form-check-label {
+        border-color: #a5d6a7 !important;
+        color: #2e7d32 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #dff3e4 !important;
+        border-color: #2ea44f !important;
+        color: #1b7a38 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(2),
+    .form-check:nth-child(2) {
+
+      label,
+      .form-check-label {
+        border-color: #ffcc80 !important;
+        color: #e65100 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #fff0dc !important;
+        border-color: $o !important;
+        color: #b8620a !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .o_radio_item:nth-child(3),
+    .form-check:nth-child(3) {
+
+      label,
+      .form-check-label {
+        border-color: #90caf9 !important;
+        color: #1565c0 !important;
+      }
+
+      input:checked+label,
+      input:checked+.form-check-label,
+      &:has(input:checked) label,
+      &:has(input:checked) .form-check-label {
+        background: #e3f2fd !important;
+        border-color: #1976d2 !important;
+        color: #1565c0 !important;
+        font-weight: 700 !important;
+      }
+    }
+  }
+
+  // ---------- checklist tables ----------
+  .dina_table {
+    border: 0;
+
+    thead th {
+      background: #fff;
+      color: $g;
+      font-size: 12px;
+      font-weight: 700;
+      border-bottom: 1px solid $line;
+    }
+
+    tbody td {
+      padding: 2px 4px;
+      border-bottom: 1px solid #eef3ef;
+      font-size: 12.5px;
+    }
+
+    tbody td.o_data_cell:not(.o_list_record_remove) {
+      border: 0;
+    }
+
+    .o_data_cell input:not([type="radio"]):not([type="checkbox"]),
+    .o_data_cell select,
+    .o_data_cell .o_input {
+      border: 1px solid #c9d8cd;
+      border-radius: 4px;
+      background: #fff;
+      min-height: 26px;
+    }
+
+    .o_list_record_selector {
+      display: none;
+    }
+
+    // Number / Sequence column header and cell styling (never hide the header)
+    th.o_list_number_th {
+      width: 45px !important;
+      text-align: center !important;
+    }
+
+    td.o_list_number {
+      width: 45px !important;
+      text-align: center !important;
+      color: #666;
+      font-weight: 600;
+    }
+
+    // Result column should have sufficient width for Pass / Fail / N/A
+    th[data-name="result"] {
+      min-width: 170px !important;
+    }
+    td[name="result"],
+    td[data-name="result"] {
+      min-width: 170px !important;
+      white-space: nowrap !important;
+    }
+
+    // Dedicated 1-Click Dina Result Radio Component
+    .dina_result_radio_group {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 10px !important;
+      white-space: nowrap !important;
+      user-select: none !important;
+
+      .dina_radio_option {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 5px !important;
+        cursor: pointer !important;
+        padding: 2px 4px !important;
+        border-radius: 4px !important;
+        transition: all 0.15s ease !important;
+
+        &:hover {
+          background: rgba(0, 135, 81, 0.08) !important;
+        }
+
+        &.active.pass {
+          .dina_radio_text {
+            color: #008751 !important;
+            font-weight: 700 !important;
+          }
+        }
+
+        &.active.fail {
+          .dina_radio_text {
+            color: #d32f2f !important;
+            font-weight: 700 !important;
+          }
+        }
+
+        &.active.na {
+          .dina_radio_text {
+            color: #616161 !important;
+            font-weight: 700 !important;
+          }
+        }
+
+        .dina_radio_circle {
+          width: 16px !important;
+          height: 16px !important;
+          min-width: 16px !important;
+          min-height: 16px !important;
+          max-width: 16px !important;
+          max-height: 16px !important;
+          border-radius: 50% !important;
+          border: 1.5px solid #008751 !important;
+          background: #fff !important;
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          flex-shrink: 0 !important;
+          box-sizing: border-box !important;
+
+          &.checked.pass {
+            background: #008751 !important;
+            border-color: #008751 !important;
+          }
+
+          &.checked.fail {
+            background: #d32f2f !important;
+            border-color: #d32f2f !important;
+          }
+
+          &.checked.na {
+            background: #757575 !important;
+            border-color: #757575 !important;
+          }
+
+          .dina_radio_inner_dot {
+            width: 6px !important;
+            height: 6px !important;
+            border-radius: 50% !important;
+            background: #fff !important;
+            display: block !important;
+          }
+        }
+
+        .dina_radio_text {
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          color: #333 !important;
+          line-height: 16px !important;
+          cursor: pointer !important;
+        }
+      }
+    }
+
+    // Inline horizontal circular radio buttons for Result (Pass / Fail / N/A)
+    .o_field_radio {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 10px !important;
+      white-space: nowrap !important;
+
+      .form-check,
+      .o_radio_item {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: unset !important;
+        cursor: pointer !important;
+
+        input[type="radio"],
+        .form-check-input[type="radio"],
+        .o_radio_input {
+          display: inline-block !important;
+          width: 15px !important;
+          height: 15px !important;
+          min-width: 15px !important;
+          min-height: 15px !important;
+          max-width: 15px !important;
+          max-height: 15px !important;
+          border-radius: 50% !important;
+          border: 1.5px solid #008751 !important;
+          background-color: #fff !important;
+          background-image: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          cursor: pointer !important;
+          accent-color: #008751 !important;
+          vertical-align: middle !important;
+          position: static !important;
+          opacity: 1 !important;
+          box-shadow: none !important;
+          flex-shrink: 0 !important;
+
+          &:checked {
+            background-color: #008751 !important;
+            border-color: #008751 !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e") !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-size: 8px 8px !important;
+          }
+
+          &:focus {
+            box-shadow: 0 0 0 2px rgba(0, 135, 81, 0.25) !important;
+          }
+        }
+
+        label,
+        .form-check-label {
+          display: inline-block !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          color: #333 !important;
+          margin: 0 0 0 3px !important;
+          padding: 0 !important;
+          cursor: pointer !important;
+          line-height: 15px !important;
+          vertical-align: middle !important;
+          border: none !important;
+          background: transparent !important;
+          min-height: unset !important;
+          width: auto !important;
+          white-space: nowrap !important;
+        }
+      }
+    }
+  }
+
+  .o_list_renderer.dina_table .o_data_row:hover {
+    background: $g2;
+  }
+
+  // Radio buttons inside any inspection table/list row
+  .dina_inspection_form,
+  .dina_sheet,
+  .o_dina_qc {
+    th[data-name="result"] {
+      min-width: 165px !important;
+    }
+    td[name="result"] {
+      min-width: 165px !important;
+      white-space: nowrap !important;
+    }
+
+    .o_list_renderer td .o_field_radio,
+    .o_data_cell .o_field_radio {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 10px !important;
+      white-space: nowrap !important;
+
+      .form-check,
+      .o_radio_item {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: unset !important;
+        cursor: pointer !important;
+
+        input[type="radio"],
+        .form-check-input[type="radio"],
+        .o_radio_input {
+          display: inline-block !important;
+          width: 15px !important;
+          height: 15px !important;
+          min-width: 15px !important;
+          min-height: 15px !important;
+          max-width: 15px !important;
+          max-height: 15px !important;
+          border-radius: 50% !important;
+          border: 1.5px solid #008751 !important;
+          background-color: #fff !important;
+          background-image: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          cursor: pointer !important;
+          accent-color: #008751 !important;
+          vertical-align: middle !important;
+          position: static !important;
+          opacity: 1 !important;
+          box-shadow: none !important;
+          flex-shrink: 0 !important;
+
+          &:checked {
+            background-color: #008751 !important;
+            border-color: #008751 !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23fff'/%3e%3c/svg%3e") !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            background-size: 8px 8px !important;
+          }
+
+          &:focus {
+            box-shadow: 0 0 0 2px rgba(0, 135, 81, 0.25) !important;
+          }
+        }
+
+        label,
+        .form-check-label {
+          display: inline-block !important;
+          font-size: 12px !important;
+          font-weight: 600 !important;
+          color: #333 !important;
+          margin: 0 0 0 3px !important;
+          padding: 0 !important;
+          cursor: pointer !important;
+          line-height: 15px !important;
+          vertical-align: middle !important;
+          border: none !important;
+          background: transparent !important;
+          min-height: unset !important;
+          width: auto !important;
+          white-space: nowrap !important;
+        }
+      }
+    }
+  }
+
+  // ---------- footer buttons ----------
+  .dina_footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 8px 0 18px;
+
+    .dina_spacer {
+      flex: 1;
+    }
+
+    button {
+      border-radius: 6px;
+      padding: 9px 22px;
+      font-weight: 600;
+      margin-right: 8px;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+
+    .btn_dina_cancel {
+      background: #e7effa;
+      border: 1px solid #cfdcf0;
+      color: #1a3d7c;
+    }
+
+    .btn_dina_draft {
+      background: #fff;
+      border: 1px solid $line;
+      color: #1a3d7c;
+    }
+
+    .btn_dina_submit {
+      background: $g;
+      border: 1px solid $g;
+      color: #fff;
+    }
+  }
+}
+
+// ---- extra layout pieces for template-driven forms
+.o_dina_qc {
+  .dina_three {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+
+    @media (max-width: 1300px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dina_grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 14px;
+  }
+
+  .dina_grid5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px 14px;
+  }
+
+  .dina_grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 14px;
+  }
+
+  .dina_card {
+    min-width: 0;
+  }
+
+  .dina_tmpl {
+    font-size: 12px;
+    color: #6b7c70;
+    max-width: 420px;
+  }
+
+  .dina_note {
+    background: #e8f4ec;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #0b6b3a;
+    font-size: 12.5px;
+    align-self: end;
+  }
+
+  .dina_title h1 .o_field_widget,
+  .dina_title h3 .o_field_widget {
+    font: inherit;
+    color: inherit;
+  }
+
+  // "#" column: 1, 2, 3 ... without a real field
+  .dina_numbered {
+    counter-reset: dinarow;
+
+    thead th:first-child::before {
+      content: '#';
+      margin-right: 18px;
+    }
+
+    tbody tr.o_data_row {
+      counter-increment: dinarow;
+    }
+
+    tbody tr.o_data_row td:first-child::before {
+      content: counter(dinarow);
+      display: inline-block;
+      width: 26px;
+      color: #556;
+      font-size: 12px;
+    }
+  }
+
+  // Sample Quantity + unit side by side
+  .dina_qty {
+    display: flex;
+    gap: 0;
+
+    .o_field_widget:first-child {
+      flex: 1;
+    }
+
+    .o_field_widget:last-child {
+      width: 90px;
+    }
+  }
+
+  // Status dot (Testing = purple, Pending = orange, Completed = green)
+  .dina_status .o_field_widget {
+    position: relative;
+    font-weight: 600;
+  }
+
+  .dina_status .o_field_widget::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #6a1be0;
+    z-index: 1;
+  }
+
+  .dina_status .o_field_widget select,
+  .dina_status .o_field_widget input {
+    padding-left: 28px;
+    color: #6a1be0;
+  }
+}
+
+// Global 1-Click Dina Result Radio Component (Pass / Fail / N/A)
+.dina_result_radio_group {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+
+  &.dina_radio_readonly {
+    .dina_radio_option {
+      cursor: default !important;
+      opacity: 0.85;
+      &:hover {
+        background: transparent !important;
+      }
+    }
+  }
+
+  .dina_radio_option {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+    padding: 2px 5px !important;
+    border-radius: 4px !important;
+    transition: all 0.15s ease !important;
+
+    &:hover {
+      background: rgba(0, 135, 81, 0.08) !important;
+    }
+
+    &.active.pass {
+      .dina_radio_text {
+        color: #008751 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    &.active.fail {
+      .dina_radio_text {
+        color: #d32f2f !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    &.active.na {
+      .dina_radio_text {
+        color: #616161 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .dina_radio_circle {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      min-height: 16px !important;
+      max-width: 16px !important;
+      max-height: 16px !important;
+      border-radius: 50% !important;
+      border: 1.5px solid #a0b2a6 !important;
+      background: #fff !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      &.checked.pass {
+        background: #008751 !important;
+        border-color: #008751 !important;
+      }
+
+      &.checked.fail {
+        background: #d32f2f !important;
+        border-color: #d32f2f !important;
+      }
+
+      &.checked.na {
+        background: #757575 !important;
+        border-color: #757575 !important;
+      }
+
+      .dina_radio_inner_dot {
+        width: 6px !important;
+        height: 6px !important;
+        border-radius: 50% !important;
+        background: #fff !important;
+        display: block !important;
+      }
+    }
+
+    .dina_radio_text {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: #333 !important;
+      line-height: 16px !important;
+      cursor: pointer !important;
+    }
+  }
+}
+
+
+// Global 1-Click Dina Result Radio Component (Pass / Fail / N/A)
+.dina_result_radio_group {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+
+  &.dina_radio_readonly {
+    .dina_radio_option {
+      cursor: default !important;
+      opacity: 0.85;
+      &:hover {
+        background: transparent !important;
+      }
+    }
+  }
+
+  .dina_radio_option {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    cursor: pointer !important;
+    padding: 2px 5px !important;
+    border-radius: 4px !important;
+    transition: all 0.15s ease !important;
+
+    &:hover {
+      background: rgba(0, 135, 81, 0.08) !important;
+    }
+
+    &.active.pass {
+      .dina_radio_text {
+        color: #008751 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    &.active.fail {
+      .dina_radio_text {
+        color: #d32f2f !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    &.active.na {
+      .dina_radio_text {
+        color: #616161 !important;
+        font-weight: 700 !important;
+      }
+    }
+
+    .dina_radio_circle {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      min-height: 16px !important;
+      max-width: 16px !important;
+      max-height: 16px !important;
+      border-radius: 50% !important;
+      border: 1.5px solid #a0b2a6 !important;
+      background: #fff !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      flex-shrink: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+
+      &.checked.pass {
+        background: #008751 !important;
+        border-color: #008751 !important;
+      }
+
+      &.checked.fail {
+        background: #d32f2f !important;
+        border-color: #d32f2f !important;
+      }
+
+      &.checked.na {
+        background: #757575 !important;
+        border-color: #757575 !important;
+      }
+
+      .dina_radio_inner_dot {
+        width: 6px !important;
+        height: 6px !important;
+        border-radius: 50% !important;
+        background: #fff !important;
+        display: block !important;
+      }
+    }
+
+    .dina_radio_text {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: #333 !important;
+      line-height: 16px !important;
+      cursor: pointer !important;
+    }
+  }
+}

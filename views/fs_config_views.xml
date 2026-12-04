@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- FOOD SAFETY CHECKLIST CONFIGURATION: MENU -> SECTION -> ITEMS-->
+    <!-- ============================================================ -->
+
+    <!-- CHECKLIST TEMPLATES (MENU & SECTION LEVEL) -->
+    <record id="view_dina_fs_check_type_list" model="ir.ui.view">
+        <field name="name">dina.fs.check.type.list</field>
+        <field name="model">dina.fs.check.type</field>
+        <field name="arch" type="xml">
+            <list string="Food Safety Checklists">
+                <field name="sequence" widget="handle"/>
+                <field name="menu_name" string="Menu / Inspection"/>
+                <field name="section_name" string="Section Header"/>
+                <field name="name" string="Check Type / Area"/>
+                <field name="category" string="Category"/>
+                <field name="item_count" string="Items"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_fs_check_type_form" model="ir.ui.view">
+        <field name="name">dina.fs.check.type.form</field>
+        <field name="model">dina.fs.check.type</field>
+        <field name="arch" type="xml">
+            <form string="Checklist Configuration">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="menu_name" string="1. Menu / Inspection"/>
+                        <h1><field name="menu_name" placeholder="e.g. Transport, Traceability &amp; Recall"/></h1>
+                        <label for="section_name" string="2. Section Header (e.g. B. Transport &amp; Loading Checklist)"/>
+                        <h3 style="color: #0b6b3a;"><field name="section_name" placeholder="e.g. B. Transport &amp; Loading Checklist"/></h3>
+                    </div>
+                    <group>
+                        <group string="Inspection &amp; Menu Mapping">
+                            <field name="name" string="Check Type / Title"/>
+                            <field name="category" string="Food Safety Category"/>
+                            <field name="code" string="Code"/>
+                            <field name="parent_id" invisible="not parent_id and not is_category"/>
+                            <field name="is_category" invisible="1"/>
+                        </group>
+                        <group string="Display &amp; Status">
+                            <field name="sequence"/>
+                            <field name="icon"/>
+                            <field name="item_count" string="Total Items"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+
+                    <!-- Section Items Table -->
+                    <div class="dina_card" style="margin-top: 15px; border: 1px solid #d5e3d9; border-radius: 8px; overflow: hidden;">
+                        <div class="dina_section" style="background: #0b6b3a; color: #fff; padding: 10px 14px; font-weight: 700; font-size: 14px;">
+                            <i class="fa fa-list-check"/> 3. Checklist Items for this Section
+                        </div>
+                        <div class="dina_body" style="padding: 10px;">
+                            <field name="template_line_ids" nolabel="1">
+                                <list editable="bottom" class="dina_table">
+                                    <control>
+                                        <create string="Add Checklist Item"/>
+                                    </control>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Checklist Item" width="30%"/>
+                                    <field name="requirement" string="Requirement / Standard / Criteria" width="45%"/>
+                                    <field name="frequency" string="Frequency / Timing" width="15%"/>
+                                    <field name="active" string="Active" widget="boolean_toggle" width="10%"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dina_fs_check_type_search" model="ir.ui.view">
+        <field name="name">dina.fs.check.type.search</field>
+        <field name="model">dina.fs.check.type</field>
+        <field name="arch" type="xml">
+            <search string="Food Safety Checklists">
+                <field name="menu_name" string="Menu"/>
+                <field name="section_name" string="Section"/>
+                <field name="name" string="Check Type"/>
+                <field name="code"/>
+                <field name="category"/>
+                <separator/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="transport" string="Transport &amp; Loading" domain="[('category', '=', 'transport')]"/>
+                <filter name="incoming" string="Incoming RM" domain="[('category', '=', 'incoming')]"/>
+                <filter name="process" string="Process &amp; Environmental" domain="[('category', '=', 'process')]"/>
+                <filter name="gmp" string="GMP" domain="[('category', '=', 'gmp')]"/>
+                <filter name="pest" string="Pest &amp; Hazards" domain="[('category', 'in', ('pest', 'physical', 'chemical'))]"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_menu" string="1. Menu / Inspection" context="{'group_by': 'menu_name'}"/>
+                    <filter name="group_section" string="2. Section" context="{'group_by': 'section_name'}"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dina_fs_check_type" model="ir.actions.act_window">
+        <field name="name">Checklist Templates (By Menu &amp; Section)</field>
+        <field name="res_model">dina.fs.check.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_menu': 1, 'search_default_active': 1}</field>
+    </record>
+
+    <!-- CHECKLIST ITEMS (ALL ITEMS: MENU -> SECTION -> ITEM) -->
+    <record id="view_dina_fs_template_line_list" model="ir.ui.view">
+        <field name="name">dina.fs.template.line.list</field>
+        <field name="model">dina.fs.template.line</field>
+        <field name="arch" type="xml">
+            <list string="Food Safety Checklist Items" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="menu_name" string="1. Menu" readonly="1"/>
+                <field name="section_name" string="2. Section" readonly="1"/>
+                <field name="name" string="3. Checklist Item" width="28%"/>
+                <field name="requirement" string="Requirement / Standard" width="40%"/>
+                <field name="frequency" string="Frequency" width="14%"/>
+                <field name="check_type_id" string="Template" optional="hide"/>
+                <field name="active" string="Active" widget="boolean_toggle" width="8%"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_fs_template_line_search" model="ir.ui.view">
+        <field name="name">dina.fs.template.line.search</field>
+        <field name="model">dina.fs.template.line</field>
+        <field name="arch" type="xml">
+            <search string="Checklist Items">
+                <field name="name" string="Item Name"/>
+                <field name="requirement" string="Requirement"/>
+                <field name="menu_name" string="Menu"/>
+                <field name="section_name" string="Section"/>
+                <field name="check_type_id" string="Check Type"/>
+                <separator/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_menu" string="1. Menu" context="{'group_by': 'menu_name'}"/>
+                    <filter name="group_section" string="2. Section" context="{'group_by': 'section_name'}"/>
+                    <filter name="group_check_type" string="Check Type" context="{'group_by': 'check_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dina_fs_template_line" model="ir.actions.act_window">
+        <field name="name">Checklist Items (Menu → Section → Items)</field>
+        <field name="res_model">dina.fs.template.line</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_group_menu': 1, 'search_default_group_section': 1, 'search_default_active': 1}</field>
+    </record>
+
+</odoo>

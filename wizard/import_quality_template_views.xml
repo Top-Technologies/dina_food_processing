@@ -1,0 +1,75 @@
+<odoo>
+    <record id="view_dina_quality_template_import_form" model="ir.ui.view">
+        <field name="name">dina.quality.template.import.form</field>
+        <field name="model">dina.quality.template.import</field>
+        <field name="arch" type="xml">
+            <form string="Import Excel Quality Template">
+                <field name="from_point" invisible="1"/>
+                <group>
+                    <field name="xlsx_file" filename="xlsx_filename"/>
+                    <field name="xlsx_filename" invisible="1"/>
+                    <field name="name"/>
+                    <field name="check_cell"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </group>
+                <group string="Control Point" invisible="from_point">
+                    <field name="create_point"/>
+                    <field name="point_title" invisible="not create_point"/>
+                    <field name="picking_type_ids" widget="many2many_tags" invisible="not create_point" required="create_point"/>
+                </group>
+                <footer>
+                    <button name="action_import" string="Import" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dina_quality_template_import" model="ir.actions.act_window">
+        <field name="name">Import Quality Spreadsheet (xlsx)</field>
+        <field name="res_model">dina.quality.template.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="quality_spreadsheet_template_view_list_dina_import" model="ir.ui.view">
+        <field name="name">quality.spreadsheet.template.list.import.xlsx</field>
+        <field name="model">quality.spreadsheet.template</field>
+        <field name="inherit_id" ref="quality_control.quality_spreadsheet_template_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <header>
+                    <button name="%(action_dina_quality_template_import)d"
+                            type="action"
+                            string="Import Excel (.xlsx)"
+                            class="btn-primary"
+                            groups="quality.group_quality_manager,dina_food_processing.group_manager"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quality_point_view_form_dina_import" model="ir.ui.view">
+        <field name="name">quality.point.form.dina.import.xlsx</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality_control.quality_point_view_form_inherit_quality_control"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='spreadsheet_template_id']" position="after">
+                <button name="%(action_dina_quality_template_import)d"
+                        type="action"
+                        string="Import .xlsx"
+                        icon="fa-upload"
+                        class="btn-link"
+                        invisible="test_type != 'spreadsheet'"
+                        context="{'dina_import_close': True, 'default_company_id': company_id}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem id="menu_dina_quality_template_import"
+              name="Import Quality Spreadsheet (xlsx)"
+              parent="quality_control.menu_quality_configuration"
+              action="action_dina_quality_template_import"
+              groups="quality.group_quality_manager,dina_food_processing.group_manager"
+              sequence="36"/>
+</odoo>

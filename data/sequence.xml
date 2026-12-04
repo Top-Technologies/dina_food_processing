@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_qc_incoming" model="ir.sequence">
+        <field name="name">DINA Incoming Inspection</field>
+        <field name="code">dina.qc.incoming</field>
+        <field name="prefix">IQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qc_lab_incoming" model="ir.sequence">
+        <field name="name">DINA Incoming Lab Sample</field>
+        <field name="code">dina.qc.lab.incoming</field>
+        <field name="prefix">SMP-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qc_inprocess" model="ir.sequence">
+        <field name="name">DINA In-Process Inspection</field>
+        <field name="code">dina.qc.inprocess</field>
+        <field name="prefix">IPQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qc_lab_inprocess" model="ir.sequence">
+        <field name="name">DINA In-Process Lab Sample</field>
+        <field name="code">dina.qc.lab.inprocess</field>
+        <field name="prefix">INP-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qc_finished" model="ir.sequence">
+        <field name="name">DINA Finished Inspection</field>
+        <field name="code">dina.qc.finished</field>
+        <field name="prefix">FQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_qc_lab_finished" model="ir.sequence">
+        <field name="name">DINA Finished Lab Sample</field>
+        <field name="code">dina.qc.lab.finished</field>
+        <field name="prefix">FQS-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_fs_inspection" model="ir.sequence">
+        <field name="name">DINA Food Safety Inspection</field>
+        <field name="code">dina.fs.inspection</field>
+        <field name="prefix">FSI-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_fs_incident" model="ir.sequence">
+        <field name="name">DINA Incident</field>
+        <field name="code">dina.fs.incident</field>
+        <field name="prefix">FSR-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_downtime" model="ir.sequence">
+        <field name="name">DINA Downtime</field>
+        <field name="code">dina.downtime</field>
+        <field name="prefix">DT-%(year)s-</field>
+        <field name="padding">5</field>
+    </record>
+    <!-- Template-based QC Sequences -->
+    <record id="seq_incoming_physical" model="ir.sequence">
+        <field name="name">QC incoming_physical</field>
+        <field name="code">dina.qc.inspection.incoming_physical</field>
+        <field name="prefix">IQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_incoming_lab" model="ir.sequence">
+        <field name="name">QC incoming_lab</field>
+        <field name="code">dina.qc.inspection.incoming_lab</field>
+        <field name="prefix">SMP-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_in_process_tmpl" model="ir.sequence">
+        <field name="name">QC in_process (Template)</field>
+        <field name="code">dina.qc.inspection.in_process</field>
+        <field name="prefix">IPQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_in_process_lab" model="ir.sequence">
+        <field name="name">QC in_process_lab</field>
+        <field name="code">dina.qc.inspection.in_process_lab</field>
+        <field name="prefix">INP-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_finished_physical" model="ir.sequence">
+        <field name="name">QC finished_physical</field>
+        <field name="code">dina.qc.inspection.finished_physical</field>
+        <field name="prefix">FQC-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_finished_lab" model="ir.sequence">
+        <field name="name">QC finished_lab</field>
+        <field name="code">dina.qc.inspection.finished_lab</field>
+        <field name="prefix">FQL-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase Order Form Extension -->
+    <record id="purchase_order_form_inherit_dina_qc" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.dina.qc</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_dina_qc" type="object" class="oe_stat_button" icon="fa-check-square-o"
+                        invisible="not dina_qc_needed or dina_qc_count == 0">
+                    <field name="dina_qc_count" widget="statinfo" string="QC Inspections"/>
+                </button>
+                <button name="action_view_dina_qc_lab" type="object" class="oe_stat_button" icon="fa-flask"
+                        invisible="not dina_qc_needed or dina_qc_lab_count == 0">
+                    <field name="dina_qc_lab_count" widget="statinfo" string="Lab Tests"/>
+                </button>
+                <button name="action_view_dina_fs" type="object" class="oe_stat_button" icon="fa-shield"
+                        invisible="not dina_qc_needed or dina_fs_count == 0">
+                    <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
+                </button>
+            </xpath>
+
+            <!-- Pre-Purchase Gate Quality & Lab Clearance Banner -->
+            <xpath expr="//header" position="after">
+                <div class="alert alert-success d-flex align-items-center mb-0" role="alert"
+                     invisible="not dina_qc_needed or dina_gate_clearance_status != 'cleared'">
+                    <i class="fa fa-check-circle fa-2x me-3"/>
+                    <div>
+                        <strong>Gate Quality Clearance Approved!</strong> Cleared for RFQ / Purchase Order confirmation.<br/>
+                        <span class="text-muted">Physical QC: </span><field name="dina_gate_physical_summary" readonly="1" class="fw-bold"/> | 
+                        <span class="text-muted">Lab Results: </span><field name="dina_gate_lab_summary" readonly="1" class="fw-bold"/>
+                    </div>
+                </div>
+                <div class="alert alert-warning d-flex align-items-center mb-0" role="alert"
+                     invisible="not dina_qc_needed or dina_gate_clearance_status != 'pending'">
+                    <i class="fa fa-exclamation-triangle fa-2x me-3"/>
+                    <div>
+                        <strong>Gate Quality Testing In Progress:</strong> Complete both Physical QC &amp; Lab Testing before order confirmation.<br/>
+                        <span class="text-muted">Physical: </span><field name="dina_gate_physical_summary" readonly="1"/> | 
+                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/>
+                    </div>
+                </div>
+                <div class="alert alert-danger d-flex align-items-center mb-0" role="alert"
+                     invisible="not dina_qc_needed or dina_gate_clearance_status != 'rejected'">
+                    <i class="fa fa-times-circle fa-2x me-3"/>
+                    <div>
+                        <strong>Gate Quality Rejected!</strong> Delivery denied at factory gate.<br/>
+                        <span class="text-muted">Physical: </span><field name="dina_gate_physical_summary" readonly="1"/> | 
+                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/>
+                    </div>
+                </div>
+            </xpath>
+
+            <!-- Pre-Purchase Clearance Status in PO Header: Quality Check Needed, Physical QC & Lab QC -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="dina_qc_needed"/>
+                <field name="dina_physical_qc_id"
+                       invisible="not dina_qc_needed"
+                       options="{'no_create': True}"/>
+                <field name="dina_gate_physical_status" widget="badge" 
+                       string="Physical QC Status"
+                       invisible="not dina_qc_needed"
+                       decoration-success="dina_gate_physical_status == 'passed'"
+                       decoration-warning="dina_gate_physical_status == 'pending'"
+                       decoration-danger="dina_gate_physical_status == 'failed'"/>
+                <field name="dina_lab_qc_id"
+                       invisible="not dina_qc_needed"
+                       options="{'no_create': True}"/>
+                <field name="dina_gate_lab_status" widget="badge" 
+                       string="Laboratory QC Status"
+                       invisible="not dina_qc_needed"
+                       decoration-success="dina_gate_lab_status == 'passed'"
+                       decoration-warning="dina_gate_lab_status == 'pending'"
+                       decoration-danger="dina_gate_lab_status == 'failed'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order Form Extension -->
+    <record id="view_order_form_inherit_dina_fs" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.dina.fs</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_dina_fs" type="object" class="oe_stat_button" icon="fa-truck">
+                    <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
+                <field name="lot_id" options="{'no_create': True}" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

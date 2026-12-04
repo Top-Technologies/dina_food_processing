@@ -1,0 +1,96 @@
+id,check_type_id:id,name,requirement,frequency,sequence,active
+tmpl_line_96,check_type_1,Floors & Drains Sanitation,"Clean, free of standing water, debris, product build-up, and drains sanitized",Per Shift,10,1
+tmpl_line_97,check_type_1,"Walls, Doors & Windows","Free of dust, flour/dough accumulation, cobwebs, and mold",Daily,20,1
+tmpl_line_98,check_type_1,Overhead Structures & Lights,"Piping, conduits, and light fixtures clean with no dust or flaking paint",Weekly,30,1
+tmpl_line_99,check_type_2,Food Contact Surfaces,"Mixers, hoppers, conveyors cleaned and sanitized; no residual dough, flour or oil",Per Shift,10,1
+tmpl_line_100,check_type_2,Non-Food Contact Surfaces,"Machine frames, guards, motor casings wiped and free of grease and dust",Daily,20,1
+tmpl_line_101,check_type_2,Cleaning Chemical Rinse,Sanitizers applied at proper concentration; thorough potable rinse verified,Per Shift,30,1
+tmpl_line_102,check_type_3,Pallet Stacking & Clearance,"Raw materials on clean pallets, 50cm wall clearance maintained, no direct floor contact",Daily,10,1
+tmpl_line_103,check_type_3,Spillage & Dust Control,"Aisle floors clean, sweep immediately after torn bag or ingredient spillage",Daily,20,1
+tmpl_line_104,check_type_3,Temperature & Ventilation,"Warehouse ventilated, ambient temperature and humidity within storage limits",Daily,30,1
+tmpl_line_105,check_type_4,Handwashing Compliance,Hands washed and sanitized upon entering production floor and after every break,Per Shift,10,1
+tmpl_line_106,check_type_4,Nails & Jewelry Policy,"Nails trimmed short and clean; no false nails, nail polish, rings, or wristwatches",Daily,20,1
+tmpl_line_107,check_type_4,Health & Illness Status,"No open wounds, cuts covered with blue detectable plaster; no gastro symptoms",Daily,30,1
+tmpl_line_108,check_type_5,Clean Work Uniforms,"Protective coats/aprons clean, no buttons above waist, no outside clothes exposed",Daily,10,1
+tmpl_line_109,check_type_5,Hairnet & Beard Covers,"100% hair, ears, and facial hair completely covered inside food zones",Per Shift,20,1
+tmpl_line_110,check_type_5,Dedicated Safety Footwear,Clean factory boots/shoes worn; no street shoes inside processing areas,Daily,30,1
+tmpl_line_111,check_type_6,"No Eating, Drinking or Chewing","No food, chewing gum, tobacco, or personal beverages in production zones",Per Shift,10,1
+tmpl_line_112,check_type_6,Tool & Utensil Sanitation,"Scrapers, blades, scoops cleaned and stored in designated sanitizing racks",Daily,20,1
+tmpl_line_113,check_type_6,Glass & Brittle Plastic Control,"No unauthorized glass, brittle plastic, or ceramics in production areas",Daily,30,1
+tmpl_line_114,check_type_7,Locker Separation (Street vs Work),Clean work garments separated from personal street clothes inside lockers,Daily,10,1
+tmpl_line_115,check_type_7,Washroom & Handwashing Station,"Hand sinks stocked with antibacterial soap, hot water, disposable towels, pedal bins",Daily,20,1
+tmpl_line_116,check_type_7,Footwear Transition Zone,Shoe changing or boot sanitizing bath clean and maintained at entrance,Daily,30,1
+tmpl_line_117,check_type_8,Lidded & Labeled Bins,"Internal waste containers color-coded, lined with plastic bags, foot-pedal operated",Daily,10,1
+tmpl_line_118,check_type_8,Waste Removal Timeliness,Waste emptied regularly; no overflowing bins inside production areas,Per Shift,20,1
+tmpl_line_119,check_type_8,External Waste Storage & Odor,"External dumpster area clean, covered, leak-free, away from fresh air intakes",Daily,30,1
+tmpl_line_120,check_type_9,Entrance Doors & Air Curtains,Exterior doors kept closed; air curtains/strip curtains operating properly,Daily,10,1
+tmpl_line_121,check_type_9,Hand Sanitizing Stations,Sanitizer dispensers at all building entrances full and functional,Daily,20,1
+tmpl_line_122,check_type_9,Surrounding Grounds & Drainage,"External perimeter clean, free of tall grass, standing water, or clutter",Weekly,30,1
+tmpl_line_123,check_type_13,External Bait Stations Integrity,"Tamper-resistant bait stations intact, locked, anchored, and numbered; bait fresh with no mold",Weekly,10,1
+tmpl_line_124,check_type_13,Internal Mechanical Traps,"Snap traps / multi-catch tin cats operational, properly positioned along walls, clean and checked",Daily,20,1
+tmpl_line_125,check_type_13,Rodent Activity & Consumption,"No evidence of gnawing, droppings, or rodent entry near traps; bait consumption recorded",Daily,30,1
+tmpl_line_126,check_type_14,Electronic Fly Killers (EFK) Operation,"Insect light traps powered on, UV tubes operational, not positioned directly over food lines",Daily,10,1
+tmpl_line_127,check_type_14,Catch Tray Sanitation,"Sticky pads / catch trays inspected, free of insect overflow, changed at required intervals",Weekly,20,1
+tmpl_line_128,check_type_14,Strip Curtains & Insect Screens,"Mesh screens on windows and strip curtains on delivery doors intact with no tears, gaps, or holes",Daily,30,1
+tmpl_line_129,check_type_15,Perimeter & Building Ingress,"Foundation, walls, pipe penetrations, and dock seals inspected; zero gaps > 6mm",Weekly,10,1
+tmpl_line_130,check_type_15,Storage & Hidden Zones Inspection,"Pallet rows, corners, behind equipment inspected for droppings, nesting material, or dead pests",Daily,20,1
+tmpl_line_131,check_type_15,Grain / Raw Material Pests,"No signs of weevils, beetles, moths, or larvae in flour/grain silos, bags, or handling chutes",Per Shift,30,1
+tmpl_line_132,check_type_16,Magnet Strength & Integrity,"Rare-earth magnets clean, free of physical damage, calibrated gauss strength tested within spec (> 10,000 Gauss)",Weekly,10,1
+tmpl_line_133,check_type_16,Ferrous Debris Examination,Magnets inspected before and after production runs; collected metal particles examined and logged,Per Shift,20,1
+tmpl_line_134,check_type_16,Cleaning & Re-installation,Magnets wiped clean without dropping metal fragments back into product stream; properly locked in place,Per Shift,30,1
+tmpl_line_135,check_type_17,Mesh Condition & Aperture,"Sifter screens and vibrating sieves intact with zero holes, tears, or loose framing; correct aperture mesh size verified",Per Shift,10,1
+tmpl_line_136,check_type_17,Sieve Tailings / Overs Examination,"Material retained on top of sieve inspected for foreign bodies (string, paper, hard plastic, metal, bugs)",Per Shift,20,1
+tmpl_line_137,check_type_17,Gasket & Seal Tightness,"Sieve casing clamps, gaskets, and flexible sleeves sealed tightly with no product leakage or bypass",Daily,30,1
+tmpl_line_138,check_type_18,Glass & Hard Plastic Audit,"All lights, gauge covers, control panels in glass register; plastic covers intact with zero cracks or missing pieces",Daily,10,1
+tmpl_line_139,check_type_18,Window & Overhead Fixture Film,Overhead windows and light tubes shatter-proof or coated with protective film; film intact with no bubbling,Weekly,20,1
+tmpl_line_140,check_type_18,Breakage Response Readiness,"Dedicated glass cleanup kit available (broom, dustpan, tape, sealable container); no unrecorded breakages",Daily,30,1
+tmpl_line_141,check_type_19,Dedicated Chemical Room Security,"Chemical storage area locked, accessible only by authorized personnel, equipped with warning signs and spill kit",Daily,10,1
+tmpl_line_142,check_type_19,Bund & Secondary Containment,"Chemical drums and carboys stored on containment pallets; zero leaks, spills, or pooling in bunds",Daily,20,1
+tmpl_line_143,check_type_19,Safety Data Sheets (SDS) & Labeling,"All chemical containers clearly labeled with manufacturer identity, hazard symbols, and current SDS posted nearby",Daily,30,1
+tmpl_line_144,check_type_20,Food-Grade Chemical Approval,Only plant-approved food grade CIP cleaners and sanitizers in use; chemical concentrations tested and within titration spec,Per Shift,10,1
+tmpl_line_145,check_type_20,Dilution & Dispensing Station,Automatic dosing pumps / proportioners calibrated and operating without leaks; labeled secondary squeeze bottles,Daily,20,1
+tmpl_line_146,check_type_20,Sanitizer Residual Rinse,Post-sanitizing rinse verified with test strips / pH indicator where zero chemical residue is required,Per Shift,30,1
+tmpl_line_147,check_type_21,H1 Food-Grade Lubricant Compliance,"Only NSF/H1 certified food-grade lubricants, oils, and greases used on food contact machinery",Daily,10,1
+tmpl_line_148,check_type_21,Maintenance Chemical Segregation,Non-food-grade lubricants (H2) strictly segregated in maintenance workshop; color-coded grease guns in place,Daily,20,1
+tmpl_line_149,check_type_21,Over-Lubrication & Leak Prevention,"No excess grease dripping from bearings, chains, or gearboxes onto food conveyor lines",Per Shift,30,1
+tmpl_line_55,check_type_22,Vehicle / Truck Hygiene,"Vehicle/load compartment clean, dry and free from contamination.",Every delivery,1,1
+tmpl_line_56,check_type_22,Previous Load / Contamination Risk,No evidence of previous cargo that could contaminate the raw material.,Every delivery,2,1
+tmpl_line_57,check_type_22,Pest / Insect Evidence,"No visible live/dead insects, rodents or pest evidence.",Every delivery,3,1
+tmpl_line_58,check_type_22,Mold / Fungal Growth,No visible mold or fungal contamination.,Every delivery,4,1
+tmpl_line_59,check_type_22,Abnormal Odor,"No chemical, moldy, rancid or other abnormal odor.",Every delivery,5,1
+tmpl_line_60,check_type_22,Chemical Contamination Evidence,"No visible chemical, oil, fuel or other contamination evidence.",Every delivery,6,1
+tmpl_line_61,check_type_22,Foreign-Body / Physical Hazard Evidence,"No hazardous foreign materials such as glass, metal or other contamination.",Every delivery,7,1
+tmpl_line_62,check_type_22,Packaging / Container Integrity,"Bags/containers intact, clean, dry and suitable where applicable.",Every delivery,8,1
+tmpl_line_63,check_type_22,Material Condition / Wetness,Material visibly dry; no evidence of water damage or abnormal wetness.,Every delivery,9,1
+tmpl_line_64,check_type_22,Supplier & Material Identification,"Supplier, material and lot/delivery identification available and traceable.",Every delivery,10,1
+tmpl_line_65,check_type_22,Required Food-Safety Documentation,Required delivery/food-safety documentation available where applicable.,Every delivery,11,1
+tmpl_line_66,check_type_22,Overall Food-Safety Condition,No observed condition that makes the material unsafe to receive.,Every delivery,12,1
+tmpl_line_67,check_type_23,Process Area Cleanliness,"Processing area clean, organized and free from contamination.",Each shift,1,1
+tmpl_line_68,check_type_23,Equipment Hygiene Condition,Equipment clean and free from product residue and contamination.,Each shift,2,1
+tmpl_line_69,check_type_23,Utensils / Tools Hygiene,"Utensils and tools clean, dry and in good condition.",Each shift,3,1
+tmpl_line_70,check_type_23,Personnel Hygiene & PPE,Personnel wearing appropriate PPE and following hygiene practices.,Each shift,4,1
+tmpl_line_71,check_type_23,Raw Material Handling,Raw materials handled properly to prevent contamination.,Each shift,5,1
+tmpl_line_72,check_type_23,Process Control (Critical / Key Points),"Process parameters (e.g. temperature, time, etc.) within defined limits.",Each shift,6,1
+tmpl_line_73,check_type_23,Cross-Contamination Control,Effective separation and prevention of cross-contamination.,Each shift,7,1
+tmpl_line_74,check_type_23,Waste Management,"Waste properly collected, segregated and removed.",Each shift,8,1
+tmpl_line_75,check_type_23,Water Quality / Potable Water,"Process water meets food-safety requirements (e.g. disinfection, quality).",Each shift,9,1
+tmpl_line_76,check_type_23,Compressed Air (if applicable),Compressed air quality and use meet food-safety requirements.,Each shift,10,1
+tmpl_line_77,check_type_23,Environmental Conditions,"Temperature, humidity and general environment within acceptable range.",Each shift,11,1
+tmpl_line_78,check_type_23,Pest Control Status,No evidence of pests or pest activity in process area.,Each shift,12,1
+tmpl_line_79,check_type_23,Chemical Handling & Storage,Food-grade chemicals properly stored and labeled; no contamination risk.,Each shift,13,1
+tmpl_line_80,check_type_23,Overall Process Area Food Safety,No observed condition that may compromise food safety.,Each shift,14,1
+tmpl_line_81,check_type_24,Vehicle Cleanliness,"Vehicle interior clean, dry and free from contamination.",Each dispatch,1,1
+tmpl_line_82,check_type_24,Vehicle Suitability,"Vehicle suitable for food-grade transport (covered, clean, no hazardous materials).",Each dispatch,2,1
+tmpl_line_83,check_type_24,Previous Load Check,No risk of cross-contamination from previous cargo.,Each dispatch,3,1
+tmpl_line_84,check_type_24,Loading Area Hygiene,Loading area clean and free from contamination.,Each dispatch,4,1
+tmpl_line_85,check_type_24,Product Packaging Condition,"Packaging intact, clean, properly sealed and labeled.",Each dispatch,5,1
+tmpl_line_86,check_type_24,Correct Product & Quantity,Product and quantity match the dispatch document.,Each dispatch,6,1
+tmpl_line_87,check_type_24,Label & Coding Verification,"Correct product name, batch/lot number, production date and expiry date.",Each dispatch,7,1
+tmpl_line_88,check_type_24,Segregation of Loads,Food products separated from non-food and chemical/hazardous materials.,Each dispatch,8,1
+tmpl_line_89,check_type_24,Temperature Control (if applicable),Required temperature maintained (e.g. refrigerated products).,Each dispatch,9,1
+tmpl_line_90,check_type_24,Loading Procedure,Loading done in a hygienic manner to prevent damage and contamination.,Each dispatch,10,1
+tmpl_line_91,check_type_24,Securing of Load,Load properly arranged and secured to prevent movement and damage.,Each dispatch,11,1
+tmpl_line_92,check_type_24,Dispatch Documentation,"Delivery note, product specification, and traceability documents available.",Each dispatch,12,1
+tmpl_line_93,check_type_24,Traceability Record,Batch/lot recorded in the system for full traceability.,Each dispatch,13,1
+tmpl_line_94,check_type_24,Recall Readiness,Product can be traced and recalled if required (system indicates complete information).,Each dispatch,14,1
+tmpl_line_95,check_type_24,Overall Transport & Loading Compliance,No observed condition that may compromise food safety during transport.,Each dispatch,15,1

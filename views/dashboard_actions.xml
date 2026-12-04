@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- PRODUCTION DASHBOARD CLIENT ACTIONS                          -->
+    <!-- ============================================================ -->
+    
+    <!-- Planning Dashboard -->
+    <record id="action_dashboard_planning" model="ir.actions.client">
+        <field name="name">Production Planning &amp; Schedule</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'planning'}"/>
+        <field name="context">{'dashboard': 'planning'}</field>
+    </record>
+
+    <!-- Operations Dashboard -->
+    <record id="action_dashboard_operations" model="ir.actions.client">
+        <field name="name">Production Operations &amp; In-Process Control</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'operations'}"/>
+        <field name="context">{'dashboard': 'operations'}</field>
+    </record>
+
+    <!-- Performance Dashboard -->
+    <record id="action_dashboard_performance" model="ir.actions.client">
+        <field name="name">Production Performance &amp; Efficiency</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'performance'}"/>
+        <field name="context">{'dashboard': 'performance'}</field>
+    </record>
+
+    <!-- Downtime Dashboard -->
+    <record id="action_dashboard_downtime" model="ir.actions.client">
+        <field name="name">Downtime, Waste/Loss &amp; Material Balance</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'downtime'}"/>
+        <field name="context">{'dashboard': 'downtime'}</field>
+    </record>
+
+    <!-- Quality Dashboard (Overview) -->
+    <record id="action_dashboard_quality" model="ir.actions.client">
+        <field name="name">Quality Control Dashboard</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'quality'}"/>
+        <field name="context">{'dashboard': 'quality'}</field>
+    </record>
+
+    <!-- Food Safety Dashboard (Overview) -->
+    <record id="action_dashboard_food_safety" model="ir.actions.client">
+        <field name="name">Food Safety Dashboard</field>
+        <field name="tag">dina_dashboard</field>
+        <field name="params" eval="{'dashboard': 'food_safety'}"/>
+        <field name="context">{'dashboard': 'food_safety'}</field>
+    </record>
+
+</odoo>

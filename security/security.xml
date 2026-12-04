@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_dina" model="ir.module.category">
+        <field name="name">DINA Food Processing</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="group_production_user" model="res.groups">
+        <field name="name">DINA / Production User</field>
+        <field name="category_id" ref="module_category_dina"/>
+    </record>
+    <record id="group_quality_user" model="res.groups">
+        <field name="name">DINA / Quality User</field>
+        <field name="category_id" ref="module_category_dina"/>
+    </record>
+    <record id="group_fs_user" model="res.groups">
+        <field name="name">DINA / Food Safety User</field>
+        <field name="category_id" ref="module_category_dina"/>
+    </record>
+    <record id="group_manager" model="res.groups">
+        <field name="name">DINA / Manager</field>
+        <field name="category_id" ref="module_category_dina"/>
+        <field name="implied_ids" eval="[(4, ref('group_production_user')), (4, ref('group_quality_user')), (4, ref('group_fs_user'))]"/>
+        <!-- Auto-assign admin user to manager group - add manually via Users & Companies > Users if needed -->
+        <!-- <field name="users" eval="[(4, ref('base.user_admin'))]"/> -->
+    </record>
+</odoo>

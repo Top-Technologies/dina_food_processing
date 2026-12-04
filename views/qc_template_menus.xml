@@ -1,0 +1,492 @@
+<odoo>
+  <record id="view_dina_qc_list" model="ir.ui.view">
+    <field name="name">dina.qc.inspection.list</field>
+    <field name="model">dina.qc.inspection</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="outcome == 'ko'" decoration-warning="outcome == 'hold'" decoration-success="outcome == 'ok'">
+        <field name="name"/>
+        <field name="date"/>
+        <field name="template_id"/>
+        <field name="product_id"/>
+        <field name="batch_no" optional="show"/>
+        <field name="workorder_id" optional="show"/>
+        <field name="production_id" optional="show"/>
+        <field name="picking_id" optional="hide"/>
+        <field name="outcome"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_dina_qc_search" model="ir.ui.view">
+    <field name="name">dina.qc.inspection.search</field>
+    <field name="model">dina.qc.inspection</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="batch_no"/>
+        <field name="product_id"/>
+        <field name="workorder_id"/>
+        <field name="production_id"/>
+        <filter name="f_draft" string="Draft / In Progress" domain="[('state','!=','done')]"/>
+        <filter name="f_ko" string="Rejected / Hold" domain="[('outcome','in',('hold','ko'))]"/>
+        <separator/>
+        <filter name="f_release" string="Released / Approved" domain="[('decision_finished','=','release')]"/>
+        <filter name="f_nc" string="Non-Conformities &amp; Deviations" domain="['|', ('outcome','in',('hold','ko')), ('deviation_found','=','yes')]"/>
+        <filter name="f_deviation" string="Deviation Found" domain="[('deviation_found','=','yes')]"/>
+        <filter name="f_reinspect" string="Re-inspection Required" domain="[('reinspection_required','=','yes')]"/>
+        <separator/>
+        <filter name="f_incoming" string="Incoming Inspections" domain="[('inspection_type','in',('incoming_physical','incoming_lab'))]"/>
+        <filter name="f_inprocess" string="In-Process Inspections" domain="[('inspection_type','in',('in_process','in_process_lab'))]"/>
+        <filter name="f_finished" string="Finished Product Inspections" domain="[('inspection_type','in',('finished_physical','finished_lab'))]"/>
+        <group expand="0">
+          <filter name="g_stage" string="Inspection Stage" context="{'group_by':'inspection_type'}"/>
+          <filter name="g_tmpl" string="Template" context="{'group_by':'template_id'}"/>
+          <filter name="g_out" string="Outcome" context="{'group_by':'outcome'}"/>
+          <filter name="g_state" string="State" context="{'group_by':'state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_dina_qc_release_list" model="ir.ui.view">
+    <field name="name">dina.qc.inspection.release.list</field>
+    <field name="model">dina.qc.inspection</field>
+    <field name="arch" type="xml">
+      <list decoration-success="decision_finished == 'release'" decoration-danger="decision_finished in ('reject', 'reprocess')" decoration-warning="decision_finished == 'hold'">
+        <field name="name" string="Release / Inspection No."/>
+        <field name="date" string="Inspection Date"/>
+        <field name="product_id" string="Finished Product"/>
+        <field name="batch_no" string="Batch / Lot No."/>
+        <field name="production_date" optional="show"/>
+        <field name="expiry_date" optional="show"/>
+        <field name="qty_inspected" string="Inspected Qty" sum="Total Inspected"/>
+        <field name="uom_id" string="UoM"/>
+        <field name="decision_finished" string="Release Status" widget="badge" decoration-success="decision_finished == 'release'" decoration-danger="decision_finished in ('reject', 'reprocess')" decoration-warning="decision_finished == 'hold'"/>
+        <field name="qc_inspector_id" string="QC Inspector" optional="show"/>
+        <field name="authorized_by_id" string="Authorized By" optional="show"/>
+        <field name="state" string="State"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_dina_qc_nc_list" model="ir.ui.view">
+    <field name="name">dina.qc.inspection.nc.list</field>
+    <field name="model">dina.qc.inspection</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="outcome == 'ko' or deviation_found == 'yes'" decoration-warning="outcome == 'hold'">
+        <field name="name" string="Inspection No."/>
+        <field name="date" string="Date Identified"/>
+        <field name="inspection_type" string="Inspection Type"/>
+        <field name="product_id" string="Product"/>
+        <field name="batch_no" string="Batch / Lot No."/>
+        <field name="deviation_found" string="Deviation Found?" widget="badge" decoration-danger="deviation_found == 'yes'" decoration-success="deviation_found == 'no'"/>
+        <field name="nc_description" string="Non-Conformity Description"/>
+        <field name="nc_action" string="Corrective Action (CAPA)"/>
+        <field name="nc_responsible_id" string="Responsible"/>
+        <field name="nc_due_date" string="Due Date"/>
+        <field name="reinspection_required" string="Re-inspection?" optional="show"/>
+        <field name="outcome" string="QC Outcome" widget="badge" decoration-danger="outcome == 'ko'" decoration-warning="outcome == 'hold'" decoration-success="outcome == 'ok'"/>
+        <field name="state" string="Status"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_dina_qc_incoming_physical" model="ir.actions.act_window">
+    <field name="name">Incoming Material - Physical Inspection</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','incoming_physical')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_incoming_physical'), 'default_inspection_type': 'incoming_physical'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_incoming_physical" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_incoming_physical"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_incoming_physical" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_incoming_physical"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_incoming_physical"/>
+  </record>
+
+  <record id="action_dina_qc_incoming_lab" model="ir.actions.act_window">
+    <field name="name">Incoming Material - Laboratory Testing</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','incoming_lab')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_incoming_lab'), 'default_inspection_type': 'incoming_lab'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_incoming_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_incoming_lab"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_incoming_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_incoming_lab"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_incoming_lab"/>
+  </record>
+
+  <record id="action_dina_qc_in_process" model="ir.actions.act_window">
+    <field name="name">In-Process Quality Control</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','in_process')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_in_process'), 'default_inspection_type': 'in_process'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_in_process" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_in_process"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_in_process" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_in_process"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_in_process"/>
+  </record>
+
+  <record id="action_dina_qc_in_process_lab" model="ir.actions.act_window">
+    <field name="name">In-Process - Laboratory Testing</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','in_process_lab')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_in_process_lab'), 'default_inspection_type': 'in_process_lab'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_in_process_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_in_process_lab"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_in_process_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_in_process_lab"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_in_process_lab"/>
+  </record>
+
+  <record id="action_dina_qc_finished_physical" model="ir.actions.act_window">
+    <field name="name">Finished Product - Quality Inspection &amp; Release</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','finished_physical')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_finished_physical'), 'default_inspection_type': 'finished_physical'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_finished_physical" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_physical"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_finished_physical" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_physical"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_finished_physical"/>
+  </record>
+
+  <record id="action_dina_qc_finished_lab" model="ir.actions.act_window">
+    <field name="name">Finished Product - Laboratory Testing</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','finished_lab')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_finished_lab'), 'default_inspection_type': 'finished_lab'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_finished_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_lab"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_finished_lab" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_lab"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_finished_lab"/>
+  </record>
+
+  <!-- Physical / Sensory Inspection (In-Process) -->
+  <record id="action_dina_qc_inproc_sensory" model="ir.actions.act_window">
+    <field name="name">In-Process - Physical/Sensory Inspection</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','in_process')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_in_process'), 'default_inspection_type': 'in_process', 'default_production_stage': 'Physical / Sensory Inspection'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_inproc_sensory" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_inproc_sensory"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_inproc_sensory" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_inproc_sensory"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_in_process"/>
+  </record>
+
+  <!-- Weight & Packaging Control (In-Process) -->
+  <record id="action_dina_qc_inproc_packaging" model="ir.actions.act_window">
+    <field name="name">In-Process - Weight &amp; Packaging Control</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','in_process')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_in_process'), 'default_inspection_type': 'in_process', 'default_production_stage': 'Packaging &amp; Weight Control'}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_inproc_packaging" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_inproc_packaging"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_list"/>
+  </record>
+  <record id="av_form_inproc_packaging" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_inproc_packaging"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_in_process"/>
+  </record>
+
+  <!-- Finished Product - Product Release -->
+  <record id="action_dina_qc_finished_release" model="ir.actions.act_window">
+    <field name="name">Finished Product - Product Release</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">[('inspection_type','=','finished_physical')]</field>
+    <field name="context" eval="{'default_template_id': ref('tmpl_finished_physical'), 'default_inspection_type': 'finished_physical', 'search_default_f_release': 1}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_finished_release" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_release"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_release_list"/>
+  </record>
+  <record id="av_form_finished_release" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_finished_release"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_finished_physical"/>
+  </record>
+
+  <!-- Non-Conformity & Corrective Action -->
+  <record id="action_dina_qc_nonconformity" model="ir.actions.act_window">
+    <field name="name">Non-Conformity &amp; Corrective Action</field>
+    <field name="res_model">dina.qc.inspection</field>
+    <field name="domain">['|', '|', ('outcome', 'in', ('hold', 'ko')), ('deviation_found', '=', 'yes'), ('state', '=', 'cancel')]</field>
+    <field name="context" eval="{'search_default_f_nc': 1}"/>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="av_list_nonconformity" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_nonconformity"/>
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_dina_qc_nc_list"/>
+  </record>
+  <record id="av_form_nonconformity" model="ir.actions.act_window.view">
+    <field name="act_window_id" ref="action_dina_qc_nonconformity"/>
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_dina_qc_form_in_process"/>
+  </record>
+
+  <!-- Template (master data) screens -->
+  <record id="view_dina_tmpl_form" model="ir.ui.view">
+    <field name="name">dina.qc.form.template.form</field>
+    <field name="model">dina.qc.form.template</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_title">
+            <label for="name" string="1. Menu / Inspection Name"/>
+            <h1><field name="name" placeholder="e.g. Incoming Material - Physical Inspection"/></h1>
+            <label for="form_title" string="Form Title"/>
+            <h3 style="color: #0b6b3a;"><field name="form_title" placeholder="e.g. Physical Incoming-Material Quality Inspection"/></h3>
+          </div>
+          <group>
+            <group string="Template Mapping">
+              <field name="inspection_type"/>
+              <field name="form_subtitle"/>
+              <field name="active" widget="boolean_toggle"/>
+            </group>
+            <group string="Where it applies">
+              <field name="workcenter_ids" widget="many2many_tags"/>
+              <field name="product_ids" widget="many2many_tags"/>
+              <field name="auto_create" invisible="inspection_type != 'in_process'"/>
+              <field name="block_workorder" invisible="inspection_type in ('incoming_lab','finished_lab')"/>
+              <field name="lab_template_id" invisible="inspection_type not in ('incoming_physical','in_process','finished_physical')"/>
+              <field name="lab_worksheet_id"/>
+            </group>
+          </group>
+
+          <div class="dina_card" style="margin-top: 15px; border: 1px solid #d5e3d9; border-radius: 8px; overflow: hidden;">
+            <div class="dina_section" style="background: #0b6b3a; color: #fff; padding: 10px 14px; font-weight: 700; font-size: 14px;">
+              <i class="fa fa-list-check"/> 2. Checklist Sections &amp; Items
+            </div>
+            <div class="dina_body" style="padding: 10px;">
+              <field name="line_ids">
+                <list editable="bottom" default_order="section_name, sequence" class="dina_table">
+                  <control>
+                    <create string="Add Checklist Item"/>
+                  </control>
+                  <field name="sequence" widget="handle"/>
+                  <field name="section_name" string="Section" width="25%"/>
+                  <field name="kind" string="Kind" optional="hide"/>
+                  <field name="name" string="Checklist Item / Parameter" width="25%"/>
+                  <field name="criteria" string="Acceptance Criteria / Target" width="30%"/>
+                  <field name="method" optional="show" width="10%"/>
+                  <field name="spec" optional="show" width="10%"/>
+                  <field name="unit" optional="show" width="8%"/>
+                  <field name="active" string="Active" widget="boolean_toggle" width="6%"/>
+                </list>
+              </field>
+            </div>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_dina_tmpl_list" model="ir.ui.view">
+    <field name="name">dina.qc.form.template.list</field>
+    <field name="model">dina.qc.form.template</field>
+    <field name="arch" type="xml">
+      <list string="Quality Inspection Checklists">
+        <field name="name" string="Menu / Inspection"/>
+        <field name="inspection_type" string="Inspection Type"/>
+        <field name="form_title" string="Form Title"/>
+        <field name="line_count" string="Items"/>
+        <field name="active" widget="boolean_toggle"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_dina_tmpl" model="ir.actions.act_window">
+    <field name="name">QC Checklist Templates</field>
+    <field name="res_model">dina.qc.form.template</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- QC CHECKLIST ITEMS (ALL ITEMS: MENU -> SECTION -> ITEM) -->
+  <record id="view_dina_qc_form_template_line_list" model="ir.ui.view">
+    <field name="name">dina.qc.form.template.line.list</field>
+    <field name="model">dina.qc.form.template.line</field>
+    <field name="arch" type="xml">
+      <list string="Quality Checklist Items" editable="bottom">
+        <field name="sequence" widget="handle"/>
+        <field name="menu_name" string="1. Menu" readonly="1"/>
+        <field name="section_name" string="2. Section"/>
+        <field name="name" string="3. Checklist Item / Parameter" width="28%"/>
+        <field name="criteria" string="Acceptance Criteria / Target" width="38%"/>
+        <field name="method" optional="show" width="10%"/>
+        <field name="spec" optional="show" width="10%"/>
+        <field name="unit" optional="show" width="6%"/>
+        <field name="active" string="Active" widget="boolean_toggle" width="8%"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_dina_qc_form_template_line_search" model="ir.ui.view">
+    <field name="name">dina.qc.form.template.line.search</field>
+    <field name="model">dina.qc.form.template.line</field>
+    <field name="arch" type="xml">
+      <search string="Quality Checklist Items">
+        <field name="name" string="Item Name"/>
+        <field name="criteria" string="Criteria"/>
+        <field name="menu_name" string="Menu"/>
+        <field name="section_name" string="Section"/>
+        <separator/>
+        <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+        <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+        <group expand="1" string="Group By">
+          <filter name="group_menu" string="1. Menu" context="{'group_by': 'menu_name'}"/>
+          <filter name="group_section" string="2. Section" context="{'group_by': 'section_name'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_dina_qc_template_line" model="ir.actions.act_window">
+    <field name="name">QC Checklist Items (Menu → Section → Items)</field>
+    <field name="res_model">dina.qc.form.template.line</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_group_menu': 1, 'search_default_group_section': 1, 'search_default_active': 1}</field>
+  </record>
+
+  <!-- Laboratory worksheet (spreadsheet design) -->
+  <record id="view_dina_lab_worksheet_list" model="ir.ui.view">
+    <field name="name">dina.qc.lab.worksheet.list</field>
+    <field name="model">dina.qc.lab.worksheet</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="inspection_type"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+        <field name="active" column_invisible="1"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_dina_lab_worksheet_form" model="ir.ui.view">
+    <field name="name">dina.qc.lab.worksheet.form</field>
+    <field name="model">dina.qc.lab.worksheet</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_spreadsheet" type="object" class="oe_stat_button" icon="fa-table">
+              <div class="o_stat_info">
+                <span class="o_stat_text">Open</span>
+                <span class="o_stat_text">Worksheet</span>
+              </div>
+            </button>
+          </div>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="inspection_type"/>
+            </group>
+            <group>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="active" invisible="1"/>
+            </group>
+          </group>
+          <field name="spreadsheet_binary_data" invisible="1"/>
+          <div class="text-muted">
+            Design the laboratory form with an Odoo spreadsheet. Use tokens like
+            <b>{{inspection_no}}</b>, <b>{{product}}</b>, <b>{{batch_no}}</b>, <b>{{sample_ref}}</b>,
+            <b>{{tested_by}}</b> so each inspection fills in its own values.
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_dina_lab_worksheet" model="ir.actions.act_window">
+    <field name="name">Lab Worksheet</field>
+    <field name="res_model">dina.qc.lab.worksheet</field>
+    <field name="view_mode">list,form</field>
+    <field name="context" eval="{'default_inspection_type': 'incoming_lab'}"/>
+  </record>
+
+  <!-- Integration with Odoo Quality Control App -->
+  <menuitem id="menu_dina_incoming" name="Incoming QC (Templates)" parent="quality_control.menu_quality_control" sequence="30" groups="dina_food_processing.group_quality_user"/>
+  <menuitem id="menu_dina_incoming_phys" name="Physical Inspection" parent="menu_dina_incoming" action="action_dina_qc_incoming_physical" sequence="1"/>
+  <menuitem id="menu_dina_incoming_lab" name="Laboratory Testing" parent="menu_dina_incoming" action="action_dina_qc_incoming_lab" sequence="2"/>
+  <menuitem id="menu_dina_inproc" name="In-Process QC (Templates)" parent="quality_control.menu_quality_control" sequence="32" groups="dina_food_processing.group_quality_user"/>
+  <menuitem id="menu_dina_inproc_stage" name="Production Stage Inspection" parent="menu_dina_inproc" action="action_dina_qc_in_process" sequence="1"/>
+  <menuitem id="menu_dina_inproc_lab" name="Laboratory Testing" parent="menu_dina_inproc" action="action_dina_qc_in_process_lab" sequence="2"/>
+  <menuitem id="menu_dina_fin" name="Finished Product (Templates)" parent="quality_control.menu_quality_control" sequence="34" groups="dina_food_processing.group_quality_user"/>
+  <menuitem id="menu_dina_fin_phys" name="Quality Inspection" parent="menu_dina_fin" action="action_dina_qc_finished_physical" sequence="1"/>
+  <menuitem id="menu_dina_fin_lab" name="Laboratory Testing" parent="menu_dina_fin" action="action_dina_qc_finished_lab" sequence="2"/>
+  <menuitem id="menu_dina_tmpl" name="QC Form Templates" parent="quality_control.menu_quality_configuration" action="action_dina_tmpl" groups="dina_food_processing.group_manager" sequence="40"/>
+  <menuitem id="menu_dina_lab_worksheet" name="Lab Worksheet" parent="quality_control.menu_quality_configuration" action="action_dina_lab_worksheet" groups="dina_food_processing.group_manager" sequence="41"/>
+</odoo>

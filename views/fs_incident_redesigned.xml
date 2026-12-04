@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- INCIDENTS & CORRECTIVE ACTIONS - FOOD SAFETY MANAGEMENT     -->
+    <!-- Designed using the proven DINA QC Template Architecture      -->
+    <!-- (Same layout & styling as Incoming Material Laboratory Form) -->
+    <!-- ============================================================ -->
+    
+    <record id="view_dina_fs_incident_form_redesigned" model="ir.ui.view">
+        <field name="name">dina.fs.incident.form</field>
+        <field name="model">dina.fs.incident</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <form string="Food Safety Compliance, Incidents &amp; Corrective Actions" class="o_dina_qc">
+                <sheet>
+                    <!-- Header with DINA Brand and Meta Cards -->
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta">
+                                <span>Record No.</span>
+                                <field name="name" nolabel="1" class="dina_bigname"/>
+                            </div>
+                            <div class="dina_meta">
+                                <span>Date Identified</span>
+                                <field name="date_identified" nolabel="1"/>
+                            </div>
+                            <div class="dina_meta">
+                                <span>Status</span>
+                                <field name="state" nolabel="1" widget="badge" 
+                                       decoration-info="state == 'open'" 
+                                       decoration-warning="state == 'progress'"
+                                       decoration-success="state == 'closed'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="dina_title">
+                        <h1>Food Safety Compliance, Incidents &amp; Corrective Actions</h1>
+                        <h3>Inspection &amp; Record Management</h3>
+                    </div>
+
+                    <!-- Hidden fields -->
+                    <field name="company_id" invisible="1"/>
+                    <field name="picking_id" invisible="1"/>
+                    <field name="production_id" invisible="1"/>
+                    <field name="qc_inspection_id" invisible="1"/>
+                    <field name="qc_lab_id" invisible="1"/>
+                    <field name="fs_inspection_id" invisible="1"/>
+
+                    <!-- Section A: Record Details -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-info-circle"/> A. Record Details
+                        </div>
+                        <div class="dina_body">
+                            <div class="dina_grid5">
+                                <div class="dina_cell">
+                                    <label for="record_type_id" string="Record Type *"/>
+                                    <field name="record_type_id" placeholder="Select type" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="source_id" string="Source *"/>
+                                    <field name="source_id" placeholder="Select source" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="warehouse_id" string="Factory / Facility *"/>
+                                    <field name="warehouse_id" placeholder="Select facility" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="area_id" string="Area / Department *"/>
+                                    <field name="area_id" placeholder="Select area / department" options="{'no_create': True}" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="process_id" string="Related Process / Activity"/>
+                                    <field name="process_id" placeholder="Select process / activity" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="dina_grid4" style="margin-top: 10px;">
+                                <div class="dina_cell">
+                                    <label for="product_id" string="Product / Material"/>
+                                    <field name="product_id" placeholder="Select product / material" options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="lot_id" string="Batch / Lot No."/>
+                                    <field name="lot_id" placeholder="Enter batch / lot no." options="{'no_create': True}"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="date_identified" string="Date Identified *"/>
+                                    <field name="date_identified" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="reported_by_id" string="Reported By *"/>
+                                    <field name="reported_by_id" placeholder="Select person" options="{'no_create': True}" required="1"/>
+                                </div>
+                            </div>
+                            <div class="dina_cell dina_severity_wrap" style="margin-top: 12px; max-width: 420px;">
+                                <label for="severity" string="Severity *"/>
+                                <field name="severity" widget="radio" options="{'horizontal': true}" required="1"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Issue / Non-Conformity Details -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-exclamation-circle"/> B. Issue / Non-Conformity Details
+                        </div>
+                        <div class="dina_body">
+                            <div class="dina_grid3">
+                                <div class="dina_cell">
+                                    <label for="description" string="Description of Issue / Non-Conformity *"/>
+                                    <field name="description" placeholder="Enter description (e.g. what was found, where, and how it was identified)" required="1"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="root_cause" string="Root Cause (if known)"/>
+                                    <field name="root_cause" placeholder="Enter root cause (if identified)"/>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="attachment_ids" string="Attachments"/>
+                                    <field name="attachment_ids" widget="many2many_binary"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Corrective & Preventive Actions -->
+                    <div class="dina_card">
+                        <div class="dina_section">
+                            <i class="fa fa-tasks"/> C. Corrective &amp; Preventive Actions
+                        </div>
+                        <div class="dina_body">
+                            <field name="action_ids" nolabel="1">
+                                <list editable="bottom" class="dina_table">
+                                    <control>
+                                        <create string="Add Action"/>
+                                    </control>
+                                    <field name="sequence" string="#" width="40px"/>
+                                    <field name="name" string="Action Description" width="28%" required="1"/>
+                                    <field name="action_type" string="Action Type (Corrective / Preventive)" width="18%"/>
+                                    <field name="user_id" string="Responsible Person" width="14%"/>
+                                    <field name="date_deadline" string="Target Completion Date" width="12%"/>
+                                    <field name="status" string="Status" width="12%" widget="badge" 
+                                           decoration-info="status == 'not_started'"
+                                           decoration-warning="status == 'in_progress'"
+                                           decoration-success="status == 'completed'"/>
+                                    <field name="remarks" string="Remarks" width="16%" placeholder="Enter remarks"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Sections D & E: Side-by-Side Cards for Verification and Overall Approval -->
+                    <div class="dina_two">
+                        <div class="dina_card">
+                            <div class="dina_section">
+                                <i class="fa fa-check-circle"/> D. Verification / Closure
+                            </div>
+                            <div class="dina_body">
+                                <div class="dina_cell dina_verification_wrap" style="margin-bottom: 12px;">
+                                    <label for="verification_result" string="Verification Result *"/>
+                                    <field name="verification_result" widget="radio" options="{'horizontal': true}"/>
+                                </div>
+                                <div class="dina_grid2" style="margin-bottom: 12px;">
+                                    <div class="dina_cell">
+                                        <label for="verified_by_id" string="Verified By *"/>
+                                        <field name="verified_by_id" placeholder="Select verifier" options="{'no_create': True}"/>
+                                    </div>
+                                    <div class="dina_cell">
+                                        <label for="verification_date" string="Verification Date *"/>
+                                        <field name="verification_date"/>
+                                    </div>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="verification_remarks" string="Verification Remarks"/>
+                                    <field name="verification_remarks" placeholder="Enter verification remarks"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dina_card">
+                            <div class="dina_section">
+                                <i class="fa fa-gavel"/> E. Overall Status &amp; Approval
+                            </div>
+                            <div class="dina_body">
+                                <div class="dina_cell dina_status_wrap" style="margin-bottom: 12px;">
+                                    <label for="state" string="Record Status *"/>
+                                    <field name="state" widget="radio" options="{'horizontal': true}" required="1"/>
+                                </div>
+                                <div class="dina_grid2" style="margin-bottom: 12px;">
+                                    <div class="dina_cell">
+                                        <label for="closed_by_id" string="Closed By"/>
+                                        <field name="closed_by_id" placeholder="Select person" options="{'no_create': True}"/>
+                                    </div>
+                                    <div class="dina_cell">
+                                        <label for="closed_date" string="Closed Date"/>
+                                        <field name="closed_date"/>
+                                    </div>
+                                </div>
+                                <div class="dina_cell">
+                                    <label for="final_remarks" string="Final Remarks"/>
+                                    <field name="final_remarks" placeholder="Enter final remarks"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action Buttons -->
+                    <div class="dina_footer">
+                        <button name="action_cancel" type="object" string="Cancel" icon="fa-arrow-left" class="btn_dina_cancel"/>
+                        <span class="dina_spacer"/>
+                        <button name="action_save_draft" type="object" string="Save as Draft" icon="fa-floppy-o" class="btn_dina_draft" invisible="state == 'closed'"/>
+                        <button name="action_close" type="object" string="Submit Record" icon="fa-check" class="btn_dina_submit" invisible="state == 'closed'"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action override for Incidents with redesigned view -->
+    <record id="action_dina_fs_incident_redesigned" model="ir.actions.act_window">
+        <field name="name">Incidents &amp; Corrective Actions</field>
+        <field name="res_model">dina.fs.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

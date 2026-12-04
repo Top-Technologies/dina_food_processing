@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- COMPANY SETTINGS - DINA SECTION                              -->
+    <!-- ============================================================ -->
+    <record id="res_config_settings_view_form_inherit_dina" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.dina</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="DINA Food Processing" string="DINA Food Processing" name="dina_food_processing" 
+                     groups="dina_food_processing.group_manager">
+                    <block title="DINA Food Processing Configuration" name="dina_settings_block">
+                        <setting id="dina_require_incoming_qc_setting"
+                                 string="Incoming QC Validation"
+                                 help="Require an accepted Incoming QC inspection before validating receipts">
+                            <field name="dina_require_incoming_qc"/>
+                        </setting>
+                        <setting id="dina_block_unreleased_delivery_setting"
+                                 string="Block Unreleased Deliveries"
+                                 help="Block delivery orders containing lots that are on hold or rejected">
+                            <field name="dina_block_unreleased_delivery"/>
+                        </setting>
+                        <setting id="dina_require_finished_release_setting"
+                                 string="Finished Product Release"
+                                 help="Require a Finished Product QC release before closing manufacturing orders">
+                            <field name="dina_require_finished_release"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_dina_food_processing_config" model="ir.actions.act_window">
+        <field name="name">DINA Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'dina_food_processing', 'bin_size': False}</field>
+    </record>
+
+</odoo>

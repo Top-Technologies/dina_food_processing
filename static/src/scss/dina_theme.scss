@@ -1,0 +1,629 @@
+/* ============================================================ */
+/* DINA FOOD PROCESSING - THEME & STYLES                        */
+/* ============================================================ */
+
+/* Brand Colors */
+$dina-green: #0b6e3f;
+$dina-deep-green: #0d4f3c;
+$dina-orange: #f25c05;
+$dina-cream: #faf8f5;
+$dina-light-green: #e8f5e9;
+
+/* Status Colors */
+$status-success: #2e7d32;
+$status-warning: #f57c00;
+$status-danger: #c62828;
+$status-info: #1565c0;
+$status-purple: #8e24aa;
+
+/* ============================================================ */
+/* SECTION BARS (Green headers for A, B, C, etc.)              */
+/* ============================================================ */
+.dina_section {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    
+    > legend, > .o_horizontal_separator {
+        background-color: $dina-green !important;
+        color: white !important;
+        padding: 0.5rem 1rem !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        border-radius: 4px !important;
+        margin-bottom: 1rem !important;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Green bar for grouped fields */
+.dina_bar {
+    background-color: $dina-green;
+    color: white;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* ============================================================ */
+/* CARD LAYOUTS (Stacked label forms)                          */
+/* ============================================================ */
+.dina_card {
+    background-color: $dina-cream;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Grid layout for forms (replaces <group>) */
+.dina_grid {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    
+    &.dina_cols_2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &.dina_cols_3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    &.dina_cols_4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Field with stacked label */
+.dina_field {
+    display: flex;
+    flex-direction: column;
+    
+    label {
+        font-weight: 500;
+        color: $dina-deep-green;
+        margin-bottom: 0.25rem;
+        font-size: 0.875rem;
+        
+        &.required::after {
+            content: " *";
+            color: $status-danger;
+        }
+    }
+    
+    input, select, textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 0.875rem;
+        
+        &:focus {
+            border-color: $dina-green;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(11, 110, 63, 0.1);
+        }
+    }
+}
+
+/* ============================================================ */
+/* BUTTONS                                                      */
+/* ============================================================ */
+.btn-dina-primary {
+    background-color: $dina-orange !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s !important;
+    
+    &:hover {
+        background-color: darken($dina-orange, 10%) !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+    }
+}
+
+.btn-dina-secondary {
+    background-color: $dina-green !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+    
+    &:hover {
+        background-color: darken($dina-green, 10%) !important;
+    }
+}
+
+/* ============================================================ */
+/* STATUS PILLS / BADGES                                        */
+/* ============================================================ */
+.badge.dina_status {
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    &.status-draft {
+        background-color: #e3f2fd;
+        color: $status-info;
+    }
+    
+    &.status-in-progress {
+        background-color: $dina-light-green;
+        color: $dina-green;
+    }
+    
+    &.status-done, &.status-accepted, &.status-released {
+        background-color: #e8f5e9;
+        color: $status-success;
+    }
+    
+    &.status-hold {
+        background-color: #fff3e0;
+        color: $status-warning;
+    }
+    
+    &.status-reject, &.status-rejected {
+        background-color: #ffebee;
+        color: $status-danger;
+    }
+    
+    &.status-testing {
+        background-color: #f3e5f5;
+        color: $status-purple;
+    }
+}
+
+/* Status dots (colored circle + text) */
+.dina_status_dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    
+    &::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    
+    &.status-success::before {
+        background-color: $status-success;
+    }
+    
+    &.status-warning::before {
+        background-color: $status-warning;
+    }
+    
+    &.status-danger::before {
+        background-color: $status-danger;
+    }
+    
+    &.status-info::before {
+        background-color: $status-info;
+    }
+    
+    &.status-purple::before {
+        background-color: $status-purple;
+    }
+}
+
+/* ============================================================ */
+/* RADIO BUTTON WIDGETS (for decision, yes/no, pass/fail)      */
+/* ============================================================ */
+.dina_choice_widget {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    
+    &.horizontal {
+        flex-direction: row;
+    }
+    
+    &.vertical {
+        flex-direction: column;
+    }
+    
+    .choice_option {
+        position: relative;
+        
+        input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            
+            &:checked + label {
+                background-color: $dina-green;
+                color: white;
+                border-color: $dina-green;
+            }
+            
+            &:disabled + label {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+        
+        label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            
+            &:hover {
+                border-color: $dina-green;
+                background-color: rgba(11, 110, 63, 0.05);
+            }
+        }
+    }
+    
+    /* Decision style (Accept/Hold/Reject) */
+    &.style-decision {
+        .choice_option {
+            input[type="radio"]:checked + label {
+                &.choice-accept, &.choice-release, &.choice-continue {
+                    background-color: $status-success;
+                    border-color: $status-success;
+                }
+                
+                &.choice-hold {
+                    background-color: $status-warning;
+                    border-color: $status-warning;
+                }
+                
+                &.choice-reject, &.choice-stop {
+                    background-color: $status-danger;
+                    border-color: $status-danger;
+                }
+            }
+        }
+    }
+    
+    /* Severity style (High/Medium/Low cards) */
+    &.style-severity {
+        .choice_option {
+            flex: 1;
+            min-width: 100px;
+            
+            label {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            input[type="radio"]:checked + label {
+                &.choice-high {
+                    background-color: $status-danger;
+                    border-color: $status-danger;
+                }
+                
+                &.choice-medium {
+                    background-color: $status-warning;
+                    border-color: $status-warning;
+                }
+                
+                &.choice-low {
+                    background-color: $status-info;
+                    border-color: $status-info;
+                }
+            }
+        }
+    }
+}
+
+/* ============================================================ */
+/* TILE SELECT WIDGET (for check types with icons)             */
+/* ============================================================ */
+.dina_tile_select {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+    
+    .tile {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        background-color: white;
+        
+        &:hover {
+            border-color: $dina-green;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        &.selected {
+            border-color: $dina-green;
+            background-color: $dina-light-green;
+            box-shadow: 0 2px 8px rgba(11, 110, 63, 0.2);
+        }
+        
+        .tile_icon {
+            font-size: 2rem;
+            color: $dina-green;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tile_label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: $dina-deep-green;
+            line-height: 1.3;
+        }
+    }
+}
+
+/* ============================================================ */
+/* TABLES / LISTS                                               */
+/* ============================================================ */
+.o_list_table {
+    .dina_editable_list {
+        tr {
+            &:hover {
+                background-color: $dina-cream;
+            }
+        }
+        
+        th {
+            background-color: $dina-green;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 0.5rem;
+        }
+        
+        td {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+    }
+}
+
+/* ============================================================ */
+/* CHECKLISTS (editable list with Pass/Fail/NA)               */
+/* ============================================================ */
+.dina_checklist {
+    .checklist_header {
+        background-color: $dina-green;
+        color: white;
+        padding: 0.5rem;
+        font-weight: 600;
+        border-radius: 4px 4px 0 0;
+    }
+    
+    .checklist_row {
+        display: grid;
+        grid-template-columns: 40px 1fr 2fr auto auto 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-bottom: 1px solid #e0e0e0;
+        align-items: center;
+        
+        &:hover {
+            background-color: $dina-cream;
+        }
+        
+        .row_number {
+            font-weight: 600;
+            color: $dina-deep-green;
+        }
+    }
+}
+
+/* ============================================================ */
+/* DASHBOARDS                                                   */
+/* ============================================================ */
+.dina_dashboard {
+    padding: 1.5rem;
+    
+    .dashboard_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        
+        h1 {
+            color: $dina-deep-green;
+            font-weight: 700;
+            font-size: 1.75rem;
+        }
+        
+        .dashboard_filters {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+    }
+    
+    .dashboard_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+        
+        .kpi_card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            
+            .kpi_label {
+                color: #666;
+                font-size: 0.875rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .kpi_value {
+                font-size: 2rem;
+                font-weight: 700;
+                color: $dina-deep-green;
+                
+                &.tone-green {
+                    color: $status-success;
+                }
+                
+                &.tone-orange {
+                    color: $status-warning;
+                }
+                
+                &.tone-red {
+                    color: $status-danger;
+                }
+                
+                &.tone-blue {
+                    color: $status-info;
+                }
+                
+                &.tone-purple {
+                    color: $status-purple;
+                }
+            }
+        }
+    }
+    
+    .dashboard_section {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        
+        .section_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid $dina-green;
+            
+            h3 {
+                color: $dina-deep-green;
+                font-weight: 600;
+                font-size: 1.1rem;
+                margin: 0;
+            }
+            
+            .section_actions {
+                display: flex;
+                gap: 0.5rem;
+            }
+        }
+    }
+}
+
+/* ============================================================ */
+/* STEP BAR (for multi-step forms like In-Process QC)          */
+/* ============================================================ */
+.o_statusbar_status {
+    .o_arrow_button {
+        &.btn-primary {
+            background-color: $dina-green !important;
+            border-color: $dina-green !important;
+        }
+    }
+}
+
+/* ============================================================ */
+/* FORM TITLE AREA                                              */
+/* ============================================================ */
+.oe_title {
+    h1 {
+        color: $dina-deep-green;
+        font-weight: 700;
+    }
+}
+
+/* ============================================================ */
+/* ALERTS & NOTIFICATIONS                                       */
+/* ============================================================ */
+.alert {
+    &.alert-dina-info {
+        background-color: #e3f2fd;
+        border-color: $status-info;
+        color: darken($status-info, 20%);
+    }
+    
+    &.alert-dina-success {
+        background-color: #e8f5e9;
+        border-color: $status-success;
+        color: darken($status-success, 20%);
+    }
+    
+    &.alert-dina-warning {
+        background-color: #fff3e0;
+        border-color: $status-warning;
+        color: darken($status-warning, 20%);
+    }
+    
+    &.alert-dina-danger {
+        background-color: #ffebee;
+        border-color: $status-danger;
+        color: darken($status-danger, 20%);
+    }
+}
+
+/* ============================================================ */
+/* MOBILE RESPONSIVENESS                                        */
+/* ============================================================ */
+@media (max-width: 768px) {
+    .dina_dashboard {
+        padding: 1rem;
+        
+        .dashboard_kpis {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    .dina_tile_select {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dina_choice_widget {
+        flex-direction: column;
+        
+        .choice_option label {
+            width: 100%;
+            text-align: center;
+        }
+    }
+}
+
+/* ============================================================ */
+/* PRINT STYLES                                                 */
+/* ============================================================ */
+@media print {
+    .o_control_panel,
+    .o_form_statusbar,
+    .oe_button_box,
+    .o_form_sheet_bg .oe_chatter {
+        display: none !important;
+    }
+    
+    .o_form_sheet {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    
+    .dina_section > legend {
+        background-color: #f0f0f0 !important;
+        color: #000 !important;
+        border: 1px solid #000 !important;
+    }
+}

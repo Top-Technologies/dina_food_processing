@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- FOOD SAFETY INCIDENT & CORRECTIVE ACTION FORM                -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_incident_form" model="ir.ui.view">
+        <field name="name">dina.fs.incident.form</field>
+        <field name="model">dina.fs.incident</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Food Safety Compliance, Incidents &amp; Corrective Actions">
+                <header>
+                    <button name="action_close" string="Close Record" type="object" 
+                            invisible="state == 'closed'" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,progress,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <div class="row mt16">
+                            <div class="col-4">
+                                <label for="date_identified" string="Date Identified"/>
+                                <field name="date_identified"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="severity" string="Severity"/>
+                                <field name="severity" widget="radio" options="{'horizontal': true, 'style': 'severity'}"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="state" string="Status"/>
+                                <field name="state" widget="badge" 
+                                       decoration-warning="state == 'open'" 
+                                       decoration-info="state == 'progress'" 
+                                       decoration-success="state == 'closed'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 1: Record Details -->
+                    <group string="1. RECORD DETAILS" class="dina_section">
+                        <group>
+                            <field name="record_type_id" string="Record Type"/>
+                            <field name="source_id" string="Source"/>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="area_id" string="Area / Department"/>
+                            <field name="process_id" string="Related Process / Activity"/>
+                        </group>
+                        <group>
+                            <field name="product_id" string="Product / Material (if applicable)"/>
+                            <field name="lot_id" string="Batch / Lot No. (if applicable)"/>
+                            <field name="date_identified" string="Date Identified"/>
+                            <field name="reported_by_id" string="Reported By" required="1"/>
+                        </group>
+                        <group string="Source Documents" colspan="2">
+                            <field name="qc_inspection_id" string="QC Inspection"/>
+                            <field name="qc_lab_id" string="QC Lab Sample"/>
+                            <field name="fs_inspection_id" string="Food Safety Inspection"/>
+                            <field name="picking_id" string="Receipt / Delivery"/>
+                            <field name="production_id" string="Manufacturing Order"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Issue / Non-Conformity Details -->
+                    <group string="2. ISSUE / NON-CONFORMITY DETAILS" class="dina_section">
+                        <field name="description" string="Description of Issue / Non-Conformity" 
+                               placeholder="Provide a detailed description (max 1000 chars)..." nolabel="1"/>
+                        <field name="root_cause" string="Root Cause (if known)" 
+                               placeholder="Describe the root cause (max 500 chars)..." nolabel="1"/>
+                        <field name="attachment_ids" string="Attachments" widget="many2many_binary" nolabel="1"/>
+                    </group>
+
+                    <!-- Section 3: Corrective & Preventive Actions -->
+                    <group string="3. CORRECTIVE &amp; PREVENTIVE ACTIONS" class="dina_section">
+                        <field name="action_ids" nolabel="1" mode="list">
+                            <list editable="bottom">
+                                <control>
+                                    <create string="Add Action"/>
+                                </control>
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Action Description" required="1"/>
+                                <field name="action_type" string="Type" required="1"/>
+                                <field name="user_id" string="Responsible Person"/>
+                                <field name="date_deadline" string="Target Completion Date"/>
+                                <field name="status" string="Status" widget="badge" 
+                                       decoration-muted="status == 'not_started'" 
+                                       decoration-info="status == 'in_progress'" 
+                                       decoration-success="status == 'completed'"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 4: Verification / Closure -->
+                    <group string="4. VERIFICATION / CLOSURE" class="dina_section">
+                        <group>
+                            <field name="verification_result" string="Verification Result" widget="radio" 
+                                   options="{'horizontal': true}"/>
+                            <field name="verified_by_id" string="Verified By"/>
+                            <field name="verification_date" string="Verification Date"/>
+                        </group>
+                        <group>
+                            <field name="verification_remarks" string="Verification Remarks" 
+                                   placeholder="Comments on effectiveness (max 500 chars)..."/>
+                        </group>
+                    </group>
+
+                    <!-- Section 5: Overall Status & Approval -->
+                    <group string="5. OVERALL STATUS &amp; APPROVAL" class="dina_section">
+                        <group>
+                            <field name="state" string="Record Status" widget="radio" 
+                                   options="{'horizontal': true}"/>
+                            <field name="closed_by_id" string="Closed By" readonly="1"/>
+                            <field name="closed_date" string="Closed Date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="final_remarks" string="Final Remarks" 
+                                   placeholder="Final comments (max 500 chars)..."/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-warning" invisible="lot_id.dina_qc_status != 'rejected'">
+                        <i class="fa fa-exclamation-triangle"/> This incident is linked to a rejected lot. Consider:
+                        <button name="action_create_scrap" string="Create Scrap" type="object" class="btn-sm btn-warning ml-3"/>
+                        <button name="action_return_to_supplier" string="Return to Supplier" type="object" class="btn-sm btn-warning ml-3" 
+                                invisible="not picking_id or picking_id.picking_type_code != 'incoming'"/>
+                    </div>
+
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- LIST VIEW FOR INCIDENTS                                      -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_incident_tree" model="ir.ui.view">
+        <field name="name">dina.fs.incident.tree</field>
+        <field name="model">dina.fs.incident</field>
+        <field name="arch" type="xml">
+            <list string="Incidents &amp; CAPA" 
+                  decoration-danger="severity == 'high'" 
+                  decoration-warning="severity == 'medium'">
+                <field name="name"/>
+                <field name="record_type_id"/>
+                <field name="date_identified"/>
+                <field name="warehouse_id"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="severity" decoration-danger="severity == 'high'" 
+                       decoration-warning="severity == 'medium'" widget="badge"/>
+                <field name="reported_by_id"/>
+                <field name="state" widget="badge" 
+                       decoration-warning="state == 'open'" 
+                       decoration-info="state == 'progress'" 
+                       decoration-success="state == 'closed'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- KANBAN VIEW FOR INCIDENTS                                    -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_incident_kanban" model="ir.ui.view">
+        <field name="name">dina.fs.incident.kanban</field>
+        <field name="model">dina.fs.incident</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="severity"/>
+                <field name="date_identified"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                    <div class="text-muted">
+                                        <field name="warehouse_id"/> - <field name="area_id"/>
+                                    </div>
+                                </div>
+                                <span t-if="record.severity.raw_value == 'high'" class="badge badge-danger">High</span>
+                                <span t-if="record.severity.raw_value == 'medium'" class="badge badge-warning">Medium</span>
+                                <span t-if="record.severity.raw_value == 'low'" class="badge badge-info">Low</span>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="description" widget="text" class="text-muted"/>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <span class="text-muted"><field name="date_identified"/></span>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="reported_by_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH VIEW FOR INCIDENTS                                    -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_incident_search" model="ir.ui.view">
+        <field name="name">dina.fs.incident.search</field>
+        <field name="model">dina.fs.incident</field>
+        <field name="arch" type="xml">
+            <search string="Incidents &amp; CAPA">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="warehouse_id"/>
+                <field name="reported_by_id"/>
+                <separator/>
+                <filter name="high" string="High Severity" domain="[('severity', '=', 'high')]"/>
+                <filter name="medium" string="Medium Severity" domain="[('severity', '=', 'medium')]"/>
+                <filter name="low" string="Low Severity" domain="[('severity', '=', 'low')]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="progress" string="In Progress" domain="[('state', '=', 'progress')]"/>
+                <filter name="closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="my_incidents" string="My Incidents" domain="[('reported_by_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_severity" string="Severity" context="{'group_by': 'severity'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_facility" string="Factory" context="{'group_by': 'warehouse_id'}"/>
+                    <filter name="group_type" string="Record Type" context="{'group_by': 'record_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- WINDOW ACTION FOR INCIDENTS                                  -->
+    <!-- ============================================================ -->
+    <record id="action_dina_fs_incident" model="ir.actions.act_window">
+        <field name="name">Incidents &amp; Corrective Actions</field>
+        <field name="res_model">dina.fs.incident</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No incidents or non-conformities found
+            </p>
+            <p>
+                Create a new incident record to track non-conformities and corrective actions.
+            </p>
+        </field>
+    </record>
+
+</odoo>

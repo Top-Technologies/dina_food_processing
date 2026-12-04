@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- STOCK LOT EXTENSIONS                                         -->
+    <!-- ============================================================ -->
+    <record id="view_stock_lot_form_inherit_dina" model="ir.ui.view">
+        <field name="name">stock.lot.form.inherit.dina</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_trigger_store_lab_check" type="object" 
+                        class="oe_stat_button" icon="fa-flask">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Store Lab Check</span>
+                    </div>
+                </button>
+                <button name="action_view_dina_inspections" type="object" 
+                        class="oe_stat_button" icon="fa-check-square"
+                        invisible="dina_inspection_count == 0">
+                    <field name="dina_inspection_count" widget="statinfo" string="Inspections"/>
+                </button>
+                <button name="action_view_dina_incidents" type="object" 
+                        class="oe_stat_button" icon="fa-exclamation-triangle"
+                        invisible="dina_incident_count == 0">
+                    <field name="dina_incident_count" widget="statinfo" string="Incidents"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="dina_qc_status" widget="badge" 
+                       decoration-success="dina_qc_status in ('accepted', 'released')" 
+                       decoration-warning="dina_qc_status == 'hold'" 
+                       decoration-danger="dina_qc_status == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- STOCK PICKING EXTENSIONS                                     -->
+    <!-- ============================================================ -->
+    <record id="view_picking_form_inherit_dina" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.dina</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_dina_qc" type="object" 
+                        class="oe_stat_button" icon="fa-check-circle"
+                        invisible="dina_qc_count == 0 or picking_type_code != 'incoming'">
+                    <field name="dina_qc_count" widget="statinfo" string="Incoming QC"/>
+                </button>
+                <button name="action_view_dina_fs" type="object" 
+                        class="oe_stat_button" icon="fa-shield"
+                        invisible="dina_fs_count == 0">
+                    <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_create_incoming_qc" string="Create Incoming QC" 
+                        type="object" class="btn-primary"
+                        invisible="picking_type_code != 'incoming' or state not in ('assigned', 'done')"/>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id']" position="after">
+                <field name="dina_qc_state" widget="badge" 
+                       invisible="picking_type_code != 'incoming'"
+                       decoration-success="dina_qc_state == 'accepted'" 
+                       decoration-warning="dina_qc_state in ('draft', 'hold')" 
+                       decoration-danger="dina_qc_state == 'rejected'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- MRP PRODUCTION EXTENSIONS                                    -->
+    <!-- ============================================================ -->
+    <record id="view_mrp_production_tree_inherit_dina" model="ir.ui.view">
+        <field name="name">mrp.production.list.inherit.dina</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_qty']" position="after">
+                <field name="dina_produced_mt" string="Produced (kg)" sum="Total Produced" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_form_inherit_dina" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.dina</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_in_process_qc" type="object" 
+                        class="oe_stat_button" icon="fa-check-circle"
+                        invisible="dina_in_process_count == 0">
+                    <field name="dina_in_process_count" widget="statinfo" string="In-Process Inspections"/>
+                </button>
+                <button name="action_view_in_process_sensory_qc" type="object" 
+                        class="oe_stat_button" icon="fa-eye"
+                        invisible="dina_in_process_sensory_count == 0">
+                    <field name="dina_in_process_sensory_count" widget="statinfo" string="Physical/Sensory"/>
+                </button>
+                <button name="action_view_in_process_lab_qc" type="object" 
+                        class="oe_stat_button" icon="fa-flask"
+                        invisible="dina_in_process_lab_count == 0">
+                    <field name="dina_in_process_lab_count" widget="statinfo" string="In-Process Lab"/>
+                </button>
+                <button name="action_view_finished_qc" type="object" 
+                        class="oe_stat_button" icon="fa-certificate"
+                        invisible="qc_finished_count == 0">
+                    <field name="qc_finished_count" widget="statinfo" string="Finished QC"/>
+                </button>
+                <button name="action_view_dina_fs" type="object" 
+                        class="oe_stat_button" icon="fa-shield"
+                        invisible="dina_fs_count == 0">
+                    <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
+                </button>
+                <button name="action_view_dina_downtime" type="object" 
+                        class="oe_stat_button" icon="fa-clock-o"
+                        invisible="dina_downtime_count == 0">
+                    <field name="dina_downtime_count" widget="statinfo" string="Downtime"/>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_trigger_fs_gmp" string="Log GMP &amp; Hygiene" type="object" 
+                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
+                        class="btn-secondary"/>
+                <button name="action_trigger_fs_pest" string="Log Pest &amp; Chemical" type="object" 
+                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
+                        class="btn-secondary"/>
+                <button name="action_trigger_fs_process" string="Log Process &amp; Environmental" type="object" 
+                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
+                        class="btn-secondary"/>
+                <button name="action_dina_hold" string="Hold" type="object" 
+                        invisible="state not in ('confirmed', 'progress', 'to_close') or dina_hold_state != 'none'" 
+                        class="btn-warning"/>
+                <button name="action_dina_stop" string="Stop" type="object" 
+                        invisible="state not in ('confirmed', 'progress', 'to_close') or dina_hold_state != 'none'" 
+                        class="btn-danger"/>
+                <button name="action_dina_resume" string="Resume" type="object" 
+                        invisible="dina_hold_state == 'none'" 
+                        class="btn-success"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="dina_line_id" string="Production Line"/>
+                <field name="dina_shift" string="Shift"/>
+                <field name="dina_batch_no" string="Batch No."/>
+                <field name="dina_material_state" widget="badge" string="Material Status"
+                       decoration-success="dina_material_state == 'ready'" 
+                       decoration-warning="dina_material_state == 'partial'" 
+                       decoration-danger="dina_material_state == 'shortage'"/>
+                <field name="dina_status" widget="badge" string="DINA Status"
+                       decoration-success="dina_status == 'completed'" 
+                       decoration-info="dina_status in ('scheduled', 'running')" 
+                       decoration-warning="dina_status == 'on_hold'" 
+                       decoration-danger="dina_status == 'stopped'"/>
+                <field name="dina_hold_state" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="after">
+                <page string="DINA" name="dina">
+                    <group>
+                        <group string="Production Metrics">
+                            <field name="dina_planned_mt" string="Planned (kg)"/>
+                            <field name="dina_produced_mt" string="Produced (kg)"/>
+                        </group>
+                        <group string="Material Balance">
+                            <field name="dina_wip_input_mt" string="WIP Input (kg)"/>
+                            <field name="dina_rework_mt" string="Rework (kg)"/>
+                            <field name="dina_rejects_mt" string="Rejects (kg)"/>
+                        </group>
+                    </group>
+                    <group string="Hold / Stop Information" invisible="dina_hold_state == 'none'">
+                        <field name="dina_hold_reason" nolabel="1" placeholder="Reason for hold or stop..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- MRP WORKCENTER EXTENSIONS                                    -->
+    <!-- ============================================================ -->
+    <record id="view_mrp_workcenter_form_inherit_dina" model="ir.ui.view">
+        <field name="name">mrp.workcenter.form.inherit.dina</field>
+        <field name="model">mrp.workcenter</field>
+        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="dina_line_id" string="DINA Production Line"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

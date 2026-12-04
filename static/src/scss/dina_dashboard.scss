@@ -1,0 +1,844 @@
+/* ========================================================================= */
+/* DINA FOOD PROCESSING - DASHBOARD STYLES (Exact match with UI mockups)     */
+/* ========================================================================= */
+
+$dina-green: #0c693a;
+$dina-dark-green: #08522c;
+$dina-orange: #eb6b1c;
+$dina-dark-orange: #d9580b;
+$dina-bg: #f8faf9;
+$dina-card-bg: #ffffff;
+$dina-title: #102a43;
+$dina-subtext: #627d98;
+$dina-border: #e9ecef;
+
+/* Ensure Odoo action manager and action wrappers give 100% height and allow client actions to scroll */
+.o_action_manager:has(.dina_dashboard_container),
+.o_action:has(.dina_dashboard_container) {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.dina_dashboard_container {
+    background-color: $dina-bg;
+    width: 100%;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 24px 80px 24px;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #212529;
+
+    /* Sleek custom scrollbar */
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+        background: #f1f3f5;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: #ced4da;
+        border-radius: 4px;
+        &:hover {
+            background: #adb5bd;
+        }
+    }
+
+    /* Header matching screenshots */
+    .dina_dashboard_header {
+        background: $dina-card-bg;
+        padding: 14px 24px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        .dina_header_left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            .dina_logo {
+                height: 48px;
+                width: auto;
+                object-fit: contain;
+            }
+
+            .dina_header_divider {
+                width: 1.5px;
+                height: 42px;
+                background-color: #dee2e6;
+            }
+
+            .dina_title_block {
+                .dashboard_title {
+                    color: $dina-title;
+                    font-size: 22px;
+                    font-weight: 700;
+                    margin: 0;
+                    letter-spacing: -0.3px;
+                }
+
+                .dashboard_subtitle {
+                    color: $dina-subtext;
+                    font-size: 13px;
+                    margin-top: 3px;
+                }
+            }
+        }
+
+        .dina_header_right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            .date_picker_wrapper {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: #f8f9fa;
+                border: 1px solid #ced4da;
+                border-radius: 6px;
+                padding: 6px 12px;
+
+                .date_picker_label {
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #495057;
+                }
+
+                .header_date_input {
+                    border: none;
+                    background: transparent;
+                    font-size: 12px;
+                    color: #212529;
+                    outline: none;
+                    cursor: pointer;
+                }
+
+                .date_sep {
+                    font-size: 12px;
+                    color: #868e96;
+                }
+            }
+
+            .btn_apply_orange {
+                background: $dina-orange;
+                color: #ffffff;
+                border: none;
+                padding: 8px 24px;
+                border-radius: 6px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.15s ease;
+
+                &:hover {
+                    background: $dina-dark-orange;
+                }
+            }
+        }
+    }
+
+    /* Filter Bar */
+    .dina_filter_bar {
+        background: $dina-card-bg;
+        padding: 12px 20px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+        .filter_row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+
+            .filter_field {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                label {
+                    margin: 0;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #343a40;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                }
+
+                .filter_select {
+                    border: 1px solid #ced4da;
+                    border-radius: 6px;
+                    padding: 6px 12px;
+                    font-size: 13px;
+                    color: #495057;
+                    background-color: #ffffff;
+                    min-width: 140px;
+                    outline: none;
+
+                    &:focus {
+                        border-color: $dina-green;
+                    }
+                }
+            }
+        }
+    }
+
+    /* KPI Cards Grid */
+    .dina_kpi_grid {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+
+        .dina_kpi_card {
+            background: $dina-card-bg;
+            border-radius: 10px;
+            padding: 14px 18px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f3f5;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1 1 180px;
+            min-width: 160px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+
+            &:hover,
+            &.clickable_kpi:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+                border-color: #cbd5e1;
+            }
+
+            &:active,
+            &.clickable_kpi:active {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            }
+
+            .kpi_icon_badge {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                flex-shrink: 0;
+
+                &.icon_tone_green { background: #ebfbee; color: #2b8a3e; }
+                &.icon_tone_orange { background: #fff4e6; color: #e8590c; }
+                &.icon_tone_red { background: #fff5f5; color: #e03131; }
+                &.icon_tone_teal { background: #e6fcf5; color: #0ca678; }
+                &.icon_tone_purple { background: #f3f0ff; color: #7950f2; }
+                &.icon_tone_blue { background: #e7f5ff; color: #1c7ed6; }
+            }
+
+            .kpi_text_block {
+                .kpi_label {
+                    font-size: 12px;
+                    font-weight: 500;
+                    color: #6c757d;
+                    margin-bottom: 4px;
+                }
+
+                .kpi_val {
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: $dina-title;
+                    line-height: 1.2;
+                }
+            }
+        }
+    }
+
+    /* Card Section Styling */
+    .dina_card_section {
+        background: $dina-card-bg;
+        border-radius: 10px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        border: 1px solid #f1f3f5;
+        margin-bottom: 20px;
+        overflow: hidden;
+
+        .section_top_bar {
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f1f3f5;
+
+            .section_title_left {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                i {
+                    font-size: 16px;
+                }
+
+                h2 {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: $dina-title;
+                    margin: 0;
+                }
+            }
+
+            .section_controls_right {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                .search_box_wrapper {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+
+                    i {
+                        position: absolute;
+                        left: 10px;
+                        font-size: 12px;
+                    }
+
+                    .table_filter_search {
+                        border: 1px solid #dee2e6;
+                        border-radius: 6px;
+                        padding: 5px 10px 5px 28px;
+                        font-size: 12px;
+                        width: 170px;
+                        outline: none;
+
+                        &:focus {
+                            border-color: $dina-green;
+                        }
+                    }
+                }
+
+                .btn_icon_export {
+                    background: #2b8a3e;
+                    color: #ffffff;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 6px 14px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    &:hover {
+                        background: darken(#2b8a3e, 8%);
+                    }
+                }
+
+                .btn_create_mo_orange {
+                    background: $dina-orange;
+                    color: #ffffff;
+                    border: none;
+                    border-radius: 6px;
+                    padding: 6px 16px;
+                    font-size: 12px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    &:hover {
+                        background: $dina-dark-orange;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Gantt Section */
+    .gantt_card {
+        .view_mode_pills {
+            display: flex;
+            background: #f1f3f5;
+            padding: 2px;
+            border-radius: 6px;
+
+            .pill_btn {
+                border: none;
+                background: transparent;
+                padding: 4px 14px;
+                font-size: 12px;
+                font-weight: 600;
+                color: #495057;
+                border-radius: 4px;
+                cursor: pointer;
+
+                &.active {
+                    background: #102a43;
+                    color: #ffffff;
+                }
+            }
+        }
+
+        .gantt_body {
+            padding: 16px 20px;
+
+            .gantt_grid {
+                .gantt_header_row, .gantt_data_row {
+                    display: flex;
+                    align-items: center;
+                    min-height: 40px;
+                    border-bottom: 1px solid #f1f3f5;
+
+                    .gantt_col_label {
+                        flex: 0 0 160px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        color: #343a40;
+                    }
+
+                    .gantt_days_cols, .gantt_bar_track {
+                        flex: 1;
+                        display: flex;
+                        position: relative;
+                        height: 36px;
+                        align-items: center;
+                    }
+
+                    .gantt_days_cols {
+                        justify-content: space-between;
+
+                        .day_head {
+                            flex: 1;
+                            text-align: center;
+                            font-size: 12px;
+                            font-weight: 600;
+                            color: #6c757d;
+                        }
+                    }
+
+                    .gantt_bar_track {
+                        background: #fdfdfd;
+
+                        .gantt_task_bar {
+                            position: absolute;
+                            height: 22px;
+                            border-radius: 12px;
+                            display: flex;
+                            align-items: center;
+                            padding: 0 10px;
+                            color: #212529;
+                            font-size: 11px;
+                            font-weight: 600;
+                            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+                            cursor: pointer;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Modern Table */
+    .table_responsive_container {
+        overflow-x: auto;
+
+        .dina_modern_table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+
+            thead {
+                background: #f8faf9;
+                border-bottom: 2px solid #e9ecef;
+
+                th {
+                    padding: 10px 14px;
+                    text-align: left;
+                    font-size: 12px;
+                    font-weight: 600;
+                    color: #495057;
+                    white-space: nowrap;
+
+                    &.th_chk { width: 36px; text-align: center; }
+                }
+            }
+
+            tbody {
+                tr {
+                    border-bottom: 1px solid #f1f3f5;
+                    transition: background-color 0.1s ease;
+
+                    &:hover {
+                        background-color: #f8fbf9;
+                    }
+
+                    td {
+                        padding: 10px 14px;
+                        color: #212529;
+                        vertical-align: middle;
+                        white-space: nowrap;
+
+                        &.td_chk { text-align: center; }
+
+                        .row_action_dots {
+                            font-weight: 900;
+                            color: #adb5bd;
+                            cursor: pointer;
+                            font-size: 16px;
+
+                            &:hover {
+                                color: $dina-green;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /* Badges */
+    .dina_badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 600;
+
+        &.badge_success, &.badge-success { background: #d3f9d8; color: #2b8a3e; }
+        &.badge_warning, &.badge-warning { background: #ffe8cc; color: #e8590c; }
+        &.badge_danger, &.badge-danger { background: #ffe3e3; color: #c92a2a; }
+        &.badge_secondary, &.badge-secondary { background: #e9ecef; color: #495057; }
+    }
+
+    /* Grid Layouts */
+    .dina_grid_row {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+
+        .dina_grid_col {
+            min-width: 0;
+        }
+    }
+
+    /* Definition Card */
+    .definition_card_wrapper {
+        .definitions_container {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+
+            .definition_box {
+                border-radius: 8px;
+                padding: 12px 16px;
+
+                &.box_hold {
+                    background: #fff9db;
+                    border: 1px solid #ffe066;
+
+                    .badge_hold {
+                        background: #ff922b;
+                        color: #ffffff;
+                    }
+                }
+
+                &.box_stopped {
+                    background: #ffe3e3;
+                    border: 1px solid #ffa8a8;
+
+                    .badge_stopped {
+                        background: #fa5252;
+                        color: #ffffff;
+                    }
+                }
+
+                .box_header {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 8px;
+
+                    .def_icon_badge {
+                        width: 26px;
+                        height: 26px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                    }
+
+                    h3 {
+                        font-size: 14px;
+                        font-weight: 700;
+                        margin: 0;
+                        color: #212529;
+                    }
+                }
+
+                .def_bullet_list {
+                    margin: 0;
+                    padding-left: 20px;
+                    font-size: 12px;
+                    color: #495057;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+
+    /* Performance Visual Row */
+    .dina_perf_wrapper {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 20px;
+
+        .perf_charts_col {
+            flex: 0 0 74%;
+            max-width: 74%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .perf_sidebar_col {
+            flex: 0 0 26%;
+            max-width: 26%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+
+            .sidebar_note_card {
+                background: $dina-card-bg;
+                border-radius: 10px;
+                padding: 12px 16px;
+                border: 1px solid #f1f3f5;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+
+                .note_card_header {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 10px;
+
+                    h3 {
+                        font-size: 13px;
+                        font-weight: 700;
+                        color: $dina-title;
+                        margin: 0;
+                    }
+                }
+
+                .line_product_table {
+                    font-size: 11px;
+
+                    .lp_row {
+                        display: flex;
+                        padding: 4px 0;
+                        border-bottom: 1px solid #f8f9fa;
+
+                        &.header {
+                            font-weight: 700;
+                            color: #495057;
+                        }
+
+                        .col_line { flex: 0 0 60px; font-weight: 600; color: #212529; }
+                        .col_prods { flex: 1; color: #6c757d; }
+                    }
+                }
+
+                .byproduct_ref_table {
+                    width: 100%;
+                    font-size: 11px;
+                    border-collapse: collapse;
+
+                    th {
+                        text-align: left;
+                        padding: 4px 0;
+                        color: #495057;
+                        border-bottom: 1px solid #dee2e6;
+                    }
+
+                    td {
+                        padding: 4px 0;
+                        color: #212529;
+                        border-bottom: 1px solid #f8f9fa;
+                    }
+                }
+            }
+        }
+    }
+
+    /* 3-Charts Row for Downtime */
+    .dina_charts_row_3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+
+        .chart_col_3 {
+            min-width: 0;
+        }
+    }
+
+    /* Chart Cards & SVGs */
+    .chart_card {
+        background: $dina-card-bg;
+        border-radius: 10px;
+        padding: 12px 14px;
+        border: 1px solid #f1f3f5;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        display: flex;
+        flex-direction: column;
+
+        .chart_header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+
+            .chart_title_left {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                h3 {
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: $dina-title;
+                    margin: 0;
+                }
+            }
+
+            .chart_legend {
+                display: flex;
+                gap: 8px;
+                font-size: 11px;
+                color: #6c757d;
+
+                .legend_item {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px;
+
+                    .legend_swatch {
+                        width: 10px;
+                        height: 10px;
+                        border-radius: 2px;
+                        display: inline-block;
+
+                        &.bg_dark_green { background: #0c693a; }
+                        &.bg_orange { background: #eb6b1c; }
+                    }
+
+                    .legend_dot {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        display: inline-block;
+                    }
+                }
+            }
+        }
+
+        .svg_chart_canvas {
+            flex: 1;
+
+            .responsive_svg {
+                width: 100%;
+                height: auto;
+                max-height: 170px;
+
+                .axis_text {
+                    font-size: 9px;
+                    fill: #868e96;
+                    text-anchor: end;
+                }
+
+                .axis_x_text {
+                    font-size: 9px;
+                    fill: #495057;
+                }
+            }
+        }
+
+        /* Donut Layout */
+        &.donut_card {
+            .donut_layout {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                .donut_svg_box {
+                    flex: 0 0 110px;
+
+                    .donut_svg {
+                        width: 110px;
+                        height: 110px;
+                    }
+                }
+
+                .donut_legend_list {
+                    flex: 1;
+                    font-size: 11px;
+
+                    .d_legend_row {
+                        display: flex;
+                        align-items: center;
+                        gap: 6px;
+                        margin-bottom: 3px;
+
+                        .d_dot {
+                            width: 8px;
+                            height: 8px;
+                            border-radius: 50%;
+                            flex-shrink: 0;
+                        }
+
+                        .d_label {
+                            color: #495057;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .dina_loading {
+        text-align: center;
+        padding: 60px 0;
+        color: $dina-green;
+
+        p {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+    }
+}

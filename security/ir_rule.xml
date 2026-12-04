@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_dina_lookup_company" model="ir.rule">
+        <field name="name">DINA lookup multi-company</field>
+        <field name="model_id" ref="model_dina_lookup"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_line_company" model="ir.rule">
+        <field name="name">DINA line multi-company</field>
+        <field name="model_id" ref="model_dina_production_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_reason_company" model="ir.rule">
+        <field name="name">DINA downtime reason multi-company</field>
+        <field name="model_id" ref="model_dina_downtime_reason"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_downtime_company" model="ir.rule">
+        <field name="name">DINA downtime multi-company</field>
+        <field name="model_id" ref="model_dina_downtime"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_reading_company" model="ir.rule">
+        <field name="name">DINA reading multi-company</field>
+        <field name="model_id" ref="model_dina_process_reading"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_adjustment_company" model="ir.rule">
+        <field name="name">DINA adjustment multi-company</field>
+        <field name="model_id" ref="model_dina_process_adjustment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_cleaning_company" model="ir.rule">
+        <field name="name">DINA cleaning multi-company</field>
+        <field name="model_id" ref="model_dina_cleaning_record"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_workforce_company" model="ir.rule">
+        <field name="name">DINA workforce multi-company</field>
+        <field name="model_id" ref="model_dina_workforce_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_qc_company" model="ir.rule">
+        <field name="name">DINA QC multi-company</field>
+        <field name="model_id" ref="model_dina_qc_inspection"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_lab_company" model="ir.rule">
+        <field name="name">DINA lab multi-company</field>
+        <field name="model_id" ref="model_dina_qc_lab"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_fs_type_company" model="ir.rule">
+        <field name="name">DINA check type multi-company</field>
+        <field name="model_id" ref="model_dina_fs_check_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_fs_company" model="ir.rule">
+        <field name="name">DINA food safety multi-company</field>
+        <field name="model_id" ref="model_dina_fs_inspection"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dina_incident_company" model="ir.rule">
+        <field name="name">DINA incident multi-company</field>
+        <field name="model_id" ref="model_dina_fs_incident"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

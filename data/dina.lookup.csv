@@ -1,0 +1,49 @@
+id,name,kind
+lookup_grade_1,Grade 1,material_grade
+lookup_grade_2,Grade 2,material_grade
+lookup_grade_3,Grade 3,material_grade
+lookup_cat_cereal,Cereal Grain,material_category
+lookup_cat_oilseed,Oilseed,material_category
+lookup_cat_other,Other,material_category
+lookup_use_milling,Milling,intended_use
+lookup_use_storage,Storage,intended_use
+lookup_use_process,Further processing,intended_use
+lookup_plan_sop,SOP-RM-01,sampling_plan
+lookup_sample_composite,Composite Sample,sample_type
+lookup_sample_spot,Spot Sample,sample_type
+lookup_loc_receiving,Receiving Area,sampling_location
+lookup_loc_line,Production Line,sampling_location
+lookup_ret_3,3 months,retention_period
+lookup_ret_6,6 months,retention_period
+lookup_pack_5,5 kg,pack_size
+lookup_pack_10,10 kg,pack_size
+lookup_pack_25,25 kg,pack_size
+lookup_pack_50,50 kg,pack_size
+lookup_pcat_wheat,Wheat Flour,product_category
+lookup_pcat_corn,Corn Flour,product_category
+lookup_pcat_teff,Teff Flour,product_category
+lookup_pgrade_special,Special Flour,product_grade
+lookup_pgrade_first,First Flour,product_grade
+lookup_pgrade_premium,Premium Flour,product_grade
+lookup_stage_clean,Cleaning,process_stage
+lookup_stage_mill,Milling,process_stage
+lookup_stage_pack,Packing,process_stage
+lookup_stage_sample,Sampling Point,process_stage
+lookup_area_prod,Production,area
+lookup_area_wh,Warehouse,area
+lookup_area_rec,Receiving,area
+lookup_area_lab,Laboratory,area
+lookup_clean_area,Production Area Cleaning,cleaning_type
+lookup_clean_equip,Equipment Cleaning,cleaning_type
+lookup_clean_san,Sanitation,cleaning_type
+lookup_inc_incident,Incident,incident_type
+lookup_inc_nc,Non-conformity,incident_type
+lookup_inc_audit,Audit finding,incident_type
+lookup_src_incoming,Incoming inspection,incident_source
+lookup_src_process,In-process,incident_source
+lookup_src_fs,Food safety,incident_source
+lookup_src_customer,Customer,incident_source
+lookup_proc_rec,Receiving,related_process
+lookup_proc_prod,Production,related_process
+lookup_proc_store,Storage,related_process
+lookup_proc_disp,Dispatch,related_process

@@ -1,0 +1,1356 @@
+/* ============================================================ */
+/* DINA Quality Inspection Forms - Redesigned                   */
+/* Matches the specification image with green section headers   */
+/* ============================================================ */
+
+/* Form Container */
+.dina_inspection_form {
+    .o_form_sheet_bg {
+        background-color: #f5f5f5 !important;
+    }
+}
+
+.dina_sheet {
+    background: #fff;
+    padding: 0 !important;
+    max-width: none !important;
+}
+
+/* Header Section with Logo and Info */
+.dina_header_section {
+    background: #fff;
+    padding: 15px 20px;
+    border-bottom: 3px solid #008751;
+    margin: -16px -16px 20px -16px;
+}
+
+/* Step Navigation (for In-Process form) */
+.dina_step_navigation {
+    background: #fff;
+    padding: 10px 20px;
+    margin: -16px -16px 20px -16px;
+    border-bottom: 2px solid #e0e0e0;
+    
+    .row {
+        gap: 10px;
+    }
+}
+
+.dina_step_btn {
+    background: #f5f5f5;
+    border: 2px solid #e0e0e0;
+    color: #666;
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    
+    .step_number {
+        display: inline-block;
+        width: 28px;
+        height: 28px;
+        line-height: 28px;
+        background: #ccc;
+        color: #fff;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    &:hover {
+        background: #e8f5e9;
+        border-color: #008751;
+        color: #008751;
+        
+        .step_number {
+            background: #00A961;
+        }
+    }
+    
+    &.active {
+        background: #008751;
+        border-color: #008751;
+        color: #fff;
+        box-shadow: 0 4px 8px rgba(0, 135, 81, 0.3);
+        
+        .step_number {
+            background: #fff;
+            color: #008751;
+        }
+    }
+}
+
+/* Section Containers */
+.dina_form_section {
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+/* Green Section Headers */
+.dina_section_header_green {
+    background: linear-gradient(135deg, #008751 0%, #00A961 100%);
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    
+    i {
+        margin-right: 8px;
+        font-size: 16px;
+    }
+}
+
+/* Warning Section Header (Orange) */
+.dina_section_header_warning {
+    background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    
+    i {
+        margin-right: 8px;
+        font-size: 16px;
+    }
+}
+
+/* Section Body */
+.dina_section_body {
+    padding: 15px;
+    background: #fafafa;
+}
+
+/* Field Table Layout */
+.dina_field_table {
+    margin-bottom: 0 !important;
+    
+    td {
+        padding: 6px 8px !important;
+        vertical-align: middle !important;
+    }
+    
+    label.dina_field_label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 3px;
+        display: block;
+    }
+    
+    .o_field_widget {
+        font-size: 12px;
+        
+        input, select, textarea {
+            font-size: 12px !important;
+            padding: 4px 8px !important;
+            border: 1px solid #ccc !important;
+            border-radius: 3px !important;
+            
+            &:focus {
+                border-color: #008751 !important;
+                box-shadow: 0 0 0 2px rgba(0, 135, 81, 0.1) !important;
+            }
+        }
+    }
+}
+
+/* Tree/List Views in Sections */
+.dina_section_body .o_list_view {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    
+    thead {
+        background: #008751;
+        color: #fff;
+        
+        th {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 8px !important;
+            border-bottom: none !important;
+        }
+    }
+    
+    tbody {
+        tr {
+            &:nth-child(even) {
+                background: #f9f9f9;
+            }
+            
+            &:hover {
+                background: #f0f8f5 !important;
+            }
+            
+            td {
+                font-size: 11px;
+                padding: 6px 8px !important;
+                border-bottom: 1px solid #eee !important;
+            }
+        }
+    }
+}
+
+/* Decision Buttons */
+.dina_section_body button[name="action_accept"],
+.dina_section_body button[name="action_hold"],
+.dina_section_body button[name="action_reject"],
+.dina_section_body button[name="action_continue_production"],
+.dina_section_body button[name="action_hold_production"],
+.dina_section_body button[name="action_stop_production"] {
+    min-height: 80px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    
+    i {
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+button[name="action_accept"],
+button[name="action_continue_production"] {
+    background: #4CAF50 !important;
+    border-color: #4CAF50 !important;
+    
+    &:hover {
+        background: #45a049 !important;
+    }
+}
+
+button[name="action_hold"],
+button[name="action_hold_production"] {
+    background: #FF9800 !important;
+    border-color: #FF9800 !important;
+    
+    &:hover {
+        background: #e68900 !important;
+    }
+}
+
+button[name="action_reject"],
+button[name="action_stop_production"] {
+    background: #F44336 !important;
+    border-color: #F44336 !important;
+    
+    &:hover {
+        background: #da190b !important;
+    }
+}
+
+/* Bottom Action Buttons */
+.dina_sheet .row.mt-4.mb-3 {
+    padding: 0 15px;
+    
+    button {
+        font-size: 13px;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        
+        &:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+    }
+}
+
+/* Badge Styling */
+.o_field_badge {
+    &.badge-info {
+        background-color: #2196F3 !important;
+    }
+    
+    &.badge-success {
+        background-color: #4CAF50 !important;
+    }
+}
+
+/* Radio Button Groups */
+.o_field_radio {
+    .o_radio_item {
+        margin-right: 15px;
+        
+        input[type="radio"] {
+            margin-right: 5px;
+        }
+        
+        label {
+            font-size: 12px;
+            font-weight: normal;
+        }
+    }
+}
+
+/* Two Column Layout */
+.row .col-6 .dina_form_section {
+    height: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .dina_field_table {
+        td {
+            display: block;
+            width: 100% !important;
+        }
+    }
+    
+    .row .col-6 {
+        width: 100%;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .dina_header_section,
+    .dina_step_navigation {
+        border-bottom: 2px solid #000;
+    }
+    
+    .dina_section_header_green,
+    .dina_section_header_warning {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #000;
+    }
+    
+    .dina_section_body button {
+        display: none !important;
+    }
+    
+    .dina_step_navigation {
+        display: none !important;
+    }
+}
+
+/* ============================================================ */
+/* ADDITIONAL STYLES FOR REDESIGNED FORMS                       */
+/* ============================================================ */
+
+/* Form Header with Logo, Title, and Date */
+.dina_form_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: #fff;
+    border-bottom: 3px solid #008751;
+    margin: -16px -16px 20px -16px;
+}
+
+.dina_header_left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    .dina_logo_small {
+        height: 50px;
+        width: auto;
+    }
+    
+    .dina_tagline_small {
+        color: #FF6600;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    }
+}
+
+.dina_header_center {
+    flex: 1;
+    text-align: center;
+    
+    .dina_form_title {
+        font-size: 22px;
+        font-weight: bold;
+        color: #000;
+        margin: 0;
+        line-height: 1.2;
+    }
+    
+    .dina_form_subtitle {
+        font-size: 16px;
+        font-weight: normal;
+        color: #666;
+        margin: 5px 0 0 0;
+    }
+}
+
+.dina_header_right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #333;
+        margin: 0;
+    }
+    
+    .dina_date_field {
+        width: 150px;
+    }
+}
+
+/* Section Headers with Numbers */
+.dina_section_header {
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.dina_green_header {
+    background: linear-gradient(135deg, #008751 0%, #00A961 100%);
+}
+
+.dina_orange_header {
+    background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+}
+
+.dina_section_number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin-right: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.dina_section_title {
+    flex: 1;
+}
+
+/* Section Subtitle */
+.dina_section_subtitle {
+    padding: 8px 20px;
+    background: #f0f0f0;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Field Groups */
+.dina_field_group {
+    padding: 15px 20px;
+    background: #fff;
+    
+    .o_form_label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #333 !important;
+        margin-bottom: 4px;
+    }
+    
+    .dina_field_label_main {
+        font-size: 11px;
+        font-weight: 600;
+        color: #333 !important;
+    }
+    
+    .dina_field_input {
+        font-size: 12px;
+        
+        input, select, textarea {
+            font-size: 12px !important;
+            padding: 6px 10px !important;
+            border: 1px solid #ccc !important;
+            border-radius: 4px !important;
+            
+            &:focus {
+                border-color: #008751 !important;
+                box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.1) !important;
+            }
+        }
+    }
+}
+
+/* Inspection Details Group */
+.dina_inspection_details {
+    padding: 15px 20px;
+    background: #fafafa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Checklist Table */
+.dina_checklist_table {
+    padding: 10px 20px 20px 20px;
+    background: #fff;
+    
+    .o_list_view {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        
+        thead {
+            background: #e8f5e9;
+            
+            th {
+                font-size: 11px;
+                font-weight: 600;
+                color: #008751 !important;
+                padding: 10px 8px !important;
+                border-bottom: 2px solid #008751 !important;
+            }
+        }
+        
+        tbody {
+            tr {
+                &:nth-child(even) {
+                    background: #f9f9f9;
+                }
+                
+                &:hover {
+                    background: #f0f8f5 !important;
+                }
+                
+                td {
+                    font-size: 11px;
+                    padding: 8px !important;
+                    border-bottom: 1px solid #eee !important;
+                }
+            }
+        }
+    }
+}
+
+/* Outcome Section */
+.dina_outcome_section {
+    padding: 20px;
+    background: #fff;
+}
+
+.dina_disposition_group {
+    border: 2px solid #008751;
+    border-radius: 8px;
+    padding: 15px;
+    
+    .dina_decision_radio {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .dina_decision_options {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .dina_decision_option {
+        flex: 1;
+        padding: 20px;
+        text-align: center;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        
+        i {
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        &.dina_accept {
+            background: #e8f5e9;
+            color: #4CAF50;
+            
+            &:hover {
+                border-color: #4CAF50;
+                box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+            }
+        }
+        
+        &.dina_hold {
+            background: #fff3e0;
+            color: #FF9800;
+            
+            &:hover {
+                border-color: #FF9800;
+                box-shadow: 0 4px 8px rgba(255, 152, 0, 0.2);
+            }
+        }
+        
+        &.dina_reject {
+            background: #ffebee;
+            color: #F44336;
+            
+            &:hover {
+                border-color: #F44336;
+                box-shadow: 0 4px 8px rgba(244, 67, 54, 0.2);
+            }
+        }
+    }
+}
+
+.dina_reason_group {
+    .dina_textarea {
+        width: 100%;
+        min-height: 100px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 12px;
+        resize: vertical;
+        
+        &:focus {
+            border-color: #008751;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 135, 81, 0.1);
+        }
+    }
+}
+
+.dina_char_count {
+    text-align: right;
+    font-size: 10px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.dina_approval_section {
+    padding: 15px 20px;
+    background: #fafafa;
+}
+
+/* Action Buttons */
+.dina_action_buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border-top: 2px solid #e0e0e0;
+}
+
+.dina_btn_draft {
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    border: 2px solid #ccc;
+    color: #666;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background: #f5f5f5;
+        border-color: #999;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+}
+
+.dina_btn_cancel {
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #fff;
+    border: 2px solid #999;
+    color: #666;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background: #f5f5f5;
+        border-color: #666;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+}
+
+.dina_btn_submit {
+    padding: 12px 30px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #FF6600;
+    border: 2px solid #FF6600;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background: #e55a00;
+        border-color: #e55a00;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(255, 102, 0, 0.3);
+    }
+}
+
+/* NC Table */
+.dina_nc_table {
+    padding: 10px 20px 20px 20px;
+    background: #fff;
+    
+    .o_list_view {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        
+        thead {
+            background: #fff3e0;
+            
+            th {
+                font-size: 11px;
+                font-weight: 600;
+                color: #FF9800 !important;
+                padding: 10px 8px !important;
+                border-bottom: 2px solid #FF9800 !important;
+            }
+        }
+        
+        tbody {
+            tr {
+                &:nth-child(even) {
+                    background: #fffaf5;
+                }
+                
+                &:hover {
+                    background: #fff8e1 !important;
+                }
+                
+                td {
+                    font-size: 11px;
+                    padding: 8px !important;
+                    border-bottom: 1px solid #eee !important;
+                }
+            }
+        }
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dina_form_header {
+        flex-direction: column;
+        text-align: center;
+        
+        .dina_header_left,
+        .dina_header_center,
+        .dina_header_right {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    }
+    
+    .dina_decision_options {
+        flex-direction: column;
+    }
+    
+    .dina_action_buttons {
+        flex-direction: column;
+        
+        button {
+            width: 100%;
+        }
+    }
+}
+
+/* ============================================================ */
+/* PEST DASHBOARD SPECIFIC STYLES                               */
+/* ============================================================ */
+
+/* Dashboard-specific inspection details layout */
+.dina_inspection_details_row {
+    padding: 15px 20px;
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    
+    > group {
+        flex: 1;
+        min-width: 200px;
+    }
+}
+
+/* Dashboard section labels (without number circles) */
+.dina_dashboard_section_label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #333;
+    padding: 10px 20px 5px 20px;
+    margin-top: 15px;
+}
+
+.dina_dashboard_section_subtitle {
+    padding: 0 20px 10px 20px;
+    background: #fff;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Dashboard Checklist Table Styling */
+.dina_dashboard_checklist {
+    thead {
+        background: #e8f5e9 !important;
+        
+        th {
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            color: #008751 !important;
+            padding: 10px 8px !important;
+            border-bottom: 2px solid #008751 !important;
+            text-align: center !important;
+        }
+    }
+    
+    tbody {
+        tr {
+            &:nth-child(even) {
+                background: #f9f9f9;
+            }
+            
+            &:hover {
+                background: #f0f8f5 !important;
+            }
+            
+            td {
+                font-size: 11px !important;
+                padding: 8px !important;
+                border-bottom: 1px solid #eee !important;
+                vertical-align: middle !important;
+            }
+            
+            /* Checkbox column */
+            td:first-child {
+                text-align: center;
+                width: 40px;
+            }
+        }
+    }
+}
+
+/* Dashboard NC Table Styling */
+.dina_dashboard_nc_table {
+    thead {
+        background: #fff3e0 !important;
+        
+        th {
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            color: #FF9800 !important;
+            padding: 10px 8px !important;
+            border-bottom: 2px solid #FF9800 !important;
+            text-align: center !important;
+        }
+    }
+    
+    tbody {
+        tr {
+            &:nth-child(even) {
+                background: #fffaf5;
+            }
+            
+            &:hover {
+                background: #fff8e1 !important;
+            }
+            
+            td {
+                font-size: 11px !important;
+                padding: 8px !important;
+                border-bottom: 1px solid #eee !important;
+                vertical-align: middle !important;
+            }
+            
+            /* Checkbox column */
+            td:first-child {
+                text-align: center;
+                width: 40px;
+            }
+        }
+    }
+}
+
+/* Responsive for dashboard */
+@media (max-width: 1400px) {
+    .dina_inspection_details_row > group {
+        flex: 1 1 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dina_inspection_details_row > group {
+        flex: 1 1 100%;
+    }
+}
+
+/* ============================================================ */
+/* INCIDENT FORM SPECIFIC STYLES                                */
+/* ============================================================ */
+
+/* Issue Details Section */
+.dina_issue_details {
+    padding: 15px 20px;
+    background: #fff;
+    
+    .dina_textarea_large {
+        width: 100%;
+        min-height: 120px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 12px;
+        resize: vertical;
+        
+        &:focus {
+            border-color: #FF9800;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+        }
+    }
+}
+
+/* Attachment Box */
+.dina_attachment_box {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        border-color: #FF9800;
+        background: #fff8f0;
+    }
+    
+    .dina_attachment_note {
+        color: #666;
+        font-size: 12px;
+        margin-top: 10px;
+        
+        i {
+            font-size: 24px;
+            color: #FF9800;
+            margin-bottom: 5px;
+            display: block;
+        }
+    }
+}
+
+/* Actions Table */
+.dina_actions_table {
+    padding: 10px 20px 20px 20px;
+    background: #fff;
+    
+    .dina_add_action_btn_container {
+        margin-bottom: 15px;
+        text-align: right;
+    }
+    
+    .o_list_view {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        
+        thead {
+            background: #fff3e0;
+            
+            th {
+                font-size: 11px !important;
+                font-weight: 600 !important;
+                color: #FF9800 !important;
+                padding: 10px 8px !important;
+                border-bottom: 2px solid #FF9800 !important;
+            }
+        }
+        
+        tbody {
+            tr {
+                &:nth-child(even) {
+                    background: #fffaf5;
+                }
+                
+                &:hover {
+                    background: #fff8e1 !important;
+                }
+                
+                td {
+                    font-size: 11px !important;
+                    padding: 8px !important;
+                    border-bottom: 1px solid #eee !important;
+                }
+            }
+        }
+    }
+}
+
+/* Two Column Layout */
+.dina_two_column_sections {
+    display: flex;
+    gap: 20px;
+    
+    .dina_column_left,
+    .dina_column_right {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* Verification Group */
+.dina_verification_group,
+.dina_status_group {
+    padding: 15px 20px;
+    background: #fff;
+}
+
+/* Severity Buttons */
+.dina_severity_buttons {
+    .dina_severity_options {
+        display: flex;
+        gap: 10px;
+    }
+    
+    .dina_severity_option {
+        flex: 1;
+        padding: 15px 10px;
+        text-align: center;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 12px;
+        font-weight: 600;
+        
+        i {
+            font-size: 20px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        &.dina_severity_high {
+            background: #ffebee;
+            color: #F44336;
+            
+            &:hover {
+                border-color: #F44336;
+                box-shadow: 0 4px 8px rgba(244, 67, 54, 0.2);
+            }
+        }
+        
+        &.dina_severity_medium {
+            background: #fff3e0;
+            color: #FF9800;
+            
+            &:hover {
+                border-color: #FF9800;
+                box-shadow: 0 4px 8px rgba(255, 152, 0, 0.2);
+            }
+        }
+        
+        &.dina_severity_low {
+            background: #e8f5e9;
+            color: #4CAF50;
+            
+            &:hover {
+                border-color: #4CAF50;
+                box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+            }
+        }
+    }
+}
+
+/* Verification Result Buttons */
+.dina_verification_options {
+    display: flex;
+    gap: 10px;
+    
+    .dina_verification_option {
+        flex: 1;
+        padding: 12px 8px;
+        text-align: center;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 11px;
+        font-weight: 600;
+        
+        i {
+            font-size: 18px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        &.dina_effective {
+            background: #e8f5e9;
+            color: #4CAF50;
+            
+            &:hover {
+                border-color: #4CAF50;
+                box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+            }
+        }
+        
+        &.dina_partial {
+            background: #fff3e0;
+            color: #FF9800;
+            
+            &:hover {
+                border-color: #FF9800;
+                box-shadow: 0 4px 8px rgba(255, 152, 0, 0.2);
+            }
+        }
+        
+        &.dina_not_effective {
+            background: #ffebee;
+            color: #F44336;
+            
+            &:hover {
+                border-color: #F44336;
+                box-shadow: 0 4px 8px rgba(244, 67, 54, 0.2);
+            }
+        }
+    }
+}
+
+/* Status Buttons */
+.dina_status_options {
+    display: flex;
+    gap: 10px;
+    
+    .dina_status_option {
+        flex: 1;
+        padding: 12px 8px;
+        text-align: center;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        font-size: 11px;
+        font-weight: 600;
+        
+        i {
+            font-size: 18px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        &.dina_status_open {
+            background: #e3f2fd;
+            color: #2196F3;
+            
+            &:hover {
+                border-color: #2196F3;
+                box-shadow: 0 4px 8px rgba(33, 150, 243, 0.2);
+            }
+        }
+        
+        &.dina_status_progress {
+            background: #fff3e0;
+            color: #FF9800;
+            
+            &:hover {
+                border-color: #FF9800;
+                box-shadow: 0 4px 8px rgba(255, 152, 0, 0.2);
+            }
+        }
+        
+        &.dina_status_closed {
+            background: #e8f5e9;
+            color: #4CAF50;
+            
+            &:hover {
+                border-color: #4CAF50;
+                box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+            }
+        }
+    }
+}
+
+/* Decision and Severity Radio Pills */
+.dina_decision_radio,
+.dina_severity_buttons {
+    .o_field_radio {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        .form-check {
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 16px 8px 28px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fff;
+            margin-bottom: 0;
+            display: inline-flex;
+            align-items: center;
+
+            &:hover {
+                border-color: #bbb;
+            }
+
+            &:has(input:checked) {
+                border-color: #27ae60;
+                background: #f1f8e9;
+                font-weight: 600;
+            }
+
+            .form-check-label {
+                cursor: pointer;
+                font-size: 13px;
+                color: #333;
+            }
+        }
+    }
+}
+
+.dina_fs_tiles_container {
+    .dina_fs_tile {
+        transition: all 0.2s ease;
+        &:hover {
+            border-color: #27ae60 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.15);
+        }
+    }
+}
+
+/* Responsive for two-column layout */
+@media (max-width: 1200px) {
+    .dina_two_column_sections {
+        flex-direction: column;
+    }
+    
+    .dina_severity_options,
+    .dina_verification_options,
+    .dina_status_options {
+        flex-direction: column;
+    }
+}
+
+/* ============================================================ */
+/* QC & FOOD SAFETY BUTTON SPACING ENHANCEMENTS                 */
+/* Ensure clean, consistent spacing between all buttons         */
+/* ============================================================ */
+
+/* Header buttons in QC and Food Safety form views */
+.o_form_view {
+    /* Form header button bar */
+    .o_form_statusbar > .o_statusbar_buttons,
+    header > .o_statusbar_buttons,
+    header {
+        button,
+        .btn {
+            margin-right: 8px !important;
+            margin-bottom: 4px;
+            
+            &:last-child {
+                margin-right: 0 !important;
+            }
+        }
+    }
+}
+
+/* Redesigned QC & Food Safety Form Action Buttons */
+.dina_inspection_form,
+.o_dina_qc,
+.dina_fs_form {
+    /* Header & stat buttons */
+    header button,
+    header .btn {
+        margin-right: 8px !important;
+        
+        &:last-child {
+            margin-right: 0 !important;
+        }
+    }
+
+    /* Smart buttons in button box */
+    .oe_button_box {
+        gap: 6px;
+        
+        .oe_stat_button,
+        .btn {
+            margin-right: 6px !important;
+            margin-bottom: 6px;
+        }
+    }
+
+    /* Decision button groups (Accept / Hold / Reject / etc.) */
+    .d-flex.gap-2 {
+        gap: 12px !important;
+    }
+
+    /* Bottom action bars (Cancel / Save Draft / Submit) */
+    .row.mt-4.mb-3 {
+        gap: 8px 0;
+        
+        [class*="col-"] {
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+        
+        button,
+        .btn {
+            letter-spacing: 0.3px;
+        }
+    }
+
+    /* Template footer action buttons */
+    .dina_footer {
+        display: flex;
+        align-items: center;
+        gap: 12px !important;
+        margin-top: 10px;
+        padding: 10px 0 20px;
+
+        button,
+        .btn {
+            margin-right: 8px !important;
+            
+            &:last-child {
+                margin-right: 0 !important;
+            }
+        }
+    }
+
+    /* Specific QC/FS custom button classes */
+    .btn_dina_cancel,
+    .btn_dina_draft,
+    .btn_dina_submit {
+        margin-right: 8px !important;
+        
+        &:last-child {
+            margin-right: 0 !important;
+        }
+    }
+}
+

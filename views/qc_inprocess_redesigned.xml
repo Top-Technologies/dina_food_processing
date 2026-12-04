@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- REDESIGNED IN-PROCESS QUALITY CONTROL FORM                   -->
+    <!-- Matches the DINA specification image with step navigation    -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_inprocess_redesigned_form" model="ir.ui.view">
+        <field name="name">dina.qc.inspection.inprocess.redesigned</field>
+        <field name="model">dina.qc.inspection</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="In-Process Quality Control" class="dina_inspection_form">
+                <header style="display: none;">
+                    <field name="state" invisible="1"/>
+                </header>
+                <sheet class="dina_sheet">
+                    <!-- DINA Header with Logo and Info -->
+                    <div class="dina_header_section">
+                        <div class="row">
+                            <div class="col-2">
+                                <img src="/dina_food_processing/static/src/img/dina_logo.png" alt="DINA" style="height: 50px;"/>
+                                <div style="font-size: 9px; color: #666; margin-top: 3px; line-height: 1.2;">
+                                    <strong>Quality You Trust. Nutrition You Deserve.</strong><br/>
+                                    Supply You Can Rely On.
+                                </div>
+                            </div>
+                            <div class="col-7 text-center">
+                                <h2 style="color: #008751; font-weight: bold; margin: 5px 0;">In-Process Quality Control</h2>
+                                <p style="color: #666; font-size: 12px; margin: 0;">Production Stage Inspection</p>
+                            </div>
+                            <div class="col-3">
+                                <table style="width: 100%; font-size: 11px;">
+                                    <tr>
+                                        <td style="text-align: right; padding: 2px 5px;"><strong>Inspection No.</strong></td>
+                                        <td style="padding: 2px 5px;"><field name="name" readonly="1" style="font-weight: bold; color: #008751;"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: right; padding: 2px 5px;"><strong>Date &amp; Time</strong></td>
+                                        <td style="padding: 2px 5px;"><field name="inspection_datetime" widget="date"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align: right; padding: 2px 5px;"><strong>Status</strong></td>
+                                        <td style="padding: 2px 5px;"><field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="clearfix mb16"/>
+
+                    <!-- Section A: Production & Batch Information -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_green">
+                            <i class="fa fa-industry"/> <strong>A. PRODUCTION &amp; BATCH INFORMATION</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <group>
+                                <group>
+                                    <field name="product_id" string="Product" options="{'no_create': True}" required="1"/>
+                                    <field name="product_category_id" string="Product Category" options="{'no_create': True}"/>
+                                    <field name="line_id" string="Production Line" options="{'no_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="process_stage_id" string="Production Stage / Sampling Point" options="{'no_create': True}"/>
+                                    <field name="lot_id" string="Batch / Lot No."/>
+                                    <field name="production_id" string="Production Order (MO)" options="{'no_create': True}"/>
+                                </group>
+                                <group>
+                                    <field name="warehouse_id" string="Factory" options="{'no_create': True}"/>
+                                    <field name="shift" string="Shift"/>
+                                    <field name="inspection_datetime" string="Date &amp; Time" widget="datetime"/>
+                                </group>
+                                <group>
+                                    <field name="inspector_id" string="QC Inspector" options="{'no_create': True}" required="1"/>
+                                    <field name="supervisor_id" string="Supervisor" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Process Control Checks -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_green">
+                            <i class="fa fa-cogs"/> <strong>B. PROCESS CONTROL CHECKS</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <field name="process_line_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Parameter"/>
+                                    <field name="requirement" string="Check / Observation"/>
+                                    <field name="result" string="Result" widget="dina_result_radio"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Two Column Layout for C and D -->
+                    <div class="row">
+                        <div class="col-6">
+                            <!-- Section C: Sampling Information -->
+                            <div class="dina_form_section">
+                                <div class="dina_section_header_green">
+                                    <i class="fa fa-flask"/> <strong>C. SAMPLING INFORMATION</strong>
+                                </div>
+                                <div class="dina_section_body">
+                                    <group>
+                                        <field name="sample_ref" string="Sample ID"/>
+                                        <field name="sampling_point" string="Sampling Point"/>
+                                        <field name="sample_datetime" string="Sample Date &amp; Time" widget="datetime"/>
+                                        <field name="sample_qty" string="Sample Quantity"/>
+                                        <field name="sample_uom_id" string="Unit" options="{'no_create': True}"/>
+                                        <field name="sample_type" string="Sample Type"/>
+                                        <field name="sampled_by_id" string="Sampled By" options="{'no_create': True}"/>
+                                        <field name="sample_purpose" string="Sample Purpose"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <!-- Section D: Physical / Sensory Inspection -->
+                            <div class="dina_form_section">
+                                <div class="dina_section_header_green">
+                                    <i class="fa fa-eye"/> <strong>D. PHYSICAL / SENSORY INSPECTION</strong>
+                                </div>
+                                <div class="dina_section_body">
+                                    <field name="sensory_line_ids" nolabel="1">
+                                        <list editable="bottom" create="0" delete="0">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="name" string="Parameter"/>
+                                            <field name="result" string="Result" widget="dina_result_radio"/>
+                                            <field name="remarks"/>
+                                        </list>
+                                    </field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section E: In-Process Laboratory Test Results -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_green">
+                            <i class="fa fa-flask"/> <strong>E. IN-PROCESS LABORATORY TEST RESULTS</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <field name="lab_line_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Test Parameter"/>
+                                    <field name="method" string="Method / Standard"/>
+                                    <field name="specification" string="Specification / Limit"/>
+                                    <field name="result_text" string="Result"/>
+                                    <field name="unit" string="Unit"/>
+                                    <field name="conformity" string="Conformity"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Section F: Weight & Packaging Process Control -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_green">
+                            <i class="fa fa-balance-scale"/> <strong>F. WEIGHT &amp; PACKAGING PROCESS CONTROL</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <field name="packaging_line_ids" nolabel="1">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Parameter"/>
+                                    <field name="specification" string="Target / Requirement"/>
+                                    <field name="result_text" string="Result"/>
+                                    <field name="conformity" string="Conformity"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </div>
+                    </div>
+
+                    <!-- Section G: Non-Conformance (If Any) -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_warning">
+                            <i class="fa fa-exclamation-triangle"/> <strong>G. NON-CONFORMANCE (IF ANY)</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <group>
+                                <group>
+                                    <field name="deviation_found" string="Deviation Found?" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="nc_description" string="Description"/>
+                                    <field name="nc_action" string="Immediate Correction / Action"/>
+                                </group>
+                                <group>
+                                    <field name="nc_responsible_id" string="Responsible Person" options="{'no_create': True}"/>
+                                    <field name="nc_due_date" string="Due Date" widget="date"/>
+                                    <field name="reinspection_required" string="Re-inspection Required?" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="reinspection_result" string="Re-inspection Result"/>
+                                </group>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Section H: In-Process Decision -->
+                    <div class="dina_form_section">
+                        <div class="dina_section_header_green">
+                            <i class="fa fa-check-circle"/> <strong>H. IN-PROCESS DECISION</strong>
+                        </div>
+                        <div class="dina_section_body">
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="o_form_label mb-2" style="font-size: 13px; font-weight: bold;">Production Status *</div>
+                                    <div class="d-flex gap-2">
+                                        <button type="object" name="action_continue_production" class="btn btn-success btn-lg flex-fill" style="border-radius: 8px;">
+                                            <i class="fa fa-play-circle fa-2x d-block mb-2"></i>
+                                            <strong>Continue Production</strong>
+                                        </button>
+                                        <button type="object" name="action_hold_production" class="btn btn-warning btn-lg flex-fill" style="border-radius: 8px;">
+                                            <i class="fa fa-pause-circle fa-2x d-block mb-2"></i>
+                                            <strong>Hold Production</strong>
+                                        </button>
+                                        <button type="object" name="action_stop_production" class="btn btn-danger btn-lg flex-fill" style="border-radius: 8px;">
+                                            <i class="fa fa-stop-circle fa-2x d-block mb-2"></i>
+                                            <strong>Stop &amp; Correct</strong>
+                                        </button>
+                                    </div>
+                                    <field name="decision" invisible="1"/>
+                                    <field name="decision_process" invisible="1"/>
+                                </div>
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="decision_comments" string="Comments"/>
+                                    <field name="decision_inspector_id" string="Inspected By" readonly="1"/>
+                                    <field name="decision_date" string="Date &amp; Time" readonly="1" widget="datetime"/>
+                                </group>
+                                <group>
+                                    <field name="supervisor_id" string="Verified By" options="{'no_create': True}"/>
+                                    <field name="authorized_datetime" string="Date &amp; Time" widget="datetime"/>
+                                </group>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row mt-4 mb-3">
+                        <div class="col-6">
+                            <button string="← Cancel" type="object" name="action_cancel" class="btn btn-secondary btn-lg w-100"/>
+                        </div>
+                        <div class="col-3">
+                            <button string="💾 Save Draft" type="object" name="action_save_draft" class="btn btn-outline-primary btn-lg w-100"/>
+                        </div>
+                        <div class="col-3">
+                            <button string="✓ Submit Inspection" type="object" name="action_submit" class="btn btn-success btn-lg w-100" invisible="state == 'done'"/>
+                        </div>
+                    </div>
+
+                    <!-- Hidden fields -->
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="workorder_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

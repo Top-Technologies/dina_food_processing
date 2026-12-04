@@ -1,0 +1,81 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acc_lookup_prod,lookup prod,model_dina_lookup,group_production_user,1,0,0,0
+acc_lookup_qual,lookup qual,model_dina_lookup,group_quality_user,1,0,0,0
+acc_lookup_fs,lookup fs,model_dina_lookup,group_fs_user,1,0,0,0
+acc_lookup_mgr,lookup mgr,model_dina_lookup,group_manager,1,1,1,1
+acc_line_prod,line prod,model_dina_production_line,group_production_user,1,0,0,0
+acc_line_qual,line qual,model_dina_production_line,group_quality_user,1,0,0,0
+acc_line_fs,line fs,model_dina_production_line,group_fs_user,1,0,0,0
+acc_line_mgr,line mgr,model_dina_production_line,group_manager,1,1,1,1
+acc_reason_prod,reason prod,model_dina_downtime_reason,group_production_user,1,0,0,0
+acc_reason_qual,reason qual,model_dina_downtime_reason,group_quality_user,1,0,0,0
+acc_reason_fs,reason fs,model_dina_downtime_reason,group_fs_user,1,0,0,0
+acc_reason_mgr,reason mgr,model_dina_downtime_reason,group_manager,1,1,1,1
+acc_dt_prod,downtime prod,model_dina_downtime,group_production_user,1,1,1,0
+acc_dt_qual,downtime qual,model_dina_downtime,group_quality_user,1,0,0,0
+acc_dt_fs,downtime fs,model_dina_downtime,group_fs_user,1,0,0,0
+acc_dt_mgr,downtime mgr,model_dina_downtime,group_manager,1,1,1,1
+acc_read_prod,reading prod,model_dina_process_reading,group_production_user,1,1,1,0
+acc_read_qual,reading qual,model_dina_process_reading,group_quality_user,1,0,0,0
+acc_read_mgr,reading mgr,model_dina_process_reading,group_manager,1,1,1,1
+acc_adj_prod,adjust prod,model_dina_process_adjustment,group_production_user,1,1,1,0
+acc_adj_qual,adjust qual,model_dina_process_adjustment,group_quality_user,1,0,0,0
+acc_adj_mgr,adjust mgr,model_dina_process_adjustment,group_manager,1,1,1,1
+acc_clean_prod,clean prod,model_dina_cleaning_record,group_production_user,1,1,1,0
+acc_clean_fs,clean fs,model_dina_cleaning_record,group_fs_user,1,1,1,0
+acc_clean_mgr,clean mgr,model_dina_cleaning_record,group_manager,1,1,1,1
+acc_work_prod,workforce prod,model_dina_workforce_log,group_production_user,1,1,1,0
+acc_work_mgr,workforce mgr,model_dina_workforce_log,group_manager,1,1,1,1
+acc_qct_qual,qc template qual,model_dina_qc_template_line,group_quality_user,1,0,0,0
+acc_qct_mgr,qc template mgr,model_dina_qc_template_line,group_manager,1,1,1,1
+acc_qcl_prod,qc line prod,model_dina_qc_line,group_production_user,1,0,0,0
+acc_qcl_qual,qc line qual,model_dina_qc_line,group_quality_user,1,1,1,0
+acc_qcl_fs,qc line fs,model_dina_qc_line,group_fs_user,1,0,0,0
+acc_qcl_mgr,qc line mgr,model_dina_qc_line,group_manager,1,1,1,1
+acc_qc_prod,qc prod,model_dina_qc_inspection,group_production_user,1,0,0,0
+acc_qc_qual,qc qual,model_dina_qc_inspection,group_quality_user,1,1,1,0
+acc_qc_fs,qc fs,model_dina_qc_inspection,group_fs_user,1,0,0,0
+acc_qc_mgr,qc mgr,model_dina_qc_inspection,group_manager,1,1,1,1
+acc_lab_prod,lab prod,model_dina_qc_lab,group_production_user,1,0,0,0
+acc_lab_qual,lab qual,model_dina_qc_lab,group_quality_user,1,1,1,0
+acc_lab_fs,lab fs,model_dina_qc_lab,group_fs_user,1,0,0,0
+acc_lab_mgr,lab mgr,model_dina_qc_lab,group_manager,1,1,1,1
+acc_fst_fs,fs type fs,model_dina_fs_check_type,group_fs_user,1,0,0,0
+acc_fst_qual,fs type qual,model_dina_fs_check_type,group_quality_user,1,0,0,0
+acc_fst_prod,fs type prod,model_dina_fs_check_type,group_production_user,1,0,0,0
+acc_fst_mgr,fs type mgr,model_dina_fs_check_type,group_manager,1,1,1,1
+acc_fstl_fs,fs template fs,model_dina_fs_template_line,group_fs_user,1,0,0,0
+acc_fstl_mgr,fs template mgr,model_dina_fs_template_line,group_manager,1,1,1,1
+acc_fsi_fs,fs inspection fs,model_dina_fs_inspection,group_fs_user,1,1,1,0
+acc_fsi_qual,fs inspection qual,model_dina_fs_inspection,group_quality_user,1,0,0,0
+acc_fsi_prod,fs inspection prod,model_dina_fs_inspection,group_production_user,1,0,0,0
+acc_fsi_mgr,fs inspection mgr,model_dina_fs_inspection,group_manager,1,1,1,1
+acc_fsil_fs,fs line fs,model_dina_fs_inspection_line,group_fs_user,1,1,1,0
+acc_fsil_qual,fs line qual,model_dina_fs_inspection_line,group_quality_user,1,0,0,0
+acc_fsil_prod,fs line prod,model_dina_fs_inspection_line,group_production_user,1,0,0,0
+acc_fsil_mgr,fs line mgr,model_dina_fs_inspection_line,group_manager,1,1,1,1
+acc_inc_fs,incident fs,model_dina_fs_incident,group_fs_user,1,1,1,0
+acc_inc_qual,incident qual,model_dina_fs_incident,group_quality_user,1,1,1,0
+acc_inc_prod,incident prod,model_dina_fs_incident,group_production_user,1,0,0,0
+acc_inc_mgr,incident mgr,model_dina_fs_incident,group_manager,1,1,1,1
+acc_inca_fs,incident action fs,model_dina_fs_incident_action,group_fs_user,1,1,1,0
+acc_inca_qual,incident action qual,model_dina_fs_incident_action,group_quality_user,1,1,1,0
+acc_inca_mgr,incident action mgr,model_dina_fs_incident_action,group_manager,1,1,1,1
+acc_dash_prod,dashboard prod,model_dina_dashboard,group_production_user,1,0,0,0
+acc_dash_qual,dashboard qual,model_dina_dashboard,group_quality_user,1,0,0,0
+acc_dash_fs,dashboard fs,model_dina_dashboard,group_fs_user,1,0,0,0
+acc_dash_mgr,dashboard mgr,model_dina_dashboard,group_manager,1,1,1,1
+acc_qc_tmpl_user,qc template user,model_dina_qc_form_template,group_quality_user,1,0,0,0
+acc_qc_tmpl_mgr,qc template mgr,model_dina_qc_form_template,group_manager,1,1,1,1
+acc_qc_tmpl_line_user,qc template line user,model_dina_qc_form_template_line,group_quality_user,1,0,0,0
+acc_qc_tmpl_line_mgr,qc template line mgr,model_dina_qc_form_template_line,group_manager,1,1,1,1
+acc_lab_sheet_user,lab spreadsheet user,model_dina_qc_lab_spreadsheet,group_quality_user,1,1,1,0
+acc_lab_sheet_mgr,lab spreadsheet manager,model_dina_qc_lab_spreadsheet,group_manager,1,1,1,1
+acc_lab_ws_user,lab worksheet user,model_dina_qc_lab_worksheet,group_quality_user,1,1,1,0
+acc_lab_ws_mgr,lab worksheet manager,model_dina_qc_lab_worksheet,group_manager,1,1,1,1
+acc_tpl_import_mgr,quality template import manager,model_dina_quality_template_import,group_manager,1,1,1,1
+acc_tpl_import_quality_mgr,quality template import quality manager,model_dina_quality_template_import,quality.group_quality_manager,1,1,1,1
+acc_qc_insp_line_user,inspection line alias user,model_dina_qc_inspection_line,group_quality_user,1,1,1,0
+acc_qc_insp_line_mgr,inspection line alias mgr,model_dina_qc_inspection_line,group_manager,1,1,1,1
+acc_qc_attr_line_user,qc attribute line user,model_dina_qc_attribute_line,group_quality_user,1,1,1,1
+acc_qc_attr_line_mgr,qc attribute line mgr,model_dina_qc_attribute_line,group_manager,1,1,1,1

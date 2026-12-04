@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- GMP, HYGIENE & SANITATION DASHBOARD/FORM                     -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_gmp_form" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.gmp.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <form string="GMP, Hygiene &amp; Sanitation Inspection">
+                <header>
+                    <button name="action_submit" string="Submit Inspection" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Draft" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Section 1: Inspection Details -->
+                    <group string="1. INSPECTION DETAILS" class="dina_section">
+                        <group>
+                            <field name="inspection_datetime" string="Date &amp; Time" required="1"/>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="area_id" string="Area / Department"/>
+                            <field name="line_id" string="Production Line"/>
+                        </group>
+                        <group>
+                            <field name="shift" string="Shift"/>
+                            <field name="inspector_id" string="Inspector / Checked By" required="1"/>
+                            <field name="check_type_id" string="Check Type" required="1" 
+                                   domain="[('category', '=', 'gmp'), ('is_category', '=', False)]"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Checklist Template -->
+                    <group string="2. CHECKLIST TEMPLATE" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Checklist Item"/>
+                                <field name="area" string="Area / Location"/>
+                                <field name="equipment_id" string="Equipment / Machine"/>
+                                <field name="requirement" string="Requirement / Standard"/>
+                                <field name="result" string="Result" widget="dina_result_radio"/>
+                                <field name="remarks"/>
+                                <field name="checked_by_id" string="Checked By"/>
+                                <field name="verified_by_id" string="Verified By"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 3: Non-Conformity & Corrective Action -->
+                    <group string="3. NON-CONFORMITY &amp; CORRECTIVE ACTION" class="dina_section">
+                        <field name="fail_line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="inspection_id" column_invisible="1"/>
+                                <field name="name" string="Checklist Item" readonly="1"/>
+                                <field name="area" string="Area" readonly="1"/>
+                                <field name="requirement" string="NC Description" readonly="1"/>
+                                <field name="immediate_action" string="Immediate Action"/>
+                                <field name="corrective_action" string="Corrective Action"/>
+                                <field name="responsible_id" string="Responsible Person"/>
+                                <field name="due_date" string="Due Date"/>
+                                <field name="nc_status" string="Status" widget="badge"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- PEST, PHYSICAL & CHEMICAL CONTROL DASHBOARD/FORM            -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_pest_form" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.pest.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Pest, Physical Hazard &amp; Chemical Control">
+                <header>
+                    <button name="action_submit" string="Submit Inspection" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Draft" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Section 1: Inspection Details -->
+                    <group string="1. INSPECTION DETAILS" class="dina_section">
+                        <group>
+                            <field name="inspection_datetime" string="Date" required="1"/>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="area_id" string="Area / Department"/>
+                            <field name="line_id" string="Production Line"/>
+                        </group>
+                        <group>
+                            <field name="shift" string="Shift"/>
+                            <field name="inspector_id" string="Inspector / Checked By" required="1"/>
+                            <field name="check_category_id" string="Check Category" 
+                                   domain="[('category', 'in', ('pest', 'physical', 'chemical')), ('is_category', '=', True)]"/>
+                            <field name="check_type_id" string="Check Type" required="1" 
+                                   domain="[('parent_id', '=', check_category_id), ('is_category', '=', False)]"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Checklist -->
+                    <group string="2. CHECKLIST" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Checklist Item"/>
+                                <field name="requirement" string="Requirement / Standard"/>
+                                <field name="frequency" string="Frequency"/>
+                                <field name="result" string="Result" widget="dina_result_radio"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 3: Non-Conformity & Corrective Action -->
+                    <group string="3. NON-CONFORMITY &amp; CORRECTIVE ACTION" class="dina_section">
+                        <field name="fail_line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0">
+                                <field name="name" string="Issue / Item" readonly="1"/>
+                                <field name="area" string="Area"/>
+                                <field name="immediate_action" string="Immediate Action"/>
+                                <field name="corrective_action" string="Corrective Action"/>
+                                <field name="responsible_id" string="Responsible"/>
+                                <field name="due_date" string="Due Date"/>
+                                <field name="nc_status" string="Status" widget="badge"/>
+                            </list>
+                        </field>
+                        <div class="col-12 mt16">
+                            <button name="action_maintenance_from_fail" string="Create Maintenance Request (for equipment failures)" 
+                                    type="object" class="btn-warning" icon="fa-wrench"
+                                    invisible="not fail_line_ids"/>
+                        </div>
+                    </group>
+
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="check_category_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- INCOMING RAW MATERIAL FOOD SAFETY INSPECTION                 -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_incoming_form" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.incoming.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Incoming Raw Material Food Safety - Inspection Checklist">
+                <header>
+                    <button name="action_submit" string="Submit Inspection" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Draft" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <div class="row mt16">
+                            <div class="col-4">
+                                <label for="inspection_datetime" string="Inspection Date"/>
+                                <field name="inspection_datetime"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="state" string="Status"/>
+                                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 1: Inspection Details -->
+                    <group string="1. INSPECTION DETAILS" class="dina_section">
+                        <group>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="receiving_location_id" string="Receiving Area"/>
+                            <field name="product_id" string="Raw Material" required="1"/>
+                            <field name="partner_id" string="Supplier"/>
+                            <field name="delivery_no" string="Delivery / Lot No."/>
+                        </group>
+                        <group>
+                            <field name="vehicle_no" string="Vehicle / Truck No."/>
+                            <field name="qty_received" string="Quantity Received"/>
+                            <field name="uom_id" string="Unit"/>
+                            <field name="inspector_id" string="Inspector / Checked By" required="1"/>
+                            <field name="inspection_datetime" string="Date &amp; Time"/>
+                            <field name="shift" string="Shift"/>
+                        </group>
+                        <group>
+                            <field name="picking_id" string="Receipt" domain="[('picking_type_code', '=', 'incoming')]"/>
+                            <field name="lot_id" string="Batch / Lot"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Checklist - Incoming Raw Material Food Safety -->
+                    <group string="2. CHECKLIST - INCOMING RAW MATERIAL FOOD SAFETY" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Checklist Item"/>
+                                <field name="requirement" string="Requirement / Standard"/>
+                                <field name="frequency" string="Frequency"/>
+                                <field name="result" string="Result" widget="dina_result_radio"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 3: Inspection Outcome & Approval -->
+                    <group string="3. INSPECTION OUTCOME &amp; APPROVAL" class="dina_section">
+                        <group>
+                            <field name="decision" string="Food Safety Disposition" widget="radio" 
+                                   options="{'horizontal': true, 'style': 'decision'}" required="1"/>
+                            <field name="decision_reason" string="Reason (required if Hold/Reject)" 
+                                   placeholder="Enter reason for Hold or Reject..." 
+                                   required="decision in ('hold', 'reject')"/>
+                        </group>
+                        <group>
+                            <field name="verifier_id" string="Verified By (Food Safety Supervisor)"/>
+                            <field name="verification_datetime" string="Verification Date &amp; Time"/>
+                            <field name="remarks" string="Additional Remarks" placeholder="Additional comments..."/>
+                        </group>
+                    </group>
+
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- PROCESS & ENVIRONMENTAL FOOD SAFETY MONITORING               -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_process_form" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.process.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <form string="Process &amp; Environmental Food Safety Monitoring">
+                <header>
+                    <button name="action_submit" string="Submit Inspection" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Draft" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Section 1: Inspection Details -->
+                    <group string="1. INSPECTION DETAILS" class="dina_section">
+                        <group>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="area_id" string="Area / Department"/>
+                            <field name="line_id" string="Production Line"/>
+                            <field name="product_id" string="Product / Material"/>
+                        </group>
+                        <group>
+                            <field name="shift" string="Shift"/>
+                            <field name="inspector_id" string="Inspector / Checked By" required="1"/>
+                            <field name="inspection_datetime" string="Date &amp; Time" required="1"/>
+                            <field name="check_type_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="production_id" string="Manufacturing Order"/>
+                            <field name="hold_production" string="Hold Production if result is Hold/Reject" 
+                                   widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Checklist - Process & Environmental Monitoring -->
+                    <group string="2. CHECKLIST - PROCESS &amp; ENVIRONMENTAL FOOD SAFETY MONITORING" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Checklist Item"/>
+                                <field name="requirement" string="Requirement / Standard"/>
+                                <field name="frequency" string="Frequency"/>
+                                <field name="result" string="Result" widget="dina_result_radio"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 3: Inspection Outcome & Approval -->
+                    <group string="3. INSPECTION OUTCOME &amp; APPROVAL" class="dina_section">
+                        <group>
+                            <field name="decision" string="Overall Result" widget="radio" 
+                                   options="{'horizontal': true, 'style': 'decision'}" required="1"/>
+                            <field name="decision_reason" string="Reason (if Hold/Reject)" 
+                                   placeholder="Describe the issue..."/>
+                        </group>
+                        <group>
+                            <field name="verifier_id" string="Verified By"/>
+                            <field name="verification_datetime" string="Verification Date &amp; Time"/>
+                            <field name="remarks" string="Additional Remarks"/>
+                        </group>
+                    </group>
+
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- TRANSPORT, LOADING, TRACEABILITY & RECALL                    -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_transport_form" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.transport.form</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <form string="Transport, Loading, Traceability &amp; Recall">
+                <header>
+                    <button name="action_submit" string="Submit Inspection" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Draft" type="object" 
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_traceability" string="Open Traceability" type="object" 
+                                class="oe_stat_button" icon="fa-sitemap"
+                                invisible="not lot_id"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Section 1: Inspection Details -->
+                    <group string="1. INSPECTION DETAILS" class="dina_section">
+                        <group>
+                            <field name="sale_order_id" string="Sales Order"/>
+                            <field name="picking_id" string="Delivery Order" domain="[('picking_type_code', '=', 'outgoing')]"/>
+                            <field name="warehouse_id" string="Factory / Facility"/>
+                            <field name="area_id" string="Area / Department"/>
+                            <field name="product_id" string="Product / Material" required="1"/>
+                            <field name="lot_id" string="Batch / Lot No." required="1"/>
+                            <field name="dispatch_date" string="Dispatch / Loading Date" required="1"/>
+                        </group>
+                        <group>
+                            <field name="vehicle_no" string="Vehicle / Truck No."/>
+                            <field name="driver" string="Transporter / Driver"/>
+                            <field name="destination" string="Destination"/>
+                            <field name="inspector_id" string="Inspector / Checked By" required="1"/>
+                            <field name="shift" string="Shift"/>
+                        </group>
+                    </group>
+
+                    <!-- Section 2: Checklist - Transport, Loading, Traceability & Recall -->
+                    <group string="2. CHECKLIST - TRANSPORT, LOADING, TRACEABILITY &amp; RECALL" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="sequence" widget="handle"/>
+                                <field name="name" string="Checklist Item"/>
+                                <field name="requirement" string="Requirement / Standard"/>
+                                <field name="frequency" string="Frequency"/>
+                                <field name="result" string="Result" widget="dina_result_radio"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section 3: Inspection Outcome & Approval -->
+                    <group string="3. INSPECTION OUTCOME &amp; APPROVAL" class="dina_section">
+                        <group>
+                            <field name="decision" string="Food Safety Disposition" widget="radio" 
+                                   options="{'horizontal': true, 'style': 'decision'}" required="1"/>
+                            <field name="decision_reason" string="Reason (if Hold/Reject)"/>
+                        </group>
+                        <group>
+                            <field name="verifier_id" string="Verified By"/>
+                            <field name="verification_datetime" string="Verification Date &amp; Time"/>
+                            <field name="remarks" string="Additional Remarks"/>
+                        </group>
+                    </group>
+
+                    <field name="inspection_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- COMMON LIST VIEW FOR FOOD SAFETY INSPECTIONS                 -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_inspection_tree" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.tree</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <list string="Food Safety Inspections" decoration-info="state == 'draft'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="inspection_type"/>
+                <field name="inspection_datetime"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="warehouse_id"/>
+                <field name="line_id"/>
+                <field name="product_id"/>
+                <field name="inspector_id"/>
+                <field name="decision" decoration-success="decision == 'accept'" 
+                       decoration-warning="decision == 'hold'" 
+                       decoration-danger="decision == 'reject'"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH VIEW FOR FOOD SAFETY INSPECTIONS                      -->
+    <!-- ============================================================ -->
+    <record id="view_dina_fs_inspection_search" model="ir.ui.view">
+        <field name="name">dina.fs.inspection.search</field>
+        <field name="model">dina.fs.inspection</field>
+        <field name="arch" type="xml">
+            <search string="Food Safety Inspections">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="line_id"/>
+                <field name="warehouse_id"/>
+                <field name="sale_order_id"/>
+                <field name="inspector_id"/>
+                <separator/>
+                <filter name="gmp" string="GMP" domain="[('inspection_type', '=', 'gmp')]"/>
+                <filter name="pest" string="Pest Control" domain="[('inspection_type', '=', 'pest')]"/>
+                <filter name="incoming" string="Incoming RM" domain="[('inspection_type', '=', 'incoming')]"/>
+                <filter name="process" string="Process &amp; Environmental" domain="[('inspection_type', '=', 'process')]"/>
+                <filter name="transport" string="Transport" domain="[('inspection_type', '=', 'transport')]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="done" string="Submitted" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="accept" string="Accepted" domain="[('decision', '=', 'accept')]"/>
+                <filter name="hold" string="Hold" domain="[('decision', '=', 'hold')]"/>
+                <filter name="reject" string="Rejected" domain="[('decision', '=', 'reject')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_type" string="Inspection Type" context="{'group_by': 'inspection_type'}"/>
+                    <filter name="group_facility" string="Factory" context="{'group_by': 'warehouse_id'}"/>
+                    <filter name="group_line" string="Production Line" context="{'group_by': 'line_id'}"/>
+                    <filter name="group_decision" string="Decision" context="{'group_by': 'decision'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- WINDOW ACTIONS FOR EACH INSPECTION TYPE                      -->
+    <!-- ============================================================ -->
+    <record id="action_dina_fs_gmp" model="ir.actions.act_window">
+        <field name="name">GMP, Hygiene &amp; Sanitation</field>
+        <field name="res_model">dina.fs.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('inspection_type', '=', 'gmp')]</field>
+        <field name="context">{'default_inspection_type': 'gmp'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_fs_inspection_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dina_food_processing.view_dina_fs_gmp_dashboard_form_redesigned')})]"/>
+    </record>
+
+    <record id="action_dina_fs_pest" model="ir.actions.act_window">
+        <field name="name">Pest, Physical &amp; Chemical Control</field>
+        <field name="res_model">dina.fs.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('inspection_type', '=', 'pest')]</field>
+        <field name="context">{'default_inspection_type': 'pest'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_fs_inspection_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dina_food_processing.view_dina_fs_pest_dashboard_form_redesigned')})]"/>
+    </record>
+
+    <record id="action_dina_fs_incoming" model="ir.actions.act_window">
+        <field name="name">Incoming Raw Material Food Safety</field>
+        <field name="res_model">dina.fs.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('inspection_type', '=', 'incoming')]</field>
+        <field name="context">{'default_inspection_type': 'incoming'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_fs_inspection_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dina_food_processing.view_dina_fs_incoming_form_redesigned')})]"/>
+    </record>
+
+    <record id="action_dina_fs_process" model="ir.actions.act_window">
+        <field name="name">Process &amp; Environmental Monitoring</field>
+        <field name="res_model">dina.fs.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('inspection_type', '=', 'process')]</field>
+        <field name="context">{'default_inspection_type': 'process'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_fs_inspection_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dina_food_processing.view_dina_fs_process_form_redesigned')})]"/>
+    </record>
+
+    <record id="action_dina_fs_transport" model="ir.actions.act_window">
+        <field name="name">Transport, Traceability &amp; Recall</field>
+        <field name="res_model">dina.fs.inspection</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('inspection_type', '=', 'transport')]</field>
+        <field name="context">{'default_inspection_type': 'transport'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_fs_inspection_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dina_food_processing.view_dina_fs_transport_form_redesigned')})]"/>
+    </record>
+
+</odoo>

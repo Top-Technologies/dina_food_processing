@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- INCOMING RAW MATERIAL LABORATORY TESTING FORM                -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_lab_incoming_form" model="ir.ui.view">
+        <field name="name">dina.qc.lab.incoming.form</field>
+        <field name="model">dina.qc.lab</field>
+        <field name="arch" type="xml">
+            <form string="Incoming Raw Material Quality Control - Laboratory Testing">
+                <header>
+                    <button name="action_submit" string="Submit Lab Results" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Testing" type="object" 
+                            invisible="state == 'draft'" groups="dina_food_processing.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <div class="row mt16">
+                            <div class="col-4">
+                                <label for="sample_datetime" string="Sample Date &amp; Time"/>
+                                <field name="sample_datetime"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="lab_status" string="Lab Status"/>
+                                <field name="lab_status" widget="badge" 
+                                       decoration-warning="lab_status == 'pending'" 
+                                       decoration-info="lab_status == 'testing'" 
+                                       decoration-success="lab_status == 'completed'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section A: Sample Information -->
+                    <group string="A. SAMPLE INFORMATION" class="dina_section">
+                        <group>
+                            <field name="product_id" string="Material Type" required="1"/>
+                            <field name="product_grade_id" string="Material Grade"/>
+                            <field name="product_category_id" string="Material Category"/>
+                            <field name="sample_qty" string="Sample Quantity"/>
+                            <field name="uom_id" string="Unit"/>
+                        </group>
+                        <group>
+                            <field name="sample_type_id" string="Sample Type"/>
+                            <field name="sampling_location_id" string="Sampling Location"/>
+                            <field name="retention_period_id" string="Retention Period"/>
+                            <field name="lot_id" string="Batch / Lot No."/>
+                            <field name="sampled_by_id" string="Sampled By"/>
+                        </group>
+                    </group>
+
+                    <!-- Section B: Laboratory Test Results -->
+                    <group string="B. LABORATORY TEST RESULTS" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom">
+                                <control>
+                                    <create string="Add Parameter"/>
+                                </control>
+                                <field name="name" string="Test Parameter" required="1"/>
+                                <field name="method" string="Method / Standard"/>
+                                <field name="specification" string="Specification / Limit"/>
+                                <field name="result_text" string="Result" required="1"/>
+                                <field name="unit" string="Unit"/>
+                                <field name="conformity" string="Conformity" widget="badge" 
+                                       decoration-success="conformity == 'conform'" 
+                                       decoration-danger="conformity == 'nonconform'"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section C: Laboratory Testing Information -->
+                    <group string="C. LABORATORY TESTING INFORMATION" class="dina_section">
+                        <group>
+                            <field name="tested_by_id" string="Tested By" required="1"/>
+                            <field name="tested_datetime" string="Date &amp; Time"/>
+                        </group>
+                        <group>
+                            <field name="lab_status" string="Lab Status" readonly="1"/>
+                            <field name="remarks" string="Remarks" placeholder="Additional comments..."/>
+                        </group>
+                    </group>
+
+                    <div class="alert alert-danger" invisible="conformity != 'nonconform'">
+                        <i class="fa fa-exclamation-triangle"/> One or more parameters are non-conforming.
+                        <button name="action_raise_incident" string="Raise Incident/CAPA" type="object" class="btn-warning ml-3"/>
+                    </div>
+
+                    <field name="stage" invisible="1"/>
+                    <field name="inspection_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- IN-PROCESS LABORATORY TESTING FORM                           -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_lab_inprocess_form" model="ir.ui.view">
+        <field name="name">dina.qc.lab.inprocess.form</field>
+        <field name="model">dina.qc.lab</field>
+        <field name="arch" type="xml">
+            <form string="In-Process Quality Control - Laboratory Testing">
+                <header>
+                    <button name="action_submit" string="Submit Lab Results" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Testing" type="object" 
+                            invisible="state == 'draft'" groups="dina_food_processing.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <div class="row mt16">
+                            <div class="col-4">
+                                <label for="sample_datetime" string="Sample Date &amp; Time"/>
+                                <field name="sample_datetime"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="lab_status" string="Lab Status"/>
+                                <field name="lab_status" widget="badge" 
+                                       decoration-warning="lab_status == 'pending'" 
+                                       decoration-info="lab_status == 'testing'" 
+                                       decoration-success="lab_status == 'completed'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section A: Sample Information -->
+                    <group string="A. SAMPLE INFORMATION" class="dina_section">
+                        <group>
+                            <field name="product_id" string="Product" required="1"/>
+                            <field name="process_stage_id" string="Production Stage / Sampling Point"/>
+                            <field name="line_id" string="Production Line"/>
+                            <field name="sample_datetime" string="Sample Date &amp; Time"/>
+                        </group>
+                        <group>
+                            <field name="sample_qty" string="Sample Quantity"/>
+                            <field name="uom_id" string="Unit"/>
+                            <field name="sample_type_id" string="Sample Type"/>
+                            <field name="sampling_location_id" string="Sampling Location"/>
+                            <field name="sampled_by_id" string="Sampled By"/>
+                        </group>
+                    </group>
+
+                    <!-- Section B: In-Process Laboratory Test Results -->
+                    <group string="B. IN-PROCESS LABORATORY TEST RESULTS" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom">
+                                <control>
+                                    <create string="Add Parameter"/>
+                                </control>
+                                <field name="name" string="Test Parameter" required="1"/>
+                                <field name="method" string="Method / Standard"/>
+                                <field name="specification" string="Specification / Limit"/>
+                                <field name="result_text" string="Result" required="1"/>
+                                <field name="unit" string="Unit"/>
+                                <field name="conformity" string="Conformity" widget="badge" 
+                                       decoration-success="conformity == 'conform'" 
+                                       decoration-danger="conformity == 'nonconform'"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section C: Laboratory Testing Information -->
+                    <group string="C. LABORATORY TESTING INFORMATION" class="dina_section">
+                        <group>
+                            <field name="tested_by_id" string="Tested By" required="1"/>
+                            <field name="tested_datetime" string="Date &amp; Time"/>
+                        </group>
+                        <group>
+                            <field name="lab_status" string="Lab Status" readonly="1"/>
+                            <field name="remarks" string="Remarks"/>
+                        </group>
+                    </group>
+
+                    <field name="stage" invisible="1"/>
+                    <field name="production_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- FINISHED PRODUCT LABORATORY TESTING FORM                     -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_lab_finished_form" model="ir.ui.view">
+        <field name="name">dina.qc.lab.finished.form</field>
+        <field name="model">dina.qc.lab</field>
+        <field name="arch" type="xml">
+            <form string="Finished Product Quality Control - Laboratory Testing">
+                <header>
+                    <button name="action_submit" string="Submit Lab Results" type="object" 
+                            invisible="state == 'done'" class="oe_highlight"/>
+                    <button name="action_draft" string="Set to Testing" type="object" 
+                            invisible="state == 'draft'" groups="dina_food_processing.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <div class="row mt16">
+                            <div class="col-4">
+                                <label for="sample_datetime" string="Sample Date &amp; Time"/>
+                                <field name="sample_datetime"/>
+                            </div>
+                            <div class="col-4">
+                                <label for="lab_status" string="Lab Status"/>
+                                <field name="lab_status" widget="badge" 
+                                       decoration-warning="lab_status == 'pending'" 
+                                       decoration-info="lab_status == 'testing'" 
+                                       decoration-success="lab_status == 'completed'"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section A: Sample Information -->
+                    <group string="A. SAMPLE INFORMATION" class="dina_section">
+                        <group>
+                            <field name="product_id" string="Product" required="1"/>
+                            <field name="product_grade_id" string="Product Grade"/>
+                            <field name="product_category_id" string="Product Category"/>
+                            <field name="pack_size_id" string="Pack Size"/>
+                            <field name="lot_id" string="Batch / Lot No."/>
+                        </group>
+                        <group>
+                            <field name="production_date" string="Production Date"/>
+                            <field name="expiry_date" string="Expiry Date"/>
+                            <field name="sample_qty" string="Sample Quantity"/>
+                            <field name="uom_id" string="Unit"/>
+                            <field name="sample_type_id" string="Sample Type"/>
+                            <field name="line_id" string="Production Line"/>
+                            <field name="sampling_location_id" string="Sampling Location"/>
+                            <field name="sampled_by_id" string="Sampled By"/>
+                        </group>
+                    </group>
+
+                    <!-- Section B: Laboratory Test Results -->
+                    <group string="B. LABORATORY TEST RESULTS" class="dina_section">
+                        <field name="line_ids" nolabel="1" mode="list">
+                            <list editable="bottom">
+                                <control>
+                                    <create string="Add Parameter"/>
+                                </control>
+                                <field name="name" string="Test Parameter" required="1"/>
+                                <field name="method" string="Method / Standard"/>
+                                <field name="specification" string="Specification / Limit"/>
+                                <field name="result_text" string="Result" required="1"/>
+                                <field name="unit" string="Unit"/>
+                                <field name="conformity" string="Conformity" widget="badge" 
+                                       decoration-success="conformity == 'conform'" 
+                                       decoration-danger="conformity == 'nonconform'"/>
+                                <field name="remarks"/>
+                            </list>
+                        </field>
+                    </group>
+
+                    <!-- Section C: Laboratory Testing Information -->
+                    <group string="C. LABORATORY TESTING INFORMATION" class="dina_section">
+                        <group>
+                            <field name="tested_by_id" string="Tested By" required="1"/>
+                            <field name="tested_datetime" string="Date &amp; Time"/>
+                        </group>
+                        <group>
+                            <field name="lab_status" string="Lab Status" readonly="1"/>
+                            <field name="remarks" string="Remarks"/>
+                        </group>
+                    </group>
+
+                    <field name="stage" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- COMMON LIST VIEW FOR LAB SAMPLES                             -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_lab_tree" model="ir.ui.view">
+        <field name="name">dina.qc.lab.tree</field>
+        <field name="model">dina.qc.lab</field>
+        <field name="arch" type="xml">
+            <list string="Laboratory Samples" decoration-info="lab_status == 'testing'" decoration-success="lab_status == 'completed'">
+                <field name="name"/>
+                <field name="stage"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="line_id"/>
+                <field name="sample_datetime"/>
+                <field name="tested_by_id"/>
+                <field name="lab_status" widget="badge"/>
+                <field name="conformity" widget="badge" decoration-success="conformity == 'conform'" decoration-danger="conformity == 'nonconform'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- SEARCH VIEW FOR LAB SAMPLES                                  -->
+    <!-- ============================================================ -->
+    <record id="view_dina_qc_lab_search" model="ir.ui.view">
+        <field name="name">dina.qc.lab.search</field>
+        <field name="model">dina.qc.lab</field>
+        <field name="arch" type="xml">
+            <search string="Laboratory Samples">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="lot_id"/>
+                <field name="line_id"/>
+                <field name="tested_by_id"/>
+                <separator/>
+                <filter name="incoming" string="Incoming" domain="[('stage', '=', 'incoming')]"/>
+                <filter name="inprocess" string="In-Process" domain="[('stage', '=', 'in_process')]"/>
+                <filter name="finished" string="Finished" domain="[('stage', '=', 'finished')]"/>
+                <separator/>
+                <filter name="pending" string="Pending" domain="[('lab_status', '=', 'pending')]"/>
+                <filter name="testing" string="Testing" domain="[('lab_status', '=', 'testing')]"/>
+                <filter name="completed" string="Completed" domain="[('lab_status', '=', 'completed')]"/>
+                <separator/>
+                <filter name="nonconform" string="Non-Conforming" domain="[('conformity', '=', 'nonconform')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_line" string="Production Line" context="{'group_by': 'line_id'}"/>
+                    <filter name="group_status" string="Lab Status" context="{'group_by': 'lab_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- WINDOW ACTIONS FOR EACH LAB STAGE                            -->
+    <!-- ============================================================ -->
+    <record id="action_dina_qc_lab_incoming" model="ir.actions.act_window">
+        <field name="name">Incoming Laboratory Testing</field>
+        <field name="res_model">dina.qc.lab</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'incoming')]</field>
+        <field name="context">{'default_stage': 'incoming'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_qc_lab_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_dina_qc_lab_incoming_form')})]"/>
+    </record>
+
+    <record id="action_dina_qc_lab_inprocess" model="ir.actions.act_window">
+        <field name="name">In-Process Laboratory Testing</field>
+        <field name="res_model">dina.qc.lab</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'in_process')]</field>
+        <field name="context">{'default_stage': 'in_process'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_qc_lab_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_dina_qc_lab_inprocess_form')})]"/>
+    </record>
+
+    <record id="action_dina_qc_lab_finished" model="ir.actions.act_window">
+        <field name="name">Finished Product Laboratory Testing</field>
+        <field name="res_model">dina.qc.lab</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stage', '=', 'finished')]</field>
+        <field name="context">{'default_stage': 'finished'}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_dina_qc_lab_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_dina_qc_lab_finished_form')})]"/>
+    </record>
+
+</odoo>

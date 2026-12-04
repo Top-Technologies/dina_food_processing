@@ -1,0 +1,7 @@
+id,name,sequence,color,company_id/id
+line_1,Line 1,1,#2e7d32,base.main_company
+line_2,Line 2,2,#ef6c00,base.main_company
+line_3,Line 3,3,#1565c0,base.main_company
+line_4,Line 4,4,#8e24aa,base.main_company
+line_5,Line 5,5,#00897b,base.main_company
+line_6,Line 6,6,#c62828,base.main_company

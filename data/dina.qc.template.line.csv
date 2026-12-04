@@ -1,0 +1,97 @@
+id,inspection_type,section,sequence,name,requirement,method,specification,unit
+qc_incoming_document_1,incoming,document,1,Supplier Approval,,,,
+qc_incoming_document_2,incoming,document,2,Certificate of Analysis (COA),,,,
+qc_incoming_document_3,incoming,document,3,Invoice / Delivery Note,,,,
+qc_incoming_document_4,incoming,document,4,Purchase Order (PO),,,,
+qc_incoming_document_5,incoming,document,5,Food Safety Certificate,,,,
+qc_incoming_document_6,incoming,document,6,Allergen / GMO Declaration,,,,
+qc_incoming_document_7,incoming,document,7,Other (specify),,,,
+qc_incoming_vehicle_1,incoming,vehicle,1,Vehicle condition (inside),,,,
+qc_incoming_vehicle_2,incoming,vehicle,2,No foreign odour,,,,
+qc_incoming_vehicle_3,incoming,vehicle,3,No evidence of pests,,,,
+qc_incoming_vehicle_4,incoming,vehicle,4,Previous load,,,,
+qc_incoming_vehicle_5,incoming,vehicle,5,Temperature (if required),,,,
+qc_incoming_vehicle_6,incoming,vehicle,6,Seals intact,,,,
+qc_incoming_vehicle_7,incoming,vehicle,7,Loading/unloading condition,,,,
+qc_incoming_visual_1,incoming,visual,1,Colour,,,,
+qc_incoming_visual_2,incoming,visual,2,Odour,,,,
+qc_incoming_visual_3,incoming,visual,3,Foreign matter (visible),,,,
+qc_incoming_visual_4,incoming,visual,4,Moisture condition,,,,
+qc_incoming_visual_5,incoming,visual,5,Insect / pest evidence,,,,
+qc_incoming_visual_6,incoming,visual,6,Broken / damaged kernels,,,,
+qc_incoming_visual_7,incoming,visual,7,Sprouted grain,,,,
+qc_incoming_visual_8,incoming,visual,8,Discoloured grain,,,,
+qc_incoming_visual_9,incoming,visual,9,Contrasting colour grain,,,,
+qc_incoming_visual_10,incoming,visual,10,Immature / shrivelled grain,,,,
+qc_incoming_visual_11,incoming,visual,11,Volcanic ash (if applicable),,,,
+qc_incoming_visual_12,incoming,visual,12,Other cereal (if any),,,,
+qc_incoming_lab_1,incoming,lab,1,Moisture Content,,,,%
+qc_incoming_lab_2,incoming,lab,2,Aflatoxin Content,,,,ppb
+qc_incoming_lab_3,incoming,lab,3,Bulk Density,,,,kg/hl
+qc_incoming_lab_4,incoming,lab,4,Gluten Content,,,,%
+qc_incoming_lab_5,incoming,lab,5,Organic Foreign Matter,,,,%
+qc_incoming_lab_6,incoming,lab,6,Inorganic Foreign Matter,,,,%
+qc_incoming_lab_7,incoming,lab,7,Broken Grain,,,,%
+qc_incoming_lab_8,incoming,lab,8,Pest / Insect-Damaged Grain,,,,%
+qc_incoming_lab_9,incoming,lab,9,Sprouted Grain,,,,%
+qc_incoming_lab_10,incoming,lab,10,Discoloured Grain,,,,%
+qc_incoming_lab_11,incoming,lab,11,Contrasting-Colour Grain,,,,%
+qc_incoming_lab_12,incoming,lab,12,Immature / Shrivelled Grain,,,,%
+qc_incoming_lab_13,incoming,lab,13,Other Cereals,,,,%
+qc_in_process_process_1,in_process,process,1,Scale accuracy,,,,
+qc_in_process_process_2,in_process,process,2,Charging / feed rate,,,,
+qc_in_process_process_3,in_process,process,3,Process flow (smooth / normal),,,,
+qc_in_process_process_4,in_process,process,4,Product handling,,,,
+qc_in_process_process_5,in_process,process,5,Accumulated / residual product (build-up),,,,
+qc_in_process_process_6,in_process,process,6,Raw material / product spillage,,,,
+qc_in_process_process_7,in_process,process,7,Unsewn / unsealed product (if applicable),,,,
+qc_in_process_process_8,in_process,process,8,Any other observation,,,,
+qc_in_process_sensory_1,in_process,sensory,1,Colour,,,,
+qc_in_process_sensory_2,in_process,sensory,2,Odour,,,,
+qc_in_process_sensory_3,in_process,sensory,3,Appearance,,,,
+qc_in_process_sensory_4,in_process,sensory,4,Visible foreign matter,,,,
+qc_in_process_sensory_5,in_process,sensory,5,Product condition,,,,
+qc_in_process_sensory_6,in_process,sensory,6,Texture (if applicable),,,,
+qc_in_process_sensory_7,in_process,sensory,7,Volcanic ash (Rechikech),,,,
+qc_in_process_sensory_8,in_process,sensory,8,Any abnormality,,,,
+qc_in_process_lab_1,in_process,lab,1,Moisture Content,,,,%
+qc_in_process_lab_2,in_process,lab,2,Colour Value / Whiteness,,,,%
+qc_in_process_lab_3,in_process,lab,3,Gluten Content,,,,%
+qc_in_process_lab_4,in_process,lab,4,Falling Number,,,,sec
+qc_in_process_lab_5,in_process,lab,5,Bulk Density,,,,kg/hl
+qc_in_process_lab_6,in_process,lab,6,Granulation / Particle Size,,,,µm
+qc_in_process_packaging_1,in_process,packaging,1,Pack weight,,,,
+qc_in_process_packaging_2,in_process,packaging,2,Weight accuracy,,,,
+qc_in_process_packaging_3,in_process,packaging,3,Packaging material condition,,,,
+qc_in_process_packaging_4,in_process,packaging,4,Sealing / sewing condition,,,,
+qc_in_process_packaging_5,in_process,packaging,5,Labeling / printing,,,,
+qc_in_process_packaging_6,in_process,packaging,6,Packaging arrangement,,,,
+qc_in_process_packaging_7,in_process,packaging,7,Product handling (during packing),,,,
+qc_in_process_packaging_8,in_process,packaging,8,Any other observation,,,,
+qc_finished_sensory_1,finished,sensory,1,Colour,,,,
+qc_finished_sensory_2,finished,sensory,2,Odour,,,,
+qc_finished_sensory_3,finished,sensory,3,Appearance,,,,
+qc_finished_sensory_4,finished,sensory,4,Visible foreign matter,,,,
+qc_finished_sensory_5,finished,sensory,5,Texture (if applicable),,,,
+qc_finished_sensory_6,finished,sensory,6,Product condition,,,,
+qc_finished_sensory_7,finished,sensory,7,Any other observation,,,,
+qc_finished_packaging_1,finished,packaging,1,"Pack weight (e.g. 5 kg, 10 kg, 25 kg, 50 kg)",,,,
+qc_finished_packaging_2,finished,packaging,2,Weight accuracy,,,,
+qc_finished_packaging_3,finished,packaging,3,Packaging material condition,,,,
+qc_finished_packaging_4,finished,packaging,4,Sealing / sewing condition,,,,
+qc_finished_packaging_5,finished,packaging,5,Labeling / printing,,,,
+qc_finished_packaging_6,finished,packaging,6,Batch no. / production date on pack,,,,
+qc_finished_packaging_7,finished,packaging,7,Overall packaging condition,,,,
+qc_finished_storage_1,finished,storage,1,Product arrangement (palletized),,,,
+qc_finished_storage_2,finished,storage,2,Storage area condition (clean & dry),,,,
+qc_finished_storage_3,finished,storage,3,No evidence of pest infestation,,,,
+qc_finished_storage_4,finished,storage,4,Temperature (if applicable),,,,
+qc_finished_storage_5,finished,storage,5,Any other observation,,,,
+qc_finished_lab_1,finished,lab,1,Moisture Content,,,,%
+qc_finished_lab_2,finished,lab,2,Ash Content,,,,%
+qc_finished_lab_3,finished,lab,3,Crude Fat Content,,,,%
+qc_finished_lab_4,finished,lab,4,Aflatoxin Content,,,,ppb
+qc_finished_lab_5,finished,lab,5,Gluten Content,,,,%
+qc_finished_lab_6,finished,lab,6,Particle Size,,,,µm
+qc_finished_lab_7,finished,lab,7,Colour / Whiteness,,,,-
+qc_finished_lab_8,finished,lab,8,Microbial Tests,,,,CFU/g

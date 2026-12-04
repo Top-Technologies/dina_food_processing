@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- UNIFIED DINA FOOD PROCESSING ROOT APP (Single Home Screen App) -->
+    <!-- ============================================================ -->
+    <menuitem id="menu_dina_root" 
+              name="DINA Food Processing" 
+              sequence="40" 
+              web_icon="dina_food_processing,static/description/icon.png"
+              groups="dina_food_processing.group_production_user,dina_food_processing.group_quality_user,dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
+    
+    <!-- ============================================================ -->
+    <!-- TOP NAVIGATION TABS (Inside DINA Food Processing)             -->
+    <!-- ============================================================ -->
+
+    <!-- 1. PRODUCTION TAB -->
+    <menuitem id="menu_dina_production_root" 
+              name="Production" 
+              parent="menu_dina_root"
+              sequence="10" 
+              groups="dina_food_processing.group_production_user,dina_food_processing.group_manager"/>
+    
+    <!-- 2. QUALITY MANAGEMENT TAB -->
+    <menuitem id="menu_dina_quality_root" 
+              name="Quality Management" 
+              parent="menu_dina_root"
+              sequence="20" 
+              groups="dina_food_processing.group_quality_user,dina_food_processing.group_manager"/>
+    
+    <!-- 3. FOOD SAFETY TAB -->
+    <menuitem id="menu_dina_fs_root" 
+              name="Food Safety" 
+              parent="menu_dina_root"
+              sequence="30" 
+              groups="dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
+
+    <!-- 4. CONFIGURATION TAB -->
+    <menuitem id="menu_dina_config_root" 
+              name="Configuration" 
+              parent="menu_dina_root"
+              sequence="90" 
+              groups="dina_food_processing.group_manager"/>
+
+    <!-- ============================================================ -->
+    <!-- PRODUCTION SUBMENUS                                          -->
+    <!-- ============================================================ -->
+    
+    <!-- Dashboards -->
+    <menuitem id="menu_production_dashboard_planning" 
+              name="Planning &amp; Schedule" 
+              parent="menu_dina_production_root" 
+              action="action_dashboard_planning"
+              sequence="10"/>
+    
+    <menuitem id="menu_production_dashboard_operations" 
+              name="Operations &amp; In-Process Control" 
+              parent="menu_dina_production_root" 
+              action="action_dashboard_operations"
+              sequence="20"/>
+    
+    <menuitem id="menu_production_dashboard_performance" 
+              name="Performance &amp; Efficiency" 
+              parent="menu_dina_production_root" 
+              action="action_dashboard_performance"
+              sequence="30"/>
+    
+    <menuitem id="menu_production_dashboard_downtime" 
+              name="Downtime &amp; Material Balance" 
+              parent="menu_dina_production_root" 
+              action="action_dashboard_downtime"
+              sequence="40"/>
+    
+    <!-- Operations Data -->
+    <menuitem id="menu_production_operations" 
+              name="Operations Data" 
+              parent="menu_dina_production_root" 
+              sequence="50"/>
+    
+    <menuitem id="menu_dina_production_boms" 
+              name="Bills of Materials" 
+              parent="menu_production_operations" 
+              action="mrp.mrp_bom_form_action" 
+              sequence="5"/>
+    
+    <menuitem id="menu_production_downtime" 
+              name="Downtime Events" 
+              parent="menu_production_operations" 
+              action="action_dina_downtime" 
+              sequence="10"/>
+    
+    <menuitem id="menu_production_readings" 
+              name="Process Readings" 
+              parent="menu_production_operations" 
+              action="action_dina_process_reading" 
+              sequence="20"/>
+    
+    <menuitem id="menu_production_adjustments" 
+              name="Process Adjustments" 
+              parent="menu_production_operations" 
+              action="action_dina_process_adjustment" 
+              sequence="30"/>
+    
+    <menuitem id="menu_production_cleaning" 
+              name="Cleaning &amp; Sanitation" 
+              parent="menu_production_operations" 
+              action="action_dina_cleaning_record" 
+              sequence="40"/>
+    
+    <menuitem id="menu_production_workforce" 
+              name="Workforce Log" 
+              parent="menu_production_operations" 
+              action="action_dina_workforce_log" 
+              sequence="50"/>
+
+    <!-- ============================================================ -->
+    <!-- QUALITY MANAGEMENT SUBMENUS (Exact 1-5 Hierarchy)            -->
+    <!-- ============================================================ -->
+    
+    <!-- 1. Incoming Material Quality Control -->
+    <menuitem id="menu_quality_incoming" 
+              name="1. Incoming Material Quality Control" 
+              parent="menu_dina_quality_root" 
+              sequence="10"/>
+    
+    <menuitem id="menu_quality_incoming_physical" 
+              name="Physical Inspection" 
+              parent="menu_quality_incoming" 
+              action="action_dina_qc_incoming_physical" 
+              sequence="10"/>
+
+    <menuitem id="menu_quality_incoming_lab" 
+              name="Laboratory Testing" 
+              parent="menu_quality_incoming" 
+              action="action_dina_qc_incoming_lab" 
+              sequence="20"/>
+    
+    <!-- 2. In-Process Quality Control -->
+    <menuitem id="menu_quality_inprocess" 
+              name="2. In-Process Quality Control" 
+              parent="menu_dina_quality_root" 
+              action="action_dina_qc_in_process"
+              sequence="20"/>
+
+    <!-- 3. Finished Product Quality Control -->
+    <menuitem id="menu_quality_finished" 
+              name="3. Finished Product Quality Control" 
+              parent="menu_dina_quality_root" 
+              sequence="30"/>
+    
+    <menuitem id="menu_quality_finished_physical" 
+              name="Quality Inspection" 
+              parent="menu_quality_finished" 
+              action="action_dina_qc_finished_physical" 
+              sequence="10"/>
+
+    <menuitem id="menu_quality_finished_lab" 
+              name="Laboratory Testing" 
+              parent="menu_quality_finished" 
+              action="action_dina_qc_finished_lab" 
+              sequence="20"/>
+
+    <!-- 4. Quality Dashboard -->
+    <menuitem id="menu_quality_dashboard" 
+              name="4. Quality Dashboard" 
+              parent="menu_dina_quality_root" 
+              action="action_dashboard_quality"
+              sequence="40"/>
+
+    <!-- Reports & Inspection History -->
+    <menuitem id="menu_quality_reports" 
+              name="Reports &amp; History" 
+              parent="menu_dina_quality_root" 
+              sequence="80"/>
+    
+    <menuitem id="menu_quality_history" 
+              name="All Inspection History" 
+              parent="menu_quality_reports" 
+              action="action_dina_qc_all" 
+              sequence="10"/>
+
+    <menuitem id="menu_quality_report_inspection_history" 
+              name="Inspection Analysis" 
+              parent="menu_quality_reports" 
+              action="action_dina_qc_all" 
+              sequence="20"/>
+
+    <!-- ============================================================ -->
+    <!-- FOOD SAFETY SUBMENUS (All 6 Standard Menus)                   -->
+    <!-- ============================================================ -->
+    
+    <menuitem id="menu_fs_incoming" 
+              name="Incoming Raw Material Food Safety" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_incoming_redesigned" 
+              sequence="5"/>
+
+    <menuitem id="menu_fs_gmp" 
+              name="GMP, Hygiene &amp; Sanitation" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_gmp" 
+              sequence="10"/>
+    
+    <menuitem id="menu_fs_pest" 
+              name="Pest, Physical &amp; Chemical" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_pest" 
+              sequence="20"/>
+    
+    <menuitem id="menu_fs_process" 
+              name="Process &amp; Environmental" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_process_redesigned" 
+              sequence="30"/>
+    
+    <menuitem id="menu_fs_transport" 
+              name="Transport, Traceability &amp; Recall" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_transport_redesigned" 
+              sequence="40"/>
+    
+    <menuitem id="menu_fs_incidents" 
+              name="Incidents &amp; Corrective Actions" 
+              parent="menu_dina_fs_root" 
+              action="action_dina_fs_incident_redesigned" 
+              sequence="50"/>
+
+    <!-- ============================================================ -->
+    <!-- UNIFIED CONFIGURATION SUBMENUS                               -->
+    <!-- ============================================================ -->
+    
+    <!-- Production Master Data -->
+    <menuitem id="menu_production_config" 
+              name="Production Master Data" 
+              parent="menu_dina_config_root" 
+              sequence="10" 
+              groups="dina_food_processing.group_manager"/>
+    
+    <menuitem id="menu_dina_bom" 
+              name="Bills of Materials" 
+              parent="menu_production_config" 
+              action="mrp.mrp_bom_form_action" 
+              sequence="5"/>
+    
+    <menuitem id="menu_dina_workcenters" 
+              name="Work Centers" 
+              parent="menu_production_config" 
+              action="mrp.mrp_workcenter_action" 
+              sequence="8"/>
+
+    <menuitem id="menu_production_lines" 
+              name="Production Lines" 
+              parent="menu_production_config" 
+              action="action_dina_production_line" 
+              sequence="10"/>
+    
+    <menuitem id="menu_production_downtime_reasons" 
+              name="Downtime Reasons" 
+              parent="menu_production_config" 
+              action="action_dina_downtime_reason" 
+              sequence="20"/>
+
+    <!-- Quality Master Data & Config -->
+    <menuitem id="menu_quality_master" 
+              name="Quality Checklists &amp; Master Data" 
+              parent="menu_dina_config_root" 
+              sequence="20" 
+              groups="dina_food_processing.group_manager"/>
+    
+    <menuitem id="menu_quality_master_templates" 
+              name="QC Checklist Templates" 
+              parent="menu_quality_master" 
+              action="action_dina_tmpl" 
+              sequence="10"/>
+
+    <menuitem id="menu_quality_master_lab_ws" 
+              name="Lab Worksheets" 
+              parent="menu_quality_master" 
+              action="action_dina_lab_worksheet" 
+              sequence="20"/>
+
+    <menuitem id="menu_quality_master_lookups" 
+              name="Lookup Values" 
+              parent="menu_quality_master" 
+              action="action_dina_lookup" 
+              sequence="30"/>
+
+    <menuitem id="menu_quality_master_import" 
+              name="Import Quality Spreadsheet (xlsx)" 
+              parent="menu_quality_master" 
+              action="action_dina_quality_template_import" 
+              groups="dina_food_processing.group_manager"
+              sequence="40"/>
+
+    <!-- Food Safety Configuration -->
+    <menuitem id="menu_fs_config" 
+              name="Food Safety Checklists &amp; Config" 
+              parent="menu_dina_config_root" 
+              sequence="30" 
+              groups="dina_food_processing.group_manager"/>
+    
+    <menuitem id="menu_fs_config_check_types" 
+              name="Food Safety Checklist Templates" 
+              parent="menu_fs_config" 
+              action="action_dina_fs_check_type" 
+              sequence="10"/>
+    
+    <!-- General Settings -->
+    <menuitem id="menu_quality_settings" 
+              name="General Settings" 
+              parent="menu_dina_config_root" 
+              action="action_dina_food_processing_config" 
+              sequence="90" 
+              groups="dina_food_processing.group_manager"/>
+
+</odoo>

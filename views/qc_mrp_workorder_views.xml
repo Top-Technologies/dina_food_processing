@@ -1,0 +1,28 @@
+<odoo>
+  <!-- Work Order Form View: Header Button -->
+  <record id="view_workorder_form_qc" model="ir.ui.view">
+    <field name="name">mrp.workorder.form.qc</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_form_view_inherit"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_qc_check" type="object" string="QC Check" icon="fa-flask" invisible="state == 'cancel'"/>
+        <field name="qc_count" invisible="1"/>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Work Order Table / List View inside Manufacturing Order -->
+  <record id="view_workorder_tree_qc" model="ir.ui.view">
+    <field name="name">mrp.workorder.tree.qc</field>
+    <field name="model">mrp.workorder</field>
+    <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='state']" position="after">
+        <button name="action_qc_check" type="object" string="QC Check" icon="fa-flask" 
+                class="btn-sm btn-outline-primary" invisible="state == 'cancel'"/>
+        <field name="qc_count" column_invisible="1"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

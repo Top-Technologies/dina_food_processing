@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- ============================================================ -->
+    <!-- MAIN DINA DASHBOARD TEMPLATE                                 -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.DinaDashboard">
+        <div class="dina_dashboard_container">
+            <!-- Header matching Screenshots -->
+            <div class="dina_dashboard_header">
+                <div class="dina_header_left">
+                    <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="DINA Food Processing" class="dina_logo"/>
+                    <div class="dina_header_divider"/>
+                    <div class="dina_title_block" t-if="state.data">
+                        <h1 class="dashboard_title"><t t-esc="state.data.title"/></h1>
+                        <div class="dashboard_subtitle" t-if="state.data.subtitle">
+                            <t t-esc="state.data.subtitle"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="dina_header_right">
+                    <div class="date_picker_wrapper">
+                        <i class="fa fa-calendar-alt text-success"/>
+                        <span class="date_picker_label">Date Range</span>
+                        <input type="date" class="header_date_input" t-model="state.filters.date_from"/>
+                        <span class="date_sep">to</span>
+                        <input type="date" class="header_date_input" t-model="state.filters.date_to"/>
+                    </div>
+                    <button class="btn_apply_orange" t-on-click="onApplyFilters">Apply</button>
+                </div>
+            </div>
+
+            <!-- Contextual Filter Bar (Per Dashboard) -->
+            <div class="dina_filter_bar" t-if="state.data and state.data.options">
+                <div class="filter_row">
+                    <!-- Dashboard 1: Planning -->
+                    <t t-if="state.data.dashboard == 'planning'">
+                        <div class="filter_field">
+                            <label><i class="fa fa-cube text-success"/> Product</label>
+                            <select class="filter_select" t-model="state.filters.product_id">
+                                <option value="">All Products</option>
+                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
+                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-industry text-success"/> Production Line</label>
+                            <select class="filter_select" t-model="state.filters.line_id">
+                                <option value="">All Lines</option>
+                                <t t-foreach="state.data.options.lines" t-as="l" t-key="l.id">
+                                    <option t-att-value="l.id"><t t-esc="l.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-users text-success"/> Shift</label>
+                            <select class="filter_select" t-model="state.filters.shift">
+                                <option value="">All Shifts</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="night">Night</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-clipboard-list text-success"/> Manufacturing Order</label>
+                            <select class="filter_select" t-model="state.filters.production_id">
+                                <option value="">All MOs</option>
+                                <t t-if="state.data.options and state.data.options.productions">
+                                    <t t-foreach="state.data.options.productions" t-as="m" t-key="m.id">
+                                        <option t-att-value="m.id"><t t-esc="m.name"/></option>
+                                    </t>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-flag text-success"/> Status</label>
+                            <select class="filter_select" t-model="state.filters.status">
+                                <option value="">All Statuses</option>
+                                <option value="running">Running</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="stopped">Stopped</option>
+                            </select>
+                        </div>
+                    </t>
+
+                    <!-- Dashboard 2: Operations -->
+                    <t t-if="state.data.dashboard == 'operations'">
+                        <div class="filter_field">
+                            <label><i class="fa fa-industry text-success"/> Production Line</label>
+                            <select class="filter_select" t-model="state.filters.line_id">
+                                <option value="">All Lines</option>
+                                <t t-foreach="state.data.options.lines" t-as="l" t-key="l.id">
+                                    <option t-att-value="l.id"><t t-esc="l.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-cube text-success"/> Product</label>
+                            <select class="filter_select" t-model="state.filters.product_id">
+                                <option value="">All Products</option>
+                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
+                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-users text-success"/> Shift</label>
+                            <select class="filter_select" t-model="state.filters.shift">
+                                <option value="">All Shifts</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="night">Night</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-cogs text-success"/> Machine / Equipment</label>
+                            <select class="filter_select" t-model="state.filters.equipment_id">
+                                <option value="">All Equipment</option>
+                                <t t-if="state.data.options and state.data.options.equipments">
+                                    <t t-foreach="state.data.options.equipments" t-as="eq" t-key="eq.id">
+                                        <option t-att-value="eq.id"><t t-esc="eq.name"/></option>
+                                    </t>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-barcode text-success"/> Batch No.</label>
+                            <select class="filter_select" t-model="state.filters.batch_no">
+                                <option value="">All Batches</option>
+                                <t t-if="state.data.options and state.data.options.batches">
+                                    <t t-foreach="state.data.options.batches" t-as="b" t-key="b.id">
+                                        <option t-att-value="b.id"><t t-esc="b.name"/></option>
+                                    </t>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-heartbeat text-success"/> Status</label>
+                            <select class="filter_select" t-model="state.filters.status">
+                                <option value="">All Statuses</option>
+                                <option value="running">Running</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="stopped">Stopped</option>
+                            </select>
+                        </div>
+                    </t>
+
+                    <!-- Dashboard 3: Performance -->
+                    <t t-if="state.data.dashboard == 'performance'">
+                        <div class="filter_field">
+                            <label><i class="fa fa-industry text-success"/> Production Line</label>
+                            <select class="filter_select" t-model="state.filters.line_id">
+                                <option value="">All Lines</option>
+                                <t t-foreach="state.data.options.lines" t-as="l" t-key="l.id">
+                                    <option t-att-value="l.id"><t t-esc="l.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-cube text-success"/> Product</label>
+                            <select class="filter_select" t-model="state.filters.product_id">
+                                <option value="">All Products</option>
+                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
+                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-users text-success"/> Shift</label>
+                            <select class="filter_select" t-model="state.filters.shift">
+                                <option value="">All Shifts</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="night">Night</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-barcode text-success"/> Batch No.</label>
+                            <select class="filter_select">
+                                <option value="">All Batches</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-calendar-day text-success"/> Period</label>
+                            <select class="filter_select">
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                    </t>
+
+                    <!-- Dashboard 4: Downtime -->
+                    <t t-if="state.data.dashboard == 'downtime'">
+                        <div class="filter_field">
+                            <label><i class="fa fa-industry text-success"/> Production Line</label>
+                            <select class="filter_select" t-model="state.filters.line_id">
+                                <option value="">Select Line</option>
+                                <t t-foreach="state.data.options.lines" t-as="l" t-key="l.id">
+                                    <option t-att-value="l.id"><t t-esc="l.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-cogs text-success"/> Machine / Equipment</label>
+                            <select class="filter_select">
+                                <option value="">Select Equipment</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-cube text-success"/> Product</label>
+                            <select class="filter_select" t-model="state.filters.product_id">
+                                <option value="">Select Product</option>
+                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
+                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-users text-success"/> Shift</label>
+                            <select class="filter_select" t-model="state.filters.shift">
+                                <option value="">Select Shift</option>
+                                <option value="morning">Morning</option>
+                                <option value="afternoon">Afternoon</option>
+                                <option value="night">Night</option>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-exclamation-triangle text-success"/> Downtime Reason</label>
+                            <select class="filter_select">
+                                <option value="">Select Reason</option>
+                                <t t-foreach="state.data.options.reasons" t-as="r" t-key="r.id">
+                                    <option t-att-value="r.id"><t t-esc="r.name"/></option>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="filter_field">
+                            <label><i class="fa fa-heartbeat text-success"/> Status</label>
+                            <select class="filter_select" t-model="state.filters.status">
+                                <option value="">Select Status</option>
+                                <option value="running">Running</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="stopped">Stopped</option>
+                            </select>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div t-if="state.loading" class="dina_loading">
+                <i class="fa fa-circle-notch fa-spin fa-3x text-success"/>
+                <p>Loading DINA Dashboard...</p>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div t-if="!state.loading and state.data" class="dina_dashboard_content">
+                <!-- KPI Section Cards (Styled identical to mockups) -->
+                <div class="dina_kpi_grid" t-if="state.data.kpis and state.data.kpis.length">
+                    <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.key">
+                        <div class="dina_kpi_card" 
+                             t-att-class="'card_tone_' + kpi.tone + (kpi.model ? ' clickable_kpi' : '')"
+                             t-on-click="() => this.onKPIClick(kpi)"
+                             t-att-title="kpi.model ? 'Click to view ' + kpi.label : ''">
+                            <div class="kpi_icon_badge" t-att-class="'icon_tone_' + kpi.tone">
+                                <i t-if="kpi.icon == 'play'" class="fa fa-play"/>
+                                <i t-elif="kpi.icon == 'pause'" class="fa fa-pause"/>
+                                <i t-elif="kpi.icon == 'stop'" class="fa fa-stop"/>
+                                <i t-elif="kpi.icon == 'cubes'" class="fa fa-cubes"/>
+                                <i t-elif="kpi.icon == 'cube'" class="fa fa-cube"/>
+                                <i t-elif="kpi.icon == 'industry'" class="fa fa-industry"/>
+                                <i t-elif="kpi.icon == 'users'" class="fa fa-users"/>
+                                <i t-elif="kpi.icon == 'clock'" class="fa fa-clock"/>
+                                <i t-elif="kpi.icon == 'bullseye'" class="fa fa-bullseye"/>
+                                <i t-elif="kpi.icon == 'cog'" class="fa fa-cog"/>
+                                <i t-elif="kpi.icon == 'percentage'" class="fa fa-percentage"/>
+                                <i t-elif="kpi.icon == 'calendar-alt'" class="fa fa-calendar-alt"/>
+                                <i t-elif="kpi.icon == 'hourglass-half'" class="fa fa-hourglass-half"/>
+                                <i t-elif="kpi.icon == 'chart-bar'" class="fa fa-chart-bar"/>
+                                <i t-elif="kpi.icon == 'exclamation-triangle'" class="fa fa-exclamation-triangle"/>
+                                <i t-elif="kpi.icon == 'check-circle'" class="fa fa-check-circle"/>
+                                <i t-elif="kpi.icon == 'clipboard-list'" class="fa fa-clipboard-list"/>
+                                <i t-else="" class="fa fa-check-circle"/>
+                            </div>
+                            <div class="kpi_text_block">
+                                <div class="kpi_label" t-esc="kpi.label"/>
+                                <div class="kpi_val" t-esc="kpi.value"/>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Main Content Sections -->
+                <div class="dina_sections_flow">
+                    <t t-foreach="state.data.sections" t-as="section" t-key="section.key">
+                        
+                        <!-- 1. Gantt Schedule -->
+                        <t t-if="section.type == 'gantt'">
+                            <t t-call="dina_food_processing.GanttSection"/>
+                        </t>
+
+                        <!-- 2. Standard Table -->
+                        <t t-elif="section.type == 'table'">
+                            <t t-call="dina_food_processing.TableSection"/>
+                        </t>
+
+                        <!-- 3. Grid Row (Split 65/35 or 50/50) -->
+                        <t t-elif="section.type == 'grid_row'">
+                            <div class="dina_grid_row">
+                                <t t-foreach="section.cols" t-as="col" t-key="col_index">
+                                    <div class="dina_grid_col" t-att-style="'flex: 0 0 ' + col.width + '; max-width: ' + col.width + ';'">
+                                        <t t-if="col.section.type == 'table'">
+                                            <t t-set="section" t-value="col.section"/>
+                                            <t t-call="dina_food_processing.TableSection"/>
+                                        </t>
+                                        <t t-elif="col.section.type == 'definition_card'">
+                                            <t t-call="dina_food_processing.DefinitionCard">
+                                                <t t-set="card" t-value="col.section"/>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <!-- 4. Performance Visual Row (3 Charts + 2 Sidebar Cards) -->
+                        <t t-elif="section.type == 'performance_visual_row'">
+                            <div class="dina_perf_wrapper">
+                                <div class="perf_charts_col">
+                                    <t t-foreach="section.charts" t-as="chart" t-key="chart.key">
+                                        <t t-if="chart.type == 'grouped_bars'">
+                                            <t t-call="dina_food_processing.GroupedBarChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                        <t t-elif="chart.type == 'multi_line_chart'">
+                                            <t t-call="dina_food_processing.MultiLineChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                        <t t-elif="chart.type == 'donut_chart'">
+                                            <t t-call="dina_food_processing.DonutChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                    </t>
+                                </div>
+                                <div class="perf_sidebar_col">
+                                    <t t-foreach="section.sidebar" t-as="side" t-key="side_index">
+                                        <div class="sidebar_note_card">
+                                            <div class="note_card_header">
+                                                <i class="fa fa-info-circle text-danger"/>
+                                                <h3 t-esc="side.title"/>
+                                            </div>
+                                            <div class="note_card_body">
+                                                <t t-if="side.items">
+                                                    <div class="line_product_table">
+                                                        <div class="lp_row header">
+                                                            <span class="col_line">Production Line</span>
+                                                            <span class="col_prods">Products</span>
+                                                        </div>
+                                                        <t t-foreach="side.items" t-as="item" t-key="item.line">
+                                                            <div class="lp_row">
+                                                                <span class="col_line" t-esc="item.line"/>
+                                                                <span class="col_prods" t-esc="item.products"/>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                                <t t-if="side.table">
+                                                    <table class="byproduct_ref_table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>By-product / Output</th>
+                                                                <th>Classification</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <t t-foreach="side.table" t-as="row" t-key="row.name">
+                                                                <tr>
+                                                                    <td t-esc="row.name"/>
+                                                                    <td t-esc="row.classification or row['class']"/>
+                                                                </tr>
+                                                            </t>
+                                                        </tbody>
+                                                    </table>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- 5. 3-Charts Row (Downtime Dashboard Bottom) -->
+                        <t t-elif="section.type == 'charts_row_3'">
+                            <div class="dina_charts_row_3">
+                                <t t-foreach="section.charts" t-as="chart" t-key="chart.key">
+                                    <div class="chart_col_3">
+                                        <t t-if="chart.type == 'single_line_chart'">
+                                            <t t-call="dina_food_processing.SingleLineChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                        <t t-elif="chart.type == 'donut_chart'">
+                                            <t t-call="dina_food_processing.DonutChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                        <t t-elif="chart.type == 'single_bar_chart'">
+                                            <t t-call="dina_food_processing.SingleBarChart">
+                                                <t t-set="chart" t-value="chart"/>
+                                            </t>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- GANTT TIMELINE SECTION                                       -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.GanttSection">
+        <div class="dina_card_section gantt_card">
+            <div class="section_top_bar">
+                <div class="section_title_left">
+                    <i class="fa fa-calendar-alt text-success"/>
+                    <h2 t-esc="section.title"/>
+                </div>
+                <div class="view_mode_pills">
+                    <button t-att-class="'pill_btn' + ((section.view_mode || state.gantt_mode || 'week') == 'day' ? ' active' : '')"
+                            t-on-click="() => this.onSetGanttMode('day')">Day</button>
+                    <button t-att-class="'pill_btn' + ((section.view_mode || state.gantt_mode || 'week') == 'week' ? ' active' : '')"
+                            t-on-click="() => this.onSetGanttMode('week')">Week</button>
+                    <button t-att-class="'pill_btn' + ((section.view_mode || state.gantt_mode || 'week') == 'month' ? ' active' : '')"
+                            t-on-click="() => this.onSetGanttMode('month')">Month</button>
+                </div>
+            </div>
+            <div class="gantt_body">
+                <div class="gantt_grid">
+                    <div class="gantt_header_row">
+                        <div class="gantt_col_label">Production Line</div>
+                        <div class="gantt_days_cols">
+                            <t t-if="section.header_cols">
+                                <t t-foreach="section.header_cols" t-as="col" t-key="col">
+                                    <span class="day_head" t-esc="col"/>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <span class="day_head">Mon</span>
+                                <span class="day_head">Tue</span>
+                                <span class="day_head">Wed</span>
+                                <span class="day_head">Thu</span>
+                                <span class="day_head">Fri</span>
+                                <span class="day_head">Sat</span>
+                                <span class="day_head">Sun</span>
+                            </t>
+                        </div>
+                    </div>
+                    <t t-foreach="section.rows" t-as="row" t-key="row.label">
+                        <div class="gantt_data_row">
+                            <div class="gantt_col_label" t-esc="row.label"/>
+                            <div class="gantt_bar_track">
+                                <t t-foreach="row.bars" t-as="bar" t-key="bar.label">
+                                    <div class="gantt_task_bar"
+                                         t-att-style="'left: ' + bar.left + '%; width: ' + bar.width + '%; background-color: ' + bar.color"
+                                         t-att-title="bar.label"
+                                         t-on-click="() => this.onRowClick(bar.model, bar.id)">
+                                        <span class="bar_text" t-esc="bar.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- REUSABLE TABLE SECTION                                       -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.TableSection">
+        <div class="dina_card_section table_card">
+            <div class="section_top_bar">
+                <div class="section_title_left">
+                    <i t-if="section.icon" t-att-class="'fa fa-' + section.icon + ' text-success'"/>
+                    <i t-else="" class="fa fa-table text-success"/>
+                    <h2 t-esc="section.title"/>
+                </div>
+                <div class="section_controls_right">
+                    <div class="search_box_wrapper" t-if="section.search_placeholder">
+                        <i class="fa fa-search text-muted"/>
+                        <input type="text" class="table_filter_search" t-att-placeholder="section.search_placeholder"/>
+                    </div>
+                    <button t-if="section.export" class="btn_icon_export" t-on-click="() => this.onExportCSV(section)">
+                        <i class="fa fa-download"/> Export
+                    </button>
+                    <button t-if="section.show_create_mo" class="btn_create_mo_orange" t-on-click="onCreateMO">
+                        <i class="fa fa-plus"/> Create MO
+                    </button>
+                </div>
+            </div>
+            <div class="table_responsive_container">
+                <table class="dina_modern_table">
+                    <thead>
+                        <tr>
+                            <th t-if="section.has_checkbox" class="th_chk"><input type="checkbox"/></th>
+                            <t t-foreach="section.columns" t-as="col" t-key="col.key">
+                                <th t-esc="col.label"/>
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="section.rows" t-as="row" t-key="row_index">
+                            <tr t-on-click="() => this.onRowClick(row.model, row.id)" t-att-class="row.model ? 'clickable_row' : ''">
+                                <td t-if="section.has_checkbox" class="td_chk"><input type="checkbox"/></td>
+                                <t t-foreach="section.columns" t-as="col" t-key="col.key">
+                                    <td>
+                                        <!-- Badges -->
+                                        <t t-if="col.key == 'status' or col.key == 'material' or col.key == 'availability'">
+                                            <span class="dina_badge" t-att-class="getStatusBadge(row[col.key])" t-esc="row[col.key]"/>
+                                        </t>
+                                        <t t-elif="col.key == 'actions'">
+                                            <span class="row_action_dots">...</span>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="row[col.key]"/>
+                                        </t>
+                                    </td>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- DEFINITION CARD (On Hold vs Stopped)                         -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.DefinitionCard">
+        <div class="dina_card_section definition_card_wrapper">
+            <div class="section_top_bar">
+                <div class="section_title_left">
+                    <i class="fa fa-info-circle text-success"/>
+                    <h2 t-esc="card.title"/>
+                </div>
+            </div>
+            <div class="definitions_container">
+                <t t-foreach="card.boxes" t-as="box" t-key="box.type">
+                    <div class="definition_box" t-att-class="'box_' + box.type">
+                        <div class="box_header">
+                            <div class="def_icon_badge" t-att-class="'badge_' + box.type">
+                                <i t-att-class="'fa fa-' + box.icon"/>
+                            </div>
+                            <h3 t-esc="box.title"/>
+                        </div>
+                        <ul class="def_bullet_list">
+                            <t t-foreach="box.points" t-as="p" t-key="p_index">
+                                <li t-esc="p"/>
+                            </t>
+                        </ul>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- SVG GROUPED BAR CHART (Planned vs Actual Output)             -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.GroupedBarChart">
+        <div class="chart_card">
+            <div class="chart_header">
+                <div class="chart_title_left">
+                    <i class="fa fa-chart-bar text-success"/>
+                    <h3 t-esc="chart.title"/>
+                </div>
+                <div class="chart_legend">
+                    <span class="legend_item"><span class="legend_swatch bg_dark_green"/> Planned</span>
+                    <span class="legend_item"><span class="legend_swatch bg_orange"/> Actual</span>
+                </div>
+            </div>
+            <div class="svg_chart_canvas">
+                <svg viewBox="0 0 340 180" class="responsive_svg">
+                    <!-- Y Axis Labels -->
+                    <text x="24" y="25" class="axis_text">100</text>
+                    <text x="24" y="55" class="axis_text">80</text>
+                    <text x="24" y="85" class="axis_text">60</text>
+                    <text x="24" y="115" class="axis_text">40</text>
+                    <text x="24" y="145" class="axis_text">20</text>
+                    <text x="28" y="165" class="axis_text">0</text>
+                    <line x1="38" y1="20" x2="330" y2="20" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="50" x2="330" y2="50" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="80" x2="330" y2="80" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="110" x2="330" y2="110" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="140" x2="330" y2="140" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="165" x2="330" y2="165" stroke="#ced4da" stroke-width="1"/>
+
+                    <!-- Bars for Line 1 to 6 -->
+                    <t t-foreach="chart.bars" t-as="b" t-key="b.label">
+                        <t t-set="x_base" t-value="48 + (b_index * 46)"/>
+                        <t t-set="h_p" t-value="(b.planned / 100.0) * 145.0"/>
+                        <t t-set="h_a" t-value="(b.actual / 100.0) * 145.0"/>
+                        <!-- Planned bar -->
+                        <rect t-att-x="x_base" t-att-y="165 - h_p" width="14" t-att-height="h_p" fill="#0c693a" rx="2"/>
+                        <!-- Actual bar -->
+                        <rect t-att-x="x_base + 16" t-att-y="165 - h_a" width="14" t-att-height="h_a" fill="#eb6b1c" rx="2"/>
+                        <!-- X label -->
+                        <text t-att-x="x_base + 14" y="177" text-anchor="middle" class="axis_x_text" t-esc="b.label"/>
+                    </t>
+                </svg>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- SVG MULTI-LINE TREND CHART (Line Efficiency)                 -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.MultiLineChart">
+        <div class="chart_card">
+            <div class="chart_header">
+                <div class="chart_title_left">
+                    <i class="fa fa-chart-line text-success"/>
+                    <h3 t-esc="chart.title"/>
+                </div>
+                <div class="chart_legend">
+                    <t t-foreach="chart.series" t-as="s" t-key="s.name">
+                        <span class="legend_item">
+                            <span class="legend_dot" t-att-style="'background-color: ' + s.color"/>
+                            <t t-esc="s.name"/>
+                        </span>
+                    </t>
+                </div>
+            </div>
+            <div class="svg_chart_canvas">
+                <svg viewBox="0 0 340 180" class="responsive_svg">
+                    <text x="24" y="25" class="axis_text">100</text>
+                    <text x="24" y="55" class="axis_text">80</text>
+                    <text x="24" y="85" class="axis_text">60</text>
+                    <text x="24" y="115" class="axis_text">40</text>
+                    <text x="24" y="145" class="axis_text">20</text>
+                    <text x="28" y="165" class="axis_text">0</text>
+                    <line x1="38" y1="20" x2="330" y2="20" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="50" x2="330" y2="50" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="80" x2="330" y2="80" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="110" x2="330" y2="110" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="140" x2="330" y2="140" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="38" y1="165" x2="330" y2="165" stroke="#ced4da" stroke-width="1"/>
+
+                    <!-- Lines -->
+                    <t t-foreach="chart.series" t-as="s" t-key="s.name">
+                        <!-- Points calculation -->
+                        <t t-set="x0" t-value="50"/> <t t-set="y0" t-value="165 - (s.points[0] * 1.45)"/>
+                        <t t-set="x1" t-value="95"/> <t t-set="y1" t-value="165 - (s.points[1] * 1.45)"/>
+                        <t t-set="x2" t-value="140"/> <t t-set="y2" t-value="165 - (s.points[2] * 1.45)"/>
+                        <t t-set="x3" t-value="185"/> <t t-set="y3" t-value="165 - (s.points[3] * 1.45)"/>
+                        <t t-set="x4" t-value="230"/> <t t-set="y4" t-value="165 - (s.points[4] * 1.45)"/>
+                        <t t-set="x5" t-value="275"/> <t t-set="y5" t-value="165 - (s.points[5] * 1.45)"/>
+                        <t t-set="x6" t-value="320"/> <t t-set="y6" t-value="165 - (s.points[6] * 1.45)"/>
+
+                        <polyline t-att-points="x0 + ',' + y0 + ' ' + x1 + ',' + y1 + ' ' + x2 + ',' + y2 + ' ' + x3 + ',' + y3 + ' ' + x4 + ',' + y4 + ' ' + x5 + ',' + y5 + ' ' + x6 + ',' + y6"
+                                  fill="none" t-att-stroke="s.color" stroke-width="2"/>
+                        <circle t-att-cx="x0" t-att-cy="y0" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x1" t-att-cy="y1" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x2" t-att-cy="y2" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x3" t-att-cy="y3" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x4" t-att-cy="y4" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x5" t-att-cy="y5" r="3" t-att-fill="s.color"/>
+                        <circle t-att-cx="x6" t-att-cy="y6" r="3" t-att-fill="s.color"/>
+                    </t>
+
+                    <!-- X axis labels -->
+                    <text x="50" y="177" text-anchor="middle" class="axis_x_text">Mon</text>
+                    <text x="95" y="177" text-anchor="middle" class="axis_x_text">Tue</text>
+                    <text x="140" y="177" text-anchor="middle" class="axis_x_text">Wed</text>
+                    <text x="185" y="177" text-anchor="middle" class="axis_x_text">Thu</text>
+                    <text x="230" y="177" text-anchor="middle" class="axis_x_text">Fri</text>
+                    <text x="275" y="177" text-anchor="middle" class="axis_x_text">Sat</text>
+                    <text x="320" y="177" text-anchor="middle" class="axis_x_text">Sun</text>
+                </svg>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- SVG SINGLE LINE TREND CHART (Downtime Trend)                 -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.SingleLineChart">
+        <div class="chart_card">
+            <div class="chart_header">
+                <div class="chart_title_left">
+                    <i class="fa fa-chart-line text-success"/>
+                    <h3 t-esc="chart.title"/>
+                </div>
+            </div>
+            <div class="svg_chart_canvas">
+                <svg viewBox="0 0 320 180" class="responsive_svg">
+                    <line x1="30" y1="20" x2="310" y2="20" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="55" x2="310" y2="55" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="90" x2="310" y2="90" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="125" x2="310" y2="125" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="160" x2="310" y2="160" stroke="#ced4da" stroke-width="1"/>
+                    
+                    <text x="20" y="24" class="axis_text">3h</text>
+                    <text x="20" y="70" class="axis_text">2h</text>
+                    <text x="20" y="115" class="axis_text">1h</text>
+                    <text x="20" y="160" class="axis_text">0</text>
+
+                    <!-- Trend curve -->
+                    <polyline points="45,115 85,130 125,50 165,140 205,100 245,150 285,160"
+                              fill="none" stroke="#008751" stroke-width="2.5"/>
+                    <polygon points="45,115 85,130 125,50 165,140 205,100 245,150 285,160 285,160 45,160"
+                             fill="rgba(0, 135, 81, 0.08)"/>
+
+                    <t t-foreach="chart.x_labels" t-as="lbl" t-key="lbl">
+                        <text t-att-x="45 + (lbl_index * 40)" y="174" text-anchor="middle" class="axis_x_text" t-esc="lbl"/>
+                    </t>
+                </svg>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- SVG SINGLE BAR CHART (Downtime by Production Line)           -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.SingleBarChart">
+        <div class="chart_card">
+            <div class="chart_header">
+                <div class="chart_title_left">
+                    <i class="fa fa-chart-bar text-success"/>
+                    <h3 t-esc="chart.title"/>
+                </div>
+            </div>
+            <div class="svg_chart_canvas">
+                <svg viewBox="0 0 320 180" class="responsive_svg">
+                    <line x1="30" y1="20" x2="310" y2="20" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="55" x2="310" y2="55" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="90" x2="310" y2="90" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="125" x2="310" y2="125" stroke="#f1f3f5" stroke-width="1"/>
+                    <line x1="30" y1="160" x2="310" y2="160" stroke="#ced4da" stroke-width="1"/>
+
+                    <text x="20" y="24" class="axis_text">3h</text>
+                    <text x="20" y="70" class="axis_text">2h</text>
+                    <text x="20" y="115" class="axis_text">1h</text>
+                    <text x="20" y="160" class="axis_text">0</text>
+
+                    <t t-foreach="chart.bars" t-as="b" t-key="b.label">
+                        <t t-set="bx" t-value="50 + (b_index * 52)"/>
+                        <t t-set="bh" t-value="(b.value / 3.0) * 140.0"/>
+                        <rect t-att-x="bx" t-att-y="160 - bh" width="28" t-att-height="bh" fill="#008751" rx="3"/>
+                        <text t-att-x="bx + 14" y="174" text-anchor="middle" class="axis_x_text" t-esc="b.label"/>
+                    </t>
+                </svg>
+            </div>
+        </div>
+    </t>
+
+    <!-- ============================================================ -->
+    <!-- SVG DONUT CHART (Downtime by Reason)                         -->
+    <!-- ============================================================ -->
+    <t t-name="dina_food_processing.DonutChart">
+        <div class="chart_card donut_card">
+            <div class="chart_header">
+                <div class="chart_title_left">
+                    <i class="fa fa-chart-pie text-success"/>
+                    <h3 t-esc="chart.title"/>
+                </div>
+            </div>
+            <div class="donut_layout">
+                <div class="donut_svg_box">
+                    <svg viewBox="0 0 160 160" class="donut_svg">
+                        <!-- Slices with dasharray -->
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#0c693a" stroke-width="26" stroke-dasharray="88 226" stroke-dashoffset="0"/>
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#eb6b1c" stroke-width="26" stroke-dasharray="64 250" stroke-dashoffset="-88"/>
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#ffd43b" stroke-width="26" stroke-dasharray="48 266" stroke-dashoffset="-152"/>
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#1565c0" stroke-width="26" stroke-dasharray="42 272" stroke-dashoffset="-200"/>
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#51cf66" stroke-width="26" stroke-dasharray="32 282" stroke-dashoffset="-242"/>
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#868e96" stroke-width="26" stroke-dasharray="40 274" stroke-dashoffset="-274"/>
+                        <!-- Center circle -->
+                        <circle cx="80" cy="80" r="36" fill="#ffffff"/>
+                    </svg>
+                </div>
+                <div class="donut_legend_list">
+                    <t t-foreach="chart.slices" t-as="s" t-key="s.label">
+                        <div class="d_legend_row">
+                            <span class="d_dot" t-att-style="'background-color: ' + s.color"/>
+                            <span class="d_label" t-esc="s.label"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>
