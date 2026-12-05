@@ -84,9 +84,13 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
-                <button name="action_view_dina_fs" type="object" class="oe_stat_button" icon="fa-truck">
+                <button name="action_view_dina_fs" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="not dina_qc_needed">
                     <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
                 </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="dina_qc_needed"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="after">
                 <field name="lot_id" options="{'no_create': True}" optional="show"/>

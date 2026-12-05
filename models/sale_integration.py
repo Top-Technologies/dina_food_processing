@@ -6,6 +6,12 @@ from odoo.exceptions import UserError
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
+    dina_qc_needed = fields.Boolean(
+        string='Quality Check Needed',
+        default=False,
+        tracking=True,
+        help='Check this box if Food Safety / Quality Control inspection is required for this sale.',
+    )
     dina_fs_ids = fields.One2many('dina.fs.inspection', 'sale_order_id', string='Food Safety Inspections')
     dina_fs_count = fields.Integer(compute='_compute_dina_fs_count', string='FS Inspections Count')
     dina_fs_transport_count = fields.Integer(compute='_compute_dina_fs_count', string='Transport Inspection Count')
@@ -19,9 +25,10 @@ class SaleOrder(models.Model):
             ))
 
     def action_confirm(self):
-        """Override to check rejected batches and create transport food safety inspection before confirmation."""
+        """Override to check rejected batches and create transport food safety inspection only when Quality Check Needed is checked."""
+        qc_orders = self.filtered('dina_qc_needed')
         # 1. Check if any line has a rejected batch / lot
-        for so in self:
+        for so in qc_orders:
             for line in so.order_line:
                 if line.lot_id and line.lot_id.dina_qc_status in ('rejected', 'hold'):
                     raise UserError(_(
@@ -36,8 +43,9 @@ class SaleOrder(models.Model):
                             'Cannot confirm Sales Order %s: All batches for product "%s" are REJECTED by Quality Control.'
                         ) % (so.name, line.product_id.display_name))
 
-        # 2. Create transport inspection before confirmation
-        self._dina_create_transport_inspection()
+        # 2. Create transport inspection before confirmation for orders needing QC
+        if qc_orders:
+            qc_orders._dina_create_transport_inspection()
         
         # 3. Call super to perform standard confirmation
         return super().action_confirm()
