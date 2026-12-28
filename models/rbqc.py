@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Raw material quality, conditional acceptance and blending controls."""
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+import re
+import pytz
 
 from odoo import api, fields, models, _, Command
 from odoo.exceptions import UserError, ValidationError
@@ -568,16 +570,41 @@ class DinaRbqcDailyLog(models.Model):
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company, required=True)
     warehouse_id = fields.Many2one('stock.warehouse', required=True)
     report_date = fields.Date(required=True, default=fields.Date.context_today)
-    shift = fields.Selection([('morning', 'Morning'), ('afternoon', 'Afternoon'), ('night', 'Night'), ('24h', '24 Hours')], required=True, default='24h')
+    shift = fields.Selection([
+        ('day', 'Shift A (Day)'),
+        ('night', 'Shift B (Night)'),
+        ('24h', '24-Hr Consolidated'),
+        # Keep old values readable on reports created before the sheet alignment.
+        ('morning', 'Legacy: Morning'),
+        ('afternoon', 'Legacy: Afternoon'),
+    ], required=True, default='24h')
+    rbqc_frequency_applied = fields.Selection([
+        ('normal', 'Normal (Standard)'),
+        ('tightened', 'Tightened (100% Lots)'),
+        ('reduced', 'Reduced (Skip-Lot 1:3)'),
+        ('mixed', 'Mixed (Vendor-Based)'),
+    ], string='RBQC Frequency Applied Today', default='normal', required=True)
     standard_count = fields.Integer(readonly=True)
     conditional_count = fields.Integer(readonly=True)
     rejected_count = fields.Integer(readonly=True)
-    total_trucks = fields.Integer(compute='_compute_total', store=True)
+    total_trucks = fields.Integer(readonly=True)
     average_moisture = fields.Float(readonly=True, digits=(6, 3))
     average_dockage = fields.Float(readonly=True, digits=(6, 3))
+    average_hlw = fields.Float(string='Avg HLW (kg/hL)', readonly=True, digits=(6, 3))
+    average_wet_gluten = fields.Float(string='Avg Wet Gluten (%)', readonly=True, digits=(6, 3))
+    average_impurities = fields.Float(string='Avg Impurities (%)', readonly=True, digits=(6, 3))
+    concession_ids = fields.Many2many(
+        'dina.rbqc.concession', string='Active Concession Refs Blended/Milled',
+        compute='_compute_concession_ids',
+    )
     qa_user_id = fields.Many2one('res.users', readonly=True)
     sheq_user_id = fields.Many2one('res.users', readonly=True)
-    state = fields.Selection([('draft', 'Draft'), ('qa', 'QA Submitted'), ('done', 'Verified & Closed')], default='draft', tracking=True)
+    state = fields.Selection([
+        ('draft', 'Draft - In Progress'),
+        ('qa', 'Submitted - Daily Report'),
+        ('done', 'Verified & Closed'),
+        ('escalated', 'Escalated - Action Needed'),
+    ], default='draft', tracking=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -585,48 +612,118 @@ class DinaRbqcDailyLog(models.Model):
             if vals.get('name', 'New') == 'New': vals['name'] = self.env['ir.sequence'].next_by_code('dina.rbqc.daily.log') or 'New'
         return super().create(vals_list)
 
-    @api.depends('standard_count', 'conditional_count', 'rejected_count')
-    def _compute_total(self):
-        for rec in self: rec.total_trucks = rec.standard_count + rec.conditional_count + rec.rejected_count
+    def _report_utc_bounds(self):
+        self.ensure_one()
+        local_day = fields.Date.to_date(self.report_date)
+        tz = pytz.timezone(self.env.context.get('tz') or self.env.user.tz or 'UTC')
+        start = tz.localize(datetime.combine(local_day, time.min))
+        end = tz.localize(datetime.combine(local_day + timedelta(days=1), time.min))
+        return start.astimezone(pytz.UTC).replace(tzinfo=None), end.astimezone(pytz.UTC).replace(tzinfo=None)
+
+    @api.depends('report_date', 'company_id', 'warehouse_id', 'shift')
+    def _compute_concession_ids(self):
+        for rec in self:
+            rec.concession_ids = self.env['dina.rbqc.concession']
+            if not rec.report_date or not rec.warehouse_id:
+                continue
+            start, end = rec._report_utc_bounds()
+            blends = self.env['dina.rbqc.blend'].search([
+                ('company_id', '=', rec.company_id.id),
+                ('warehouse_id', '=', rec.warehouse_id.id),
+                ('date', '>=', start), ('date', '<', end),
+                ('state', '=', 'done'),
+            ])
+            # Day and night reports include only blends whose source inspection
+            # lot was inspected during that shift; a consolidated report includes all.
+            allowed_shifts = ('morning', 'afternoon') if rec.shift == 'day' else ('night',) if rec.shift == 'night' else ()
+            lot_ids = blends.mapped('line_ids.lot_id').ids
+            concessions = self.env['dina.rbqc.concession'].search([
+                ('company_id', '=', rec.company_id.id),
+                ('warehouse_id', '=', rec.warehouse_id.id),
+                ('lot_id', 'in', lot_ids or [0]),
+                ('approval_status', '!=', 'rejected'),
+            ])
+            if allowed_shifts:
+                concessions = concessions.filtered(lambda c: not c.inspection_id or c.inspection_id.shift in allowed_shifts)
+            rec.concession_ids = concessions
 
     def action_compute_data(self):
         for rec in self:
-            start = fields.Datetime.to_datetime(rec.report_date)
-            end = start + timedelta(days=1)
-            domain = [('company_id', '=', rec.company_id.id), ('warehouse_id', '=', rec.warehouse_id.id), ('inspection_type', 'in', ('incoming', 'incoming_physical')), ('inspection_datetime', '>=', start), ('inspection_datetime', '<', end)]
-            if rec.shift != '24h':
+            start, end = rec._report_utc_bounds()
+            domain = [
+                ('company_id', '=', rec.company_id.id),
+                ('warehouse_id', '=', rec.warehouse_id.id),
+                ('inspection_type', 'in', ('incoming', 'incoming_physical', 'incoming_lab')),
+                ('state', '=', 'done'),
+                ('inspection_datetime', '>=', start), ('inspection_datetime', '<', end),
+            ]
+            if rec.shift == 'day':
+                domain.append(('shift', 'in', ('morning', 'afternoon')))
+            elif rec.shift == 'night':
+                domain.append(('shift', '=', 'night'))
+            elif rec.shift in ('morning', 'afternoon'):
                 domain.append(('shift', '=', rec.shift))
             rows = self.env['dina.qc.inspection'].search(domain)
-            rec.standard_count = len(rows.filtered(lambda i: (i.decision_incoming or i.decision) == 'accept'))
-            rec.conditional_count = len(rows.filtered(lambda i: (i.decision_incoming or i.decision) in ('conditional', 'conditional_accept')))
-            rec.rejected_count = len(rows.filtered(lambda i: (i.decision_incoming or i.decision) == 'reject'))
-            values = []
-            dockages = []
+            intake_rows = rows.filtered(lambda i: i.inspection_type in ('incoming', 'incoming_physical'))
+            rec.total_trucks = len(intake_rows)
+            rec.standard_count = len(intake_rows.filtered(lambda i: (i.decision_incoming or i.decision) == 'accept'))
+            rec.conditional_count = len(intake_rows.filtered(lambda i: (i.decision_incoming or i.decision) in ('conditional', 'conditional_accept')))
+            rec.rejected_count = len(intake_rows.filtered(lambda i: (i.decision_incoming or i.decision) in ('reject', 'hold')))
+            values = {'moisture': [], 'hlw': [], 'wet_gluten': [], 'impurities': []}
+            parameter_aliases = {
+                'moisture': ('moisture',),
+                'hlw': ('hlw', 'bulk density', 'hectoliter'),
+                'wet_gluten': ('wet gluten', 'gluten'),
+                'impurities': ('impurities', 'impurity', 'foreign matter', 'dockage'),
+            }
             spec_model = self.env['dina.rbqc.spec']
             site = spec_model.site_for_warehouse(rec.warehouse_id)
             for line in rows.mapped('line_ids'):
                 owner = line.inspection_id
-                material_type = owner.rbqc_material_type or owner.product_id.product_tmpl_id.dina_rbqc_material_type
+                product = owner.product_id
+                material_type = owner.rbqc_material_type or (product.product_tmpl_id.dina_rbqc_material_type if product else False)
                 spec = spec_model.find_for_parameter(rec.company_id, material_type, line.name, site, owner.product_id)
                 if spec and spec.daily_report_status != 'active':
                     continue
-                if 'moisture' in (line.name or '').lower() and line.result_text:
-                    try: values.append(float(line.result_text))
-                    except ValueError: pass
-                if 'dockage' in (line.name or '').lower() and line.result_text:
-                    try: dockages.append(float(line.result_text))
-                    except ValueError: pass
-            rec.average_moisture = sum(values) / len(values) if values else 0
-            rec.average_dockage = sum(dockages) / len(dockages) if dockages else 0
+                if not line.result_text:
+                    continue
+                match = re.search(r'-?\d+(?:[.,]\d+)?', str(line.result_text))
+                if not match:
+                    continue
+                value = float(match.group(0).replace(',', '.'))
+                label = (line.name or '').casefold()
+                for key, aliases in parameter_aliases.items():
+                    if any(alias in label for alias in aliases):
+                        values[key].append(value)
+                        break
+            average = lambda key: sum(values[key]) / len(values[key]) if values[key] else 0.0
+            rec.average_moisture = average('moisture')
+            rec.average_hlw = average('hlw')
+            rec.average_wet_gluten = average('wet_gluten')
+            rec.average_impurities = average('impurities')
+            rec.average_dockage = average('impurities')
         return True
 
     def action_submit_qa(self):
         if not (self.env.user.has_group('dina_food_processing.group_quality_user') or self.env.user.has_group('dina_food_processing.group_manager')):
             raise UserError(_('QA submission requires a Quality user.'))
+        if any(rec.state == 'done' for rec in self):
+            raise UserError(_('A verified and closed daily report cannot be submitted again.'))
         self.write({'state': 'qa', 'qa_user_id': self.env.user.id})
         return True
+
+    def action_escalate(self):
+        if not (self.env.user.has_group('dina_food_processing.group_quality_user') or self.env.user.has_group('dina_food_processing.group_manager')):
+            raise UserError(_('Escalating a daily report requires a Quality user.'))
+        if any(rec.state in ('done', 'escalated') for rec in self):
+            raise UserError(_('Only a draft or submitted daily report can be escalated.'))
+        self.write({'state': 'escalated'})
+        return True
+
     def action_verify_close(self):
         if not self.env.user.has_group('dina_food_processing.group_manager'):
             raise UserError(_('Only a DINA Manager can verify and close the daily report.'))
+        if any(rec.state not in ('qa', 'escalated') for rec in self):
+            raise UserError(_('Submit or escalate the daily report before verifying and closing it.'))
         self.write({'state': 'done', 'sheq_user_id': self.env.user.id})
         return True

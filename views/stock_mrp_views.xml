@@ -173,11 +173,6 @@
                             <field name="dina_actual_extraction_pct" readonly="1"/>
                             <field name="dina_extraction_variance_pct" readonly="1"/>
                         </group>
-                        <group string="Material Balance">
-                            <field name="dina_wip_input_mt" string="WIP Input (kg)"/>
-                            <field name="dina_rework_mt" string="Rework (kg)"/>
-                            <field name="dina_rejects_mt" string="Rejects (kg)"/>
-                        </group>
                     </group>
                     <group string="Hold / Stop Information" invisible="dina_hold_state == 'none'">
                         <field name="dina_hold_reason" nolabel="1" placeholder="Reason for hold or stop..."/>
