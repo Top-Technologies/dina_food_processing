@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. Fortified Wheat Flour - Release QC -->
+        <record id="tmpl_finished_wheat_flour" model="dina.qc.form.template">
+            <field name="name">Fortified Wheat Flour - Release QC</field>
+            <field name="inspection_type">finished_physical</field>
+            <field name="form_title">Finished Product Quality Inspection &amp; Release</field>
+            <field name="form_subtitle">Fortified Wheat Flour – QC Inspector View</field>
+        </record>
+        <record id="tl_fwf_1" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">sensory</field><field name="sequence">10</field><field name="name">Sensory evaluation</field><field name="criteria">Characteristic wheat flour taste and smell; free from abnormal odor</field></record>
+        <record id="tl_fwf_2" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">sensory</field><field name="sequence">20</field><field name="name">Visual inspection</field><field name="criteria">Free from insects, mold, foreign materials and visible contamination</field></record>
+        <record id="tl_fwf_3" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">lab</field><field name="sequence">30</field><field name="name">Moisture</field><field name="unit">%</field><field name="spec">&lt; 14%</field></record>
+        <record id="tl_fwf_4" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">lab</field><field name="sequence">40</field><field name="name">Color (Whiteness Index)</field><field name="unit">WI</field><field name="spec">&gt; 70 for fortified 1st grade; &gt; 72 for fortified special wheat flour</field></record>
+        <record id="tl_fwf_5" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">lab</field><field name="sequence">50</field><field name="name">Particle size</field><field name="unit">% passing</field><field name="spec">99.5% passing through 180 µm sieve</field></record>
+        <record id="tl_fwf_6" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">lab</field><field name="sequence">60</field><field name="name">Wet gluten</field><field name="unit">%</field><field name="spec">24–28%</field></record>
+        <record id="tl_fwf_7" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">lab</field><field name="sequence">70</field><field name="name">Ash</field><field name="unit">%</field><field name="spec">&lt; 0.7%</field></record>
+        <record id="tl_fwf_8" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">packaging</field><field name="sequence">80</field><field name="name">Net weight</field><field name="unit">Kg</field><field name="criteria">According to declared package weight (e.g., 5 kg, 10 kg, 50 kg)</field></record>
+        <record id="tl_fwf_9" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_wheat_flour"/><field name="kind">sensory</field><field name="sequence">90</field><field name="name">Bread evaluation</field><field name="criteria">Good loaf volume, texture, crust, crumb structure and baking performance</field></record>
+
+        <!-- 2. Maize Flour - Release QC -->
+        <record id="tmpl_finished_maize_flour" model="dina.qc.form.template">
+            <field name="name">Maize Flour - Release QC</field>
+            <field name="inspection_type">finished_physical</field>
+            <field name="form_title">Finished Product Quality Inspection &amp; Release</field>
+            <field name="form_subtitle">Maize Flour – QC Inspector View</field>
+        </record>
+        <record id="tl_mf_1" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">sensory</field><field name="sequence">10</field><field name="name">Sensory evaluation</field><field name="criteria">Characteristic maize taste and smell; free from rancid or abnormal odor</field></record>
+        <record id="tl_mf_2" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">sensory</field><field name="sequence">20</field><field name="name">Visual inspection</field><field name="criteria">Free from insects, mold, foreign materials and visible contamination</field></record>
+        <record id="tl_mf_3" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">lab</field><field name="sequence">30</field><field name="name">Moisture</field><field name="unit">%</field><field name="spec">&lt; 13.5%</field></record>
+        <record id="tl_mf_4" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">lab</field><field name="sequence">40</field><field name="name">Color (Whiteness Index)</field><field name="unit">WI</field><field name="spec">&gt; 68 for 1st grade maize flour; &gt; 70 for special maize flour</field></record>
+        <record id="tl_mf_5" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">lab</field><field name="sequence">50</field><field name="name">Particle size</field><field name="unit">% passing</field><field name="spec">68% passing through 210 µm sieve</field></record>
+        <record id="tl_mf_6" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">lab</field><field name="sequence">60</field><field name="name">Aflatoxin B1</field><field name="unit">ppb</field><field name="spec">&lt; 5 ppb</field></record>
+        <record id="tl_mf_7" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">lab</field><field name="sequence">70</field><field name="name">Ash</field><field name="unit">%</field><field name="spec">&lt; 1%</field></record>
+        <record id="tl_mf_8" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_flour"/><field name="kind">packaging</field><field name="sequence">80</field><field name="name">Net weight</field><field name="unit">Kg</field><field name="criteria">According to declared package weight (e.g., 5 kg, 10 kg, 25 kg &amp; 50 kg)</field></record>
+
+        <!-- 3. Maize Grits - Release QC -->
+        <record id="tmpl_finished_maize_grits" model="dina.qc.form.template">
+            <field name="name">Maize Grits - Release QC</field>
+            <field name="inspection_type">finished_physical</field>
+            <field name="form_title">Finished Product Quality Inspection &amp; Release</field>
+            <field name="form_subtitle">Maize Grits – QC Inspector View</field>
+        </record>
+        <record id="tl_mg_1" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">sensory</field><field name="sequence">10</field><field name="name">Sensory evaluation</field><field name="criteria">Characteristic maize taste and smell; free from rancid or abnormal odor</field></record>
+        <record id="tl_mg_2" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">sensory</field><field name="sequence">20</field><field name="name">Visual inspection</field><field name="criteria">Free from insects, mold, foreign materials and visible contamination and PP bag damage</field></record>
+        <record id="tl_mg_3" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">lab</field><field name="sequence">30</field><field name="name">Moisture</field><field name="unit">%</field><field name="spec">&lt; 13.5% (customer specification)</field></record>
+        <record id="tl_mg_4" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">lab</field><field name="sequence">40</field><field name="name">Particle size</field><field name="unit">%</field><field name="spec">As per customer specification</field></record>
+        <record id="tl_mg_5" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">lab</field><field name="sequence">50</field><field name="name">Fat</field><field name="unit">%</field><field name="spec">&lt; 1% (customer specification)</field></record>
+        <record id="tl_mg_6" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">lab</field><field name="sequence">60</field><field name="name">Aflatoxin B1</field><field name="unit">ppb</field><field name="spec">2–5 ppb (customer specification)</field></record>
+        <record id="tl_mg_7" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_maize_grits"/><field name="kind">packaging</field><field name="sequence">70</field><field name="name">Net weight</field><field name="unit">Kg</field><field name="criteria">According to declared package weight (e.g., 25 kg &amp; 50 kg)</field></record>
+
+        <!-- 4. Teff Flour - Release QC -->
+        <record id="tmpl_finished_teff_flour" model="dina.qc.form.template">
+            <field name="name">Teff Flour - Release QC</field>
+            <field name="inspection_type">finished_physical</field>
+            <field name="form_title">Finished Product Quality Inspection &amp; Release</field>
+            <field name="form_subtitle">Teff Flour – QC Inspector View</field>
+        </record>
+        <record id="tl_tf_1" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">sensory</field><field name="sequence">10</field><field name="name">Sensory evaluation</field><field name="criteria">Characteristic teff taste and smell; free from abnormal odor</field></record>
+        <record id="tl_tf_2" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">sensory</field><field name="sequence">20</field><field name="name">Visual inspection</field><field name="criteria">Free from insects, mold, foreign materials and visible contamination</field></record>
+        <record id="tl_tf_3" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">lab</field><field name="sequence">30</field><field name="name">Moisture</field><field name="unit">%</field><field name="spec">&lt; 12.5%</field></record>
+        <record id="tl_tf_4" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">lab</field><field name="sequence">40</field><field name="name">Color (Whiteness Index)</field><field name="unit">WI</field><field name="spec">Minimum 50 for white teff flour</field></record>
+        <record id="tl_tf_5" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">lab</field><field name="sequence">50</field><field name="name">Particle size</field><field name="unit">% passing</field><field name="spec">Maximum 90% passing through 250 µm sieve</field></record>
+        <record id="tl_tf_6" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">sensory</field><field name="sequence">60</field><field name="name">Kechkech</field><field name="unit">Yes/No</field><field name="criteria">No</field></record>
+        <record id="tl_tf_7" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">lab</field><field name="sequence">70</field><field name="name">Fat</field><field name="unit">%</field><field name="spec">2–6%</field></record>
+        <record id="tl_tf_8" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">lab</field><field name="sequence">80</field><field name="name">Ash</field><field name="unit">%</field><field name="spec">&lt; 3%</field></record>
+        <record id="tl_tf_9" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">packaging</field><field name="sequence">90</field><field name="name">Net weight</field><field name="unit">Kg</field><field name="criteria">According to declared package weight (e.g., 5 kg, 10 kg, 25 kg, 50 kg)</field></record>
+        <record id="tl_tf_10" model="dina.qc.form.template.line"><field name="template_id" ref="tmpl_finished_teff_flour"/><field name="kind">sensory</field><field name="sequence">100</field><field name="name">Injera evaluation</field><field name="criteria">Good color, flexibility, texture, softness and normal fermentation characteristics</field></record>
+    </data>
+</odoo>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. Moisture % -->
+        <record id="rbqc_spec_wheat_moisture" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Moisture</field>
+            <field name="unit">%</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="False"/>
+            <field name="has_std_max" eval="True"/>
+            <field name="std_max">13.5</field>
+            <field name="standard_spec_text">&lt;= 13.5%</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 2. HLW (kg/hL) -->
+        <record id="rbqc_spec_wheat_hlw" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">HLW</field>
+            <field name="unit">kg/hL</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="True"/>
+            <field name="std_min">74.0</field>
+            <field name="has_std_max" eval="False"/>
+            <field name="standard_spec_text">&gt;= 74.0 kg/hL</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 3. Wet Gluten % -->
+        <record id="rbqc_spec_wheat_wet_gluten" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Wet Gluten</field>
+            <field name="unit">%</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="True"/>
+            <field name="std_min">24.0</field>
+            <field name="has_std_max" eval="False"/>
+            <field name="standard_spec_text">&gt;= 24.0%</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 4. Impurities % -->
+        <record id="rbqc_spec_wheat_impurities" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Impurities</field>
+            <field name="unit">%</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="False"/>
+            <field name="has_std_max" eval="True"/>
+            <field name="std_max">8.5</field>
+            <field name="standard_spec_text">&lt;= 8.5%</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 5. Broken / Shrunken % -->
+        <record id="rbqc_spec_wheat_broken_shrunken" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Broken / Shrunken</field>
+            <field name="unit">%</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="False"/>
+            <field name="has_std_max" eval="True"/>
+            <field name="std_max">5.0</field>
+            <field name="standard_spec_text">&lt;= 5.0%</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 6. Falling Number (sec) -->
+        <record id="rbqc_spec_wheat_falling_number" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Falling Number</field>
+            <field name="unit">sec</field>
+            <field name="check_type">measure</field>
+            <field name="has_std_min" eval="True"/>
+            <field name="std_min">250.0</field>
+            <field name="has_std_max" eval="False"/>
+            <field name="standard_spec_text">&gt;= 250 sec</field>
+            <field name="is_food_safety" eval="False"/>
+            <field name="followup_required" eval="True"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- 7. Mycotoxin / DON Status -->
+        <record id="rbqc_spec_wheat_mycotoxin_don" model="dina.rbqc.spec">
+            <field name="material_type">wheat</field>
+            <field name="site">all_sites</field>
+            <field name="parameter">Mycotoxin / DON Status</field>
+            <field name="check_type">pass_fail</field>
+            <field name="has_std_min" eval="False"/>
+            <field name="has_std_max" eval="False"/>
+            <field name="standard_spec_text">Pass / Within regulatory limit</field>
+            <field name="hard_rejection_text">Hard Reject if non-conforming</field>
+            <field name="is_food_safety" eval="True"/>
+            <field name="followup_required" eval="False"/>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

@@ -24,6 +24,8 @@ export class DinaDashboard extends Component {
                 status: null,
             },
             gantt_mode: 'week',
+            productSearch: '',
+            productDropdownOpen: false,
             loading: true,
         });
 
@@ -76,15 +78,70 @@ export class DinaDashboard extends Component {
         } catch (error) {
             console.error("Failed to load dashboard:", error);
             const msg = error?.message || error?.data?.message || (typeof error === 'string' ? error : JSON.stringify(error));
-            this.state.data = { 
-                title: 'Error Loading Dashboard', 
+            this.state.data = {
+                title: 'Error Loading Dashboard',
                 subtitle: msg,
-                kpis: [], 
-                sections: [] 
+                kpis: [],
+                sections: []
             };
         } finally {
             this.state.loading = false;
         }
+    }
+
+    get filteredProducts() {
+        const query = (this.state.productSearch || '').trim().toLowerCase();
+        const products = this.state.data?.options?.products || [];
+        const seen = new Set();
+        const unique = [];
+        for (const p of products) {
+            const label = (p.name || '').trim();
+            if (!seen.has(label)) {
+                seen.add(label);
+                unique.push(p);
+            }
+        }
+        if (!query) {
+            return unique;
+        }
+        return unique.filter((p) =>
+            (p.name || '').toLowerCase().includes(query)
+        );
+    }
+
+    onProductFocus() {
+        this.state.productDropdownOpen = true;
+    }
+
+    async onProductInput(ev) {
+        this.state.productSearch = ev.target.value;
+        this.state.productDropdownOpen = true;
+        if (!ev.target.value.trim() && this.state.filters.product_id) {
+            this.state.filters.product_id = null;
+            await this.loadDashboard();
+        }
+    }
+
+    async selectProduct(product) {
+        if (product) {
+            this.state.filters.product_id = product.id;
+            this.state.productSearch = product.name;
+        } else {
+            this.state.filters.product_id = null;
+            this.state.productSearch = '';
+        }
+        this.state.productDropdownOpen = false;
+        await this.loadDashboard();
+    }
+
+    async clearProductSearch() {
+        await this.selectProduct(null);
+    }
+
+    onProductBlur() {
+        setTimeout(() => {
+            this.state.productDropdownOpen = false;
+        }, 180);
     }
 
     async onApplyFilters() {
@@ -132,17 +189,17 @@ export class DinaDashboard extends Component {
 
     onExportCSV(section) {
         if (!section.rows || !section.columns) return;
-        
+
         const headers = section.columns.map(col => col.label);
-        const rows = section.rows.map(row => 
+        const rows = section.rows.map(row =>
             section.columns.map(col => row[col.key] || '')
         );
-        
+
         let csv = headers.join(',') + '\n';
         rows.forEach(row => {
             csv += row.map(cell => `"${cell}"`).join(',') + '\n';
         });
-        
+
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');

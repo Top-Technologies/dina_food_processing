@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="view_warehouse_form_inherit_dina_rbqc" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.inherit.dina.rbqc</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="DINA RBQC Locations">
+                    <field name="dina_prime_location_id"/>
+                    <field name="dina_cond_release_location_id"/>
+                    <field name="dina_quarantine_location_id"/>
+                    <field name="dina_blending_location_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
     <!-- ============================================================ -->
     <!-- STOCK LOT EXTENSIONS                                         -->
     <!-- ============================================================ -->
@@ -29,6 +44,7 @@
             <xpath expr="//field[@name='company_id']" position="after">
                 <field name="dina_qc_status" widget="badge" 
                        decoration-success="dina_qc_status in ('accepted', 'released')" 
+                       decoration-info="dina_qc_status == 'conditional'"
                        decoration-warning="dina_qc_status == 'hold'" 
                        decoration-danger="dina_qc_status == 'rejected'"/>
             </xpath>
@@ -55,15 +71,11 @@
                     <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
                 </button>
             </xpath>
-            <xpath expr="//header" position="inside">
-                <button name="action_create_incoming_qc" string="Create Incoming QC" 
-                        type="object" class="btn-primary"
-                        invisible="picking_type_code != 'incoming' or state not in ('assigned', 'done')"/>
-            </xpath>
             <xpath expr="//field[@name='location_dest_id']" position="after">
                 <field name="dina_qc_state" widget="badge" 
                        invisible="picking_type_code != 'incoming'"
                        decoration-success="dina_qc_state == 'accepted'" 
+                       decoration-info="dina_qc_state == 'conditional'"
                        decoration-warning="dina_qc_state in ('draft', 'hold')" 
                        decoration-danger="dina_qc_state == 'rejected'"/>
             </xpath>
@@ -122,15 +134,6 @@
                 </button>
             </xpath>
             <xpath expr="//header" position="inside">
-                <button name="action_trigger_fs_gmp" string="Log GMP &amp; Hygiene" type="object" 
-                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
-                        class="btn-secondary"/>
-                <button name="action_trigger_fs_pest" string="Log Pest &amp; Chemical" type="object" 
-                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
-                        class="btn-secondary"/>
-                <button name="action_trigger_fs_process" string="Log Process &amp; Environmental" type="object" 
-                        invisible="state not in ('confirmed', 'progress', 'to_close')" 
-                        class="btn-secondary"/>
                 <button name="action_dina_hold" string="Hold" type="object" 
                         invisible="state not in ('confirmed', 'progress', 'to_close') or dina_hold_state != 'none'" 
                         class="btn-warning"/>
@@ -156,12 +159,19 @@
                        decoration-danger="dina_status == 'stopped'"/>
                 <field name="dina_hold_state" invisible="1"/>
             </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list//field[@name='product_uom_qty']" position="after">
+                <field name="dina_actual_qty" string="Actual Used Quantity" optional="show"/>
+                <field name="dina_qty_variance" string="Usage Variance" optional="show" readonly="1"/>
+            </xpath>
             <xpath expr="//page[@name='miscellaneous']" position="after">
                 <page string="DINA" name="dina">
                     <group>
                         <group string="Production Metrics">
                             <field name="dina_planned_mt" string="Planned (kg)"/>
                             <field name="dina_produced_mt" string="Produced (kg)"/>
+                            <field name="dina_standard_extraction_pct" readonly="1"/>
+                            <field name="dina_actual_extraction_pct" readonly="1"/>
+                            <field name="dina_extraction_variance_pct" readonly="1"/>
                         </group>
                         <group string="Material Balance">
                             <field name="dina_wip_input_mt" string="WIP Input (kg)"/>
@@ -187,6 +197,46 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='code']" position="after">
                 <field name="dina_line_id" string="DINA Production Line"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_bom_form_view_inherit_dina_calc" model="ir.ui.view">
+        <field name="name">mrp.bom.form.inherit.dina.calc</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="dina_extraction_pct"/>
+                <field name="dina_total_input_qty" readonly="1"/>
+                <field name="dina_process_loss_pct"/>
+                <field name="dina_process_loss_qty" readonly="1"/>
+                <field name="dina_mass_balance_pct" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='bom_line_ids']/list//field[@name='product_qty']" position="before">
+                <field name="dina_ratio_pct" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='byproduct_ids']/list//field[@name='product_qty']" position="before">
+                <field name="dina_extraction_pct" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- ============================================================ -->
+    <!-- PRODUCT TEMPLATE EXTENSIONS (STANDARD EXTRACTION)            -->
+    <!-- ============================================================ -->
+    <record id="view_product_template_form_inherit_dina" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.dina</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="RBQC / Raw Material Quality" name="dina_rbqc_product_quality">
+                    <group>
+                        <group string="Raw Material Classification">
+                            <field name="dina_rbqc_material_type" string="RBQC Raw Material Type"/>
+                        </group>
+                    </group>
+                </page>
             </xpath>
         </field>
     </record>

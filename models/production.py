@@ -215,18 +215,6 @@ class DinaWorkforceLog(models.Model):
             rec.productivity = rec.output_mt / denom if denom else 0.0
 
 
-class ProductTemplate(models.Model):
-    _inherit = 'product.template'
-
-    dina_output_class = fields.Selection([
-        ('main', 'Main Product'),
-        ('byproduct', 'By-product'),
-        ('waste', 'Waste'),
-        ('loss', 'Production loss'),
-    ], string='DINA Output Class')
-    dina_target_extraction = fields.Float(string='Target Extraction %')
-
-
 class MrpWorkcenter(models.Model):
     _inherit = 'mrp.workcenter'
 

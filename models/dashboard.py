@@ -795,12 +795,54 @@ class DinaDashboard(models.Model):
         workforce_rows = []
 
         # Real Lines from Database
+        # Real Lines from Database
         active_lines = lines if lines else self.env['dina.production.line'].search([])
         for i, line_rec in enumerate(active_lines):
             name = line_rec.name
             subset = productions.filtered(lambda p: p.dina_line_id == line_rec)
             p_val = sum(subset.mapped('dina_planned_mt'))
             a_val = sum(subset.mapped('dina_produced_mt'))
+
+            # Raw material consumed & planned, by-products, and downtime per line
+            line_raw_actual = 0.0
+            line_raw_planned = 0.0
+            line_byproduct = 0.0
+            weighted_std_num = 0.0
+            weighted_std_den = 0.0
+
+            for prod in subset:
+                prod_raw_done = sum(
+                    to_mt(self.env, m.quantity, m.product_uom)
+                    for m in prod.move_raw_ids.filtered(lambda m: m.state == 'done')
+                )
+                prod_raw_plan = sum(
+                    to_mt(self.env, m.product_uom_qty, m.product_uom)
+                    for m in prod.move_raw_ids.filtered(lambda m: m.state != 'cancel')
+                )
+                line_raw_actual += prod_raw_done
+                line_raw_planned += prod_raw_plan
+                line_byproduct += sum(
+                    to_mt(self.env, m.quantity, m.product_uom)
+                    for m in prod.move_byproduct_ids.filtered(lambda m: m.state == 'done')
+                )
+
+                # Standard extraction comes from the production BoM's main output target.
+                target_ext = prod.bom_id.dina_extraction_pct if prod.bom_id else 0.0
+                if not target_ext and prod_raw_plan > 0:
+                    target_ext = (prod.dina_planned_mt / prod_raw_plan) * 100.0
+                weight = prod_raw_done or prod_raw_plan or prod.dina_planned_mt
+                if target_ext and weight:
+                    weighted_std_num += target_ext * weight
+                    weighted_std_den += weight
+
+            std_ext = (weighted_std_num / weighted_std_den) if weighted_std_den else (
+                (p_val / line_raw_planned * 100.0) if line_raw_planned else 0.0
+            )
+            actual_ext = (a_val / line_raw_actual * 100.0) if line_raw_actual else 0.0
+            ext_variance = actual_ext - std_ext
+            process_loss = max(0.0, line_raw_actual - (a_val + line_byproduct)) if line_raw_actual else 0.0
+            line_dt_h = sum(downtimes.filtered(lambda d: d.line_id == line_rec).mapped('duration'))
+
             bar_data.append({
                 'label': name,
                 'planned': round(p_val, 1),
@@ -808,13 +850,28 @@ class DinaDashboard(models.Model):
             })
             ach = (a_val / p_val * 100) if p_val else 0.0
             line_perf_rows.append({
+                'model': 'dina.production.line',
+                'id': line_rec.id,
                 'line': name,
                 'planned': '%s kg' % self._fmt(p_val),
                 'actual': '%s kg' % self._fmt(a_val),
                 'achievement': '%s %%' % self._fmt(ach),
-                'extraction': '%s %%' % self._fmt(ach),
+                'extraction': '%s %%' % self._fmt(actual_ext),
                 'oee': '%s %%' % self._fmt(ach),
-                'downtime': '0.0 h',
+                'downtime': '%s h' % self._fmt(line_dt_h),
+                'actions': '...',
+            })
+            extraction_rows.append({
+                'model': 'dina.production.line',
+                'id': line_rec.id,
+                'line': name,
+                'raw': '%s kg' % self._fmt(line_raw_actual),
+                'planned_ext': '%s %%' % self._fmt(std_ext),
+                'actual_ext': '%s %%' % self._fmt(actual_ext),
+                'variance': '%+.1f pp' % ext_variance,
+                'planned_out': '%s kg' % self._fmt(p_val),
+                'actual_out': '%s kg' % self._fmt(a_val),
+                'loss': '%s kg' % self._fmt(process_loss),
                 'actions': '...',
             })
 
@@ -1325,6 +1382,7 @@ class DinaDashboard(models.Model):
         finished = inspections.filtered(lambda i: i.inspection_type in ('finished', 'finished_physical', 'finished_lab'))
         
         accepted = inspections.filtered(lambda i: i.outcome == 'ok' or i.decision in ('accept', 'release', 'continue') or i.decision_incoming == 'accept' or i.decision_finished == 'release' or i.decision_process == 'continue')
+        conditional = inspections.filtered(lambda i: i.decision in ('conditional', 'conditional_accept') or i.decision_incoming in ('conditional', 'conditional_accept'))
         held = inspections.filtered(lambda i: i.outcome == 'hold' or i.decision == 'hold' or i.decision_incoming == 'hold' or i.decision_finished == 'hold' or i.decision_process == 'hold')
         rejected = inspections.filtered(lambda i: i.outcome == 'ko' or i.decision in ('reject', 'stop') or i.decision_incoming == 'reject' or i.decision_finished == 'reject' or i.decision_process == 'stop')
         
@@ -1346,6 +1404,7 @@ class DinaDashboard(models.Model):
             'kpis': [
                 self._kpi('total', 'Total Inspections', str(len(inspections)), 'blue', 'clipboard-check', model='dina.qc.inspection', domain=base_qc_domain),
                 self._kpi('accepted', 'Accepted', str(len(accepted)), 'green', 'check-circle', model='dina.qc.inspection', domain=[('id', 'in', accepted.ids)]),
+                self._kpi('conditional', 'Conditional', str(len(conditional)), 'blue', 'adjust', model='dina.qc.inspection', domain=[('id', 'in', conditional.ids)]),
                 self._kpi('held', 'On Hold', str(len(held)), 'orange', 'pause-circle', model='dina.qc.inspection', domain=[('id', 'in', held.ids)]),
                 self._kpi('rejected', 'Rejected', str(len(rejected)), 'red', 'times-circle', model='dina.qc.inspection', domain=[('id', 'in', rejected.ids)]),
                 self._kpi('pass', 'Pass Rate', '%s %%' % self._fmt(pass_rate), 'green' if pass_rate >= 95 else 'orange', 'percentage', model='dina.qc.inspection', domain=base_qc_domain),

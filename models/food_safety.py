@@ -161,6 +161,12 @@ class DinaFsInspection(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'inspection_datetime desc, id desc'
 
+    gmp_frequency = fields.Selection([
+        ('daily', 'Daily'),
+        ('weekly', 'Weekly'),
+        ('monthly', 'Monthly'),
+    ], string='Schedule Frequency', default='daily', tracking=True)
+
     name = fields.Char(default='New', copy=False, readonly=True)
     inspection_type = fields.Selection([
         ('gmp', 'GMP, Hygiene & Sanitation'),
@@ -927,6 +933,9 @@ class DinaFsInspection(models.Model):
                 raise UserError(_('Select Accept, Hold or Reject before submitting.'))
             if rec.decision in ('hold', 'reject') and not rec.decision_reason:
                 raise UserError(_('A reason is required when the result is Hold or Reject.'))
+            if rec.inspection_type == 'incoming' and rec.purchase_order_id and rec.purchase_order_id.dina_qc_needed:
+                rec.purchase_order_id._dina_validate_distinct_incoming_inspectors(
+                    rec.product_id.id, 'food_safety', rec.id, rec.inspector_id.id)
             if rec.lot_id and rec.decision:
                 rec.lot_id.dina_apply_status({
                     'accept': 'accepted',
@@ -942,6 +951,8 @@ class DinaFsInspection(models.Model):
             if rec.picking_id and rec.decision in ('hold', 'reject'):
                 rec.picking_id.message_post(body=_('Food safety %s: %s. %s') % (rec.name, rec.decision, rec.decision_reason or ''))
             rec.state = 'done'
+        for po in self.mapped('purchase_order_id').filtered('dina_qc_needed'):
+            po._dina_refresh_three_check_approval()
         return True
 
     def action_open_traceability(self):

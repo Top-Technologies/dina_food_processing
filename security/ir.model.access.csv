@@ -79,3 +79,31 @@ acc_qc_insp_line_user,inspection line alias user,model_dina_qc_inspection_line,g
 acc_qc_insp_line_mgr,inspection line alias mgr,model_dina_qc_inspection_line,group_manager,1,1,1,1
 acc_qc_attr_line_user,qc attribute line user,model_dina_qc_attribute_line,group_quality_user,1,1,1,1
 acc_qc_attr_line_mgr,qc attribute line mgr,model_dina_qc_attribute_line,group_manager,1,1,1,1
+acc_weekly_schedule_user,weekly schedule user,model_dina_production_weekly_schedule,base.group_user,1,1,1,0
+acc_weekly_schedule_line_user,weekly schedule line user,model_dina_production_weekly_schedule_line,base.group_user,1,1,1,0
+acc_she_inc_qual,she inc qual,model_dina_she_incident,group_fs_user,1,1,1,0
+acc_she_inc_mgr,she inc mgr,model_dina_she_incident,group_manager,1,1,1,1
+acc_she_chk_qual,she chk qual,model_dina_she_check_point,group_fs_user,1,1,1,0
+acc_she_chk_mgr,she chk mgr,model_dina_she_check_point,group_manager,1,1,1,1
+acc_she_env_qual,she env qual,model_dina_she_env_log,group_fs_user,1,1,1,0
+acc_she_env_mgr,she env mgr,model_dina_she_env_log,group_manager,1,1,1,1
+acc_she_ppe_qual,she ppe qual,model_dina_she_training_ppe,group_fs_user,1,1,1,0
+acc_she_ppe_mgr,she ppe mgr,model_dina_she_training_ppe,group_manager,1,1,1,1
+acc_rbqc_spec_qual,rbqc spec qual,model_dina_rbqc_spec,group_fs_user,1,1,1,0
+acc_rbqc_spec_mgr,rbqc spec mgr,model_dina_rbqc_spec,group_manager,1,1,1,1
+acc_rbqc_conc_qual,rbqc conc qual,model_dina_rbqc_concession,group_fs_user,1,1,1,0
+acc_rbqc_conc_mgr,rbqc conc mgr,model_dina_rbqc_concession,group_manager,1,1,1,1
+acc_rbqc_concline_qual,rbqc concline qual,model_dina_rbqc_concession_line,group_fs_user,1,1,1,1
+acc_rbqc_concline_mgr,rbqc concline mgr,model_dina_rbqc_concession_line,group_manager,1,1,1,1
+acc_rbqc_blend_qual,rbqc blend qual,model_dina_rbqc_blend,group_fs_user,1,1,1,0
+acc_rbqc_blend_mgr,rbqc blend mgr,model_dina_rbqc_blend,group_manager,1,1,1,1
+acc_rbqc_blendline_qual,rbqc blendline qual,model_dina_rbqc_blend_line,group_fs_user,1,1,1,1
+acc_rbqc_blendline_mgr,rbqc blendline mgr,model_dina_rbqc_blend_line,group_manager,1,1,1,1
+acc_rbqc_blend_prod,rbqc blend prod,model_dina_rbqc_blend,group_production_user,1,1,1,0
+acc_rbqc_blend_qual_user,rbqc blend quality,model_dina_rbqc_blend,group_quality_user,1,1,1,0
+acc_rbqc_blendline_prod,rbqc blendline prod,model_dina_rbqc_blend_line,group_production_user,1,1,1,0
+acc_rbqc_blendline_qual_user,rbqc blendline quality,model_dina_rbqc_blend_line,group_quality_user,1,1,1,0
+acc_rbqc_sup_qual,rbqc sup qual,model_dina_rbqc_supplier_rating,group_fs_user,1,1,1,0
+acc_rbqc_sup_mgr,rbqc sup mgr,model_dina_rbqc_supplier_rating,group_manager,1,1,1,1
+acc_rbqc_daily_qual,rbqc daily qual,model_dina_rbqc_daily_log,group_fs_user,1,1,1,0
+acc_rbqc_daily_mgr,rbqc daily mgr,model_dina_rbqc_daily_log,group_manager,1,1,1,1

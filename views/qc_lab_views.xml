@@ -65,6 +65,8 @@
                                 <field name="specification" string="Specification / Limit"/>
                                 <field name="result_text" string="Result" required="1"/>
                                 <field name="unit" string="Unit"/>
+                                <field name="rbqc_spec_id" string="RBQC Rule" readonly="1" optional="hide"/>
+                                <field name="rbqc_evaluation" string="RBQC Evaluation" widget="badge" readonly="1" decoration-success="rbqc_evaluation in ('prime', 'pass')" decoration-warning="rbqc_evaluation == 'conditional'" decoration-danger="rbqc_evaluation == 'reject'"/>
                                 <field name="conformity" string="Conformity" widget="badge" 
                                        decoration-success="conformity == 'conform'" 
                                        decoration-danger="conformity == 'nonconform'"/>

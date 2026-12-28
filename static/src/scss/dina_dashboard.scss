@@ -196,6 +196,83 @@ $dina-border: #e9ecef;
                         border-color: $dina-green;
                     }
                 }
+                .dina_searchable_select {
+                    position: relative;
+                    min-width: 240px;
+
+                    .dina_ss_input {
+                        width: 100%;
+                        border: 1px solid #ced4da;
+                        border-radius: 6px;
+                        padding: 6px 28px 6px 12px;
+                        font-size: 13px;
+                        color: #495057;
+                        background-color: #ffffff;
+                        outline: none;
+
+                        &:focus {
+                            border-color: $dina-green;
+                            box-shadow: 0 0 0 2px rgba(12, 105, 58, 0.12);
+                        }
+                    }
+
+                    .dina_ss_clear,
+                    .dina_ss_caret {
+                        position: absolute;
+                        right: 10px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        border: none;
+                        background: transparent;
+                        color: #6c757d;
+                        font-size: 14px;
+                        line-height: 1;
+                        padding: 0;
+                        cursor: pointer;
+                    }
+
+                    .dina_ss_clear:hover {
+                        color: #dc3545;
+                    }
+
+                    .dina_ss_menu {
+                        position: absolute;
+                        top: calc(100% + 4px);
+                        left: 0;
+                        right: 0;
+                        max-height: 260px;
+                        overflow-y: auto;
+                        background: #ffffff;
+                        border: 1px solid #ced4da;
+                        border-radius: 6px;
+                        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+                        z-index: 1050;
+                    }
+
+                    .dina_ss_item {
+                        padding: 8px 12px;
+                        font-size: 13px;
+                        color: #212529;
+                        cursor: pointer;
+
+                        &:hover {
+                            background-color: #ecfdf5;
+                        }
+
+                        &.active {
+                            background-color: $dina-green;
+                            color: #ffffff;
+                            font-weight: 600;
+                        }
+                    }
+
+                    .dina_ss_empty {
+                        padding: 8px 12px;
+                        font-size: 13px;
+                        color: #868e96;
+                        font-style: italic;
+                    }
+                }
             }
         }
     }

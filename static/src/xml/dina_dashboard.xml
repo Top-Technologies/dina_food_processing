@@ -31,18 +31,48 @@
             </div>
 
             <!-- Contextual Filter Bar (Per Dashboard) -->
+            <!-- Contextual Filter Bar (Per Dashboard) -->
             <div class="dina_filter_bar" t-if="state.data and state.data.options">
                 <div class="filter_row">
                     <!-- Dashboard 1: Planning -->
                     <t t-if="state.data.dashboard == 'planning'">
                         <div class="filter_field">
                             <label><i class="fa fa-cube text-success"/> Product</label>
-                            <select class="filter_select" t-model="state.filters.product_id">
-                                <option value="">All Products</option>
-                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
-                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
-                                </t>
-                            </select>
+                            <div class="dina_searchable_select">
+                                <input type="text"
+                                       class="dina_ss_input"
+                                       placeholder="All Products (type to filter...)"
+                                       t-att-value="state.productSearch"
+                                       t-on-focus="onProductFocus"
+                                       t-on-input="onProductInput"
+                                       t-on-blur="onProductBlur"/>
+                                <button type="button"
+                                        class="dina_ss_clear"
+                                        t-if="state.productSearch or state.filters.product_id"
+                                        t-on-mousedown.prevent="clearProductSearch"
+                                        title="Clear product filter">
+                                    ×
+                                </button>
+                                <span class="dina_ss_caret" t-else="">▾</span>
+
+                                <div class="dina_ss_menu" t-if="state.productDropdownOpen">
+                                    <div class="dina_ss_item"
+                                         t-att-class="{ 'active': !state.filters.product_id }"
+                                         t-on-mousedown.prevent="() => this.selectProduct(null)">
+                                        All Products
+                                    </div>
+                                    <t t-foreach="filteredProducts" t-as="p" t-key="p.id">
+                                        <div class="dina_ss_item"
+                                             t-att-class="{ 'active': state.filters.product_id === p.id }"
+                                             t-on-mousedown.prevent="() => this.selectProduct(p)">
+                                            <t t-esc="p.name"/>
+                                        </div>
+                                    </t>
+                                    <div class="dina_ss_empty" t-if="filteredProducts.length === 0">
+                                        No matching products
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-industry text-success"/> Production Line</label>
@@ -97,12 +127,41 @@
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-cube text-success"/> Product</label>
-                            <select class="filter_select" t-model="state.filters.product_id">
-                                <option value="">All Products</option>
-                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
-                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
-                                </t>
-                            </select>
+                            <div class="dina_searchable_select">
+                                <input type="text"
+                                       class="dina_ss_input"
+                                       placeholder="All Products (type to filter...)"
+                                       t-att-value="state.productSearch"
+                                       t-on-focus="onProductFocus"
+                                       t-on-input="onProductInput"
+                                       t-on-blur="onProductBlur"/>
+                                <button type="button"
+                                        class="dina_ss_clear"
+                                        t-if="state.productSearch or state.filters.product_id"
+                                        t-on-mousedown.prevent="clearProductSearch"
+                                        title="Clear product filter">
+                                    ×
+                                </button>
+                                <span class="dina_ss_caret" t-else="">▾</span>
+
+                                <div class="dina_ss_menu" t-if="state.productDropdownOpen">
+                                    <div class="dina_ss_item"
+                                         t-att-class="{ 'active': !state.filters.product_id }"
+                                         t-on-mousedown.prevent="() => this.selectProduct(null)">
+                                        All Products
+                                    </div>
+                                    <t t-foreach="filteredProducts" t-as="p" t-key="p.id">
+                                        <div class="dina_ss_item"
+                                             t-att-class="{ 'active': state.filters.product_id === p.id }"
+                                             t-on-mousedown.prevent="() => this.selectProduct(p)">
+                                            <t t-esc="p.name"/>
+                                        </div>
+                                    </t>
+                                    <div class="dina_ss_empty" t-if="filteredProducts.length === 0">
+                                        No matching products
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-users text-success"/> Shift</label>
@@ -159,12 +218,41 @@
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-cube text-success"/> Product</label>
-                            <select class="filter_select" t-model="state.filters.product_id">
-                                <option value="">All Products</option>
-                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
-                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
-                                </t>
-                            </select>
+                            <div class="dina_searchable_select">
+                                <input type="text"
+                                       class="dina_ss_input"
+                                       placeholder="All Products (type to filter...)"
+                                       t-att-value="state.productSearch"
+                                       t-on-focus="onProductFocus"
+                                       t-on-input="onProductInput"
+                                       t-on-blur="onProductBlur"/>
+                                <button type="button"
+                                        class="dina_ss_clear"
+                                        t-if="state.productSearch or state.filters.product_id"
+                                        t-on-mousedown.prevent="clearProductSearch"
+                                        title="Clear product filter">
+                                    ×
+                                </button>
+                                <span class="dina_ss_caret" t-else="">▾</span>
+
+                                <div class="dina_ss_menu" t-if="state.productDropdownOpen">
+                                    <div class="dina_ss_item"
+                                         t-att-class="{ 'active': !state.filters.product_id }"
+                                         t-on-mousedown.prevent="() => this.selectProduct(null)">
+                                        All Products
+                                    </div>
+                                    <t t-foreach="filteredProducts" t-as="p" t-key="p.id">
+                                        <div class="dina_ss_item"
+                                             t-att-class="{ 'active': state.filters.product_id === p.id }"
+                                             t-on-mousedown.prevent="() => this.selectProduct(p)">
+                                            <t t-esc="p.name"/>
+                                        </div>
+                                    </t>
+                                    <div class="dina_ss_empty" t-if="filteredProducts.length === 0">
+                                        No matching products
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-users text-success"/> Shift</label>
@@ -210,12 +298,41 @@
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-cube text-success"/> Product</label>
-                            <select class="filter_select" t-model="state.filters.product_id">
-                                <option value="">Select Product</option>
-                                <t t-foreach="state.data.options.products" t-as="p" t-key="p.id">
-                                    <option t-att-value="p.id"><t t-esc="p.name"/></option>
-                                </t>
-                            </select>
+                            <div class="dina_searchable_select">
+                                <input type="text"
+                                       class="dina_ss_input"
+                                       placeholder="Select Product (type to filter...)"
+                                       t-att-value="state.productSearch"
+                                       t-on-focus="onProductFocus"
+                                       t-on-input="onProductInput"
+                                       t-on-blur="onProductBlur"/>
+                                <button type="button"
+                                        class="dina_ss_clear"
+                                        t-if="state.productSearch or state.filters.product_id"
+                                        t-on-mousedown.prevent="clearProductSearch"
+                                        title="Clear product filter">
+                                    ×
+                                </button>
+                                <span class="dina_ss_caret" t-else="">▾</span>
+
+                                <div class="dina_ss_menu" t-if="state.productDropdownOpen">
+                                    <div class="dina_ss_item"
+                                         t-att-class="{ 'active': !state.filters.product_id }"
+                                         t-on-mousedown.prevent="() => this.selectProduct(null)">
+                                        Select Product
+                                    </div>
+                                    <t t-foreach="filteredProducts" t-as="p" t-key="p.id">
+                                        <div class="dina_ss_item"
+                                             t-att-class="{ 'active': state.filters.product_id === p.id }"
+                                             t-on-mousedown.prevent="() => this.selectProduct(p)">
+                                            <t t-esc="p.name"/>
+                                        </div>
+                                    </t>
+                                    <div class="dina_ss_empty" t-if="filteredProducts.length === 0">
+                                        No matching products
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                         <div class="filter_field">
                             <label><i class="fa fa-users text-success"/> Shift</label>
@@ -280,6 +397,7 @@
                                 <i t-elif="kpi.icon == 'chart-bar'" class="fa fa-chart-bar"/>
                                 <i t-elif="kpi.icon == 'exclamation-triangle'" class="fa fa-exclamation-triangle"/>
                                 <i t-elif="kpi.icon == 'check-circle'" class="fa fa-check-circle"/>
+                                <i t-elif="kpi.icon == 'adjust'" class="fa fa-adjust"/>
                                 <i t-elif="kpi.icon == 'clipboard-list'" class="fa fa-clipboard-list"/>
                                 <i t-else="" class="fa fa-check-circle"/>
                             </div>

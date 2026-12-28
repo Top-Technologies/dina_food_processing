@@ -19,7 +19,7 @@
                         </setting>
                         <setting id="dina_block_unreleased_delivery_setting"
                                  string="Block Unreleased Deliveries"
-                                 help="Block delivery orders containing lots that are on hold or rejected">
+                                 help="Block delivery orders containing lots that are unreleased, conditionally accepted, on hold, or rejected">
                             <field name="dina_block_unreleased_delivery"/>
                         </setting>
                         <setting id="dina_require_finished_release_setting"

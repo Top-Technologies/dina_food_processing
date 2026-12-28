@@ -25,7 +25,7 @@
               name="Quality Management" 
               parent="menu_dina_root"
               sequence="20" 
-              groups="dina_food_processing.group_quality_user,dina_food_processing.group_manager"/>
+              groups="dina_food_processing.group_production_user,dina_food_processing.group_quality_user,dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
     
     <!-- 3. FOOD SAFETY TAB -->
     <menuitem id="menu_dina_fs_root" 
@@ -118,7 +118,7 @@
     
     <!-- 1. Incoming Material Quality Control -->
     <menuitem id="menu_quality_incoming" 
-              name="1. Incoming Material Quality Control" 
+              name="Incoming Material Quality Control"
               parent="menu_dina_quality_root" 
               sequence="10"/>
     
@@ -136,14 +136,14 @@
     
     <!-- 2. In-Process Quality Control -->
     <menuitem id="menu_quality_inprocess" 
-              name="2. In-Process Quality Control" 
+              name="In-Process Quality Control"
               parent="menu_dina_quality_root" 
               action="action_dina_qc_in_process"
               sequence="20"/>
 
     <!-- 3. Finished Product Quality Control -->
     <menuitem id="menu_quality_finished" 
-              name="3. Finished Product Quality Control" 
+              name="Finished Product Quality Control"
               parent="menu_dina_quality_root" 
               sequence="30"/>
     
@@ -161,7 +161,7 @@
 
     <!-- 4. Quality Dashboard -->
     <menuitem id="menu_quality_dashboard" 
-              name="4. Quality Dashboard" 
+              name="Quality Dashboard"
               parent="menu_dina_quality_root" 
               action="action_dashboard_quality"
               sequence="40"/>
@@ -312,4 +312,31 @@
               sequence="90" 
               groups="dina_food_processing.group_manager"/>
 
+    <menuitem id="menu_dina_she_root" name="SHE Data Control"
+              parent="menu_dina_quality_root" sequence="55"
+              groups="dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
+    <menuitem id="menu_dina_she_incident" name="Incidents &amp; CAPA"
+              parent="menu_dina_she_root" action="action_dina_she_incident" sequence="10"/>
+    <menuitem id="menu_dina_she_check_point" name="Safety &amp; Health Checks"
+              parent="menu_dina_she_root" action="action_dina_she_check_point" sequence="20"/>
+    <menuitem id="menu_dina_she_equipment" name="Safety Equipment"
+              parent="menu_dina_she_root" action="action_dina_she_equipment" sequence="30"/>
+    <menuitem id="menu_dina_she_env_log" name="Env &amp; Waste Monitoring"
+              parent="menu_dina_she_root" action="action_dina_she_env_log" sequence="40"/>
+    <menuitem id="menu_dina_she_training_ppe" name="Awareness &amp; PPE Matrix"
+              parent="menu_dina_she_root" action="action_dina_she_training_ppe" sequence="50"/>
+
+    <menuitem id="menu_dina_rbqc_root" name="RBQC &amp; Conditional"
+              parent="menu_dina_quality_root" sequence="45"
+              groups="dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
+    <menuitem id="menu_dina_rbqc_concession" name="Concession Register"
+              parent="menu_dina_rbqc_root" action="action_dina_rbqc_concession" sequence="10"/>
+    <menuitem id="menu_dina_rbqc_spec" name="RBQC Specs &amp; Rules"
+              parent="menu_dina_rbqc_root" action="action_dina_rbqc_spec" sequence="20"/>
+    <menuitem id="menu_dina_rbqc_blend" name="Grist Blending"
+              parent="menu_dina_rbqc_root" action="action_dina_rbqc_blend" sequence="30"/>
+    <menuitem id="menu_dina_rbqc_supplier_rating" name="Supplier Risk Matrix"
+              parent="menu_dina_rbqc_root" action="action_dina_rbqc_supplier_rating" sequence="40"/>
+    <menuitem id="menu_dina_rbqc_daily_log" name="Daily RBQC Shift Log"
+              parent="menu_dina_rbqc_root" action="action_dina_rbqc_daily_log" sequence="50"/>
 </odoo>

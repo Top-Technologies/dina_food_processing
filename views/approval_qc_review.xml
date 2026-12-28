@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="approval_request_form_inherit_dina_qc_review" model="ir.ui.view">
+        <field name="name">approval.request.form.inherit.dina.qc.review</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Incoming QC Review" name="dina_incoming_qc_review" invisible="not dina_purchase_order_id">
+                    <group>
+                        <field name="dina_purchase_order_id" string="Purchase Order" readonly="1"/>
+                        <field name="partner_id" string="Supplier" readonly="1"/>
+                    </group>
+                    <group string="Material / Quantity">
+                        <field name="dina_qc_review_materials" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Physical Inspection">
+                        <field name="dina_qc_review_physical" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Laboratory Results">
+                        <field name="dina_qc_review_lab" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Incoming Food Safety">
+                        <field name="dina_qc_review_food_safety" nolabel="1" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

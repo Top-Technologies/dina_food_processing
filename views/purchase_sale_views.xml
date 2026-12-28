@@ -19,6 +19,10 @@
                         invisible="not dina_qc_needed or dina_fs_count == 0">
                     <field name="dina_fs_count" widget="statinfo" string="Food Safety"/>
                 </button>
+                <button name="action_view_dina_qc_approval" type="object" class="oe_stat_button" icon="fa-check-circle"
+                        invisible="not dina_qc_approval_request_id">
+                    <field name="dina_qc_approval_status" widget="statinfo" string="Final QC Approval"/>
+                </button>
             </xpath>
 
             <!-- Pre-Purchase Gate Quality & Lab Clearance Banner -->
@@ -27,27 +31,36 @@
                      invisible="not dina_qc_needed or dina_gate_clearance_status != 'cleared'">
                     <i class="fa fa-check-circle fa-2x me-3"/>
                     <div>
-                        <strong>Gate Quality Clearance Approved!</strong> Cleared for RFQ / Purchase Order confirmation.<br/>
+                        <strong>Incoming Material Quality Clearance Approved!</strong> All three checks are approved for storage release.<br/>
                         <span class="text-muted">Physical QC: </span><field name="dina_gate_physical_summary" readonly="1" class="fw-bold"/> | 
-                        <span class="text-muted">Lab Results: </span><field name="dina_gate_lab_summary" readonly="1" class="fw-bold"/>
+                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1" class="fw-bold"/> |
+                        <span class="text-muted">Food Safety: </span><field name="dina_gate_fs_summary" readonly="1" class="fw-bold"/>
                     </div>
+                </div>
+                <div class="alert alert-info d-flex align-items-center mb-0" role="alert"
+                     invisible="not dina_qc_needed or dina_gate_clearance_status != 'conditional'">
+                    <i class="fa fa-adjust fa-2x me-3"/>
+                    <div><strong>Conditional acceptance approved.</strong> Receipt will route to segregated Conditional Release storage and require the RBQC concession follow-up before manufacturing.</div>
                 </div>
                 <div class="alert alert-warning d-flex align-items-center mb-0" role="alert"
                      invisible="not dina_qc_needed or dina_gate_clearance_status != 'pending'">
                     <i class="fa fa-exclamation-triangle fa-2x me-3"/>
                     <div>
-                        <strong>Gate Quality Testing In Progress:</strong> Complete both Physical QC &amp; Lab Testing before order confirmation.<br/>
+                        <strong>Incoming Quality Checks or Final Approval Pending:</strong> Complete physical QC, laboratory testing, and food-safety inspection, then obtain approver sign-off before receipt validation.<br/>
                         <span class="text-muted">Physical: </span><field name="dina_gate_physical_summary" readonly="1"/> | 
-                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/>
+                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/> |
+                        <span class="text-muted">Food Safety: </span><field name="dina_gate_fs_summary" readonly="1"/> |
+                        <span class="text-muted">Approval: </span><field name="dina_qc_approval_status" readonly="1"/>
                     </div>
                 </div>
                 <div class="alert alert-danger d-flex align-items-center mb-0" role="alert"
                      invisible="not dina_qc_needed or dina_gate_clearance_status != 'rejected'">
                     <i class="fa fa-times-circle fa-2x me-3"/>
                     <div>
-                        <strong>Gate Quality Rejected!</strong> Delivery denied at factory gate.<br/>
+                        <strong>Incoming Quality Gate Rejected!</strong> Resolve the failed or refused check before receipt validation.<br/>
                         <span class="text-muted">Physical: </span><field name="dina_gate_physical_summary" readonly="1"/> | 
-                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/>
+                        <span class="text-muted">Lab: </span><field name="dina_gate_lab_summary" readonly="1"/> |
+                        <span class="text-muted">Food Safety: </span><field name="dina_gate_fs_summary" readonly="1"/>
                     </div>
                 </div>
             </xpath>
@@ -55,12 +68,15 @@
             <!-- Pre-Purchase Clearance Status in PO Header: Quality Check Needed, Physical QC & Lab QC -->
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="dina_qc_needed"/>
+                <field name="dina_qc_approver_id" invisible="not dina_qc_needed" options="{'no_create': True}"/>
+                <field name="dina_gate_clearance_status" invisible="1"/>
                 <field name="dina_physical_qc_id"
                        invisible="not dina_qc_needed"
                        options="{'no_create': True}"/>
                 <field name="dina_gate_physical_status" widget="badge" 
                        string="Physical QC Status"
                        invisible="not dina_qc_needed"
+                       decoration-info="dina_gate_physical_status == 'conditional'"
                        decoration-success="dina_gate_physical_status == 'passed'"
                        decoration-warning="dina_gate_physical_status == 'pending'"
                        decoration-danger="dina_gate_physical_status == 'failed'"/>
@@ -73,6 +89,17 @@
                        decoration-success="dina_gate_lab_status == 'passed'"
                        decoration-warning="dina_gate_lab_status == 'pending'"
                        decoration-danger="dina_gate_lab_status == 'failed'"/>
+                <field name="dina_gate_fs_status" widget="badge"
+                       string="Incoming Food Safety Status"
+                       invisible="not dina_qc_needed"
+                       decoration-success="dina_gate_fs_status == 'passed'"
+                       decoration-warning="dina_gate_fs_status == 'pending'"
+                       decoration-danger="dina_gate_fs_status == 'failed'"/>
+                <field name="dina_qc_approval_status" widget="badge" string="Final Approver Status"
+                       invisible="not dina_qc_needed"
+                       decoration-success="dina_qc_approval_status == 'approved'"
+                       decoration-warning="dina_qc_approval_status in ('new', 'pending')"
+                       decoration-danger="dina_qc_approval_status == 'refused'"/>
             </xpath>
         </field>
     </record>

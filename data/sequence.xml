@@ -91,4 +91,23 @@
         <field name="prefix">FQL-%(year)s-</field>
         <field name="padding">4</field>
     </record>
+    <record id="seq_dina_she_incident" model="ir.sequence">
+        <field name="name">SHE Incident &amp; CAPA</field>
+        <field name="code">dina.she.incident</field>
+        <field name="prefix">SHE-INC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dina_rbqc_concession" model="ir.sequence">
+        <field name="name">RBQC Concession Register</field><field name="code">dina.rbqc.concession</field>
+        <field name="prefix">CONC/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dina_rbqc_blend" model="ir.sequence">
+        <field name="name">RBQC Grist Blending Alert</field><field name="code">dina.rbqc.blend</field>
+        <field name="prefix">QA-BLD/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_dina_rbqc_daily_log" model="ir.sequence">
+        <field name="name">Daily RBQC Shift Report Log</field><field name="code">dina.rbqc.daily.log</field>
+        <field name="prefix">RBQC-DAY/%(year)s/</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
 </odoo>

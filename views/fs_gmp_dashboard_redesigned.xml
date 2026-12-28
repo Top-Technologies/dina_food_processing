@@ -27,6 +27,10 @@
                                 <span>Date &amp; Time</span>
                                 <field name="inspection_datetime" nolabel="1"/>
                             </div>
+                            <div class="dina_meta">
+                                <span>Schedule Frequency</span>
+                                <field name="gmp_frequency" nolabel="1"/>
+                            </div>
                             <div class="dina_meta" invisible="round_number &lt;= 1">
                                 <span>Round</span>
                                 <field name="round_number" nolabel="1" widget="badge" decoration-warning="round_number &gt; 1"/>
@@ -90,10 +94,6 @@
                                 <div class="dina_cell">
                                     <label for="product_id" string="Product / Material"/>
                                     <field name="product_id" nolabel="1" placeholder="Product" options="{'no_create': True}"/>
-                                </div>
-                                <div class="dina_cell">
-                                    <label for="lot_id" string="Batch / Lot"/>
-                                    <field name="lot_id" nolabel="1" placeholder="Lot No." options="{'no_create': True}"/>
                                 </div>
                             </div>
                         </div>

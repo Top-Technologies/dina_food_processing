@@ -11,3 +11,6 @@ from . import purchase_integration
 from . import sale_integration
 from . import res_config
 from . import dashboard
+from . import weekly_schedule
+from . import she
+from . import rbqc

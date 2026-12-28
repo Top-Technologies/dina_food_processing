@@ -11,6 +11,7 @@ class StockLot(models.Model):
     dina_qc_status = fields.Selection([
         ('none', 'None'),
         ('accepted', 'Accepted'),
+        ('conditional', 'Conditional'),
         ('hold', 'Hold'),
         ('rejected', 'Rejected'),
         ('released', 'Released'),
@@ -28,12 +29,11 @@ class StockLot(models.Model):
     def dina_apply_status(self, new_status):
         """Update the QC status on a lot.
 
-        'released' is an explicit QC clearance and overrides everything
-        including 'hold' and 'rejected'.  For other statuses the ranking
-        rule still applies: rejected(3) > hold(2) > accepted/released(1) > none(0),
-        so a 'hold' cannot be downgraded to 'accepted' by accident.
+        'released' is an explicit QC clearance and overrides everything,
+        including 'hold' and 'rejected'. Other transitions follow the rank:
+        rejected > hold > conditional > accepted/released > none.
         """
-        rank = {'none': 0, 'accepted': 1, 'released': 1, 'hold': 2, 'rejected': 3}
+        rank = {'none': 0, 'accepted': 1, 'released': 1, 'conditional': 2, 'hold': 3, 'rejected': 4}
         for lot in self:
             current = lot.dina_qc_status or 'none'
             if new_status == 'released':
@@ -128,34 +128,38 @@ class StockPicking(models.Model):
         ('none', 'No QC'),
         ('draft', 'In Progress'),
         ('accepted', 'Accepted'),
+        ('conditional', 'Conditional'),
         ('hold', 'Hold'),
         ('rejected', 'Rejected'),
     ], compute='_compute_dina_qc_state', store=True)
 
     def _compute_dina_counts(self):
         for picking in self:
-            picking.dina_qc_count = len(picking.dina_qc_ids)
-            picking.dina_fs_count = len(picking.dina_fs_ids)
+            picking.dina_qc_count = len(picking.sudo().dina_qc_ids)
+            picking.dina_fs_count = len(picking.sudo().dina_fs_ids)
 
     def _compute_qc_incoming_count(self):
         for p in self:
-            p.qc_incoming_count = len(p.dina_qc_ids.filtered(lambda i: i.inspection_type in ('incoming', 'incoming_physical')))
+            p.qc_incoming_count = len(p.sudo().dina_qc_ids.filtered(lambda i: i.inspection_type in ('incoming', 'incoming_physical')))
 
     def action_view_incoming_qc(self):
         self.ensure_one()
         return self.action_view_dina_qc()
 
-    @api.depends('dina_qc_ids.state', 'dina_qc_ids.decision')
+    @api.depends('dina_qc_ids.state', 'dina_qc_ids.decision', 'dina_qc_ids.decision_incoming')
     def _compute_dina_qc_state(self):
         for picking in self:
-            decisions = picking.dina_qc_ids.filtered(lambda rec: rec.state == 'done').mapped('decision')
+            qc_ids = picking.sudo().dina_qc_ids
+            decisions = qc_ids.filtered(lambda rec: rec.state == 'done').mapped(lambda rec: rec.decision_incoming or rec.decision)
             if 'reject' in decisions:
                 picking.dina_qc_state = 'rejected'
             elif 'hold' in decisions:
                 picking.dina_qc_state = 'hold'
+            elif 'conditional' in decisions or 'conditional_accept' in decisions:
+                picking.dina_qc_state = 'conditional'
             elif 'accept' in decisions:
                 picking.dina_qc_state = 'accepted'
-            elif picking.dina_qc_ids:
+            elif qc_ids:
                 picking.dina_qc_state = 'draft'
             else:
                 picking.dina_qc_state = 'none'
@@ -253,14 +257,28 @@ class StockPicking(models.Model):
     def action_confirm(self):
         res = super().action_confirm()
         for picking in self:
+            if (not picking.company_id._is_dina_qc_enabled()
+                    and not (picking.picking_type_code == 'incoming' and picking.purchase_id and picking.purchase_id.dina_qc_needed)):
+                continue
             if picking.picking_type_code == 'incoming' and hasattr(picking, 'purchase_id') and picking.purchase_id:
                 picking.purchase_id._dina_create_incoming_qc()
-                po_qc = picking.purchase_id.dina_qc_ids.filtered(lambda q: not q.picking_id)
+                po_qc = picking.purchase_id.sudo().dina_qc_ids.filtered(lambda q: not q.picking_id)
                 if po_qc:
                     po_qc.write({'picking_id': picking.id})
-                po_fs = picking.purchase_id.dina_fs_ids.filtered(lambda f: not f.picking_id)
+                    conditional_qc = po_qc.filtered(lambda qc: qc.state == 'done' and (qc.decision_incoming or qc.decision) in ('conditional', 'conditional_accept'))
+                    for qc in conditional_qc:
+                        concession = self.env['dina.rbqc.concession'].sudo().search([('inspection_id', '=', qc.id)], limit=1)
+                        wh = picking.picking_type_id.warehouse_id
+                        if concession:
+                            concession.write({'picking_id': picking.id})
+                        if wh.dina_cond_release_location_id:
+                            picking.location_dest_id = wh.dina_cond_release_location_id.id
+                            picking.move_ids.write({'location_dest_id': wh.dina_cond_release_location_id.id})
+                po_fs = picking.purchase_id.sudo().dina_fs_ids.filtered(lambda f: not f.picking_id)
                 if po_fs:
                     po_fs.write({'picking_id': picking.id})
+                if picking.purchase_id.dina_qc_approval_status == 'approved':
+                    picking.purchase_id._dina_route_incoming_receipts()
         return res
 
     def action_assign(self):
@@ -269,7 +287,7 @@ class StockPicking(models.Model):
             if picking.picking_type_code == 'outgoing':
                 # Automatically unreserve any move lines that picked a lot on hold or rejected
                 invalid_mls = picking.move_line_ids.filtered(
-                    lambda ml: ml.lot_id and ml.lot_id.dina_qc_status in ('hold', 'rejected'))
+                    lambda ml: ml.lot_id and ml.lot_id.dina_qc_status in ('hold', 'rejected', 'conditional'))
                 if invalid_mls:
                     invalid_names = ', '.join(set(invalid_mls.mapped('lot_id.name')))
                     # Unreserve the lot from the line so it is not reserved
@@ -282,19 +300,64 @@ class StockPicking(models.Model):
     def button_validate(self):
         for picking in self:
             company = picking.company_id
-            if picking.picking_type_code == 'incoming' and company.dina_require_incoming_qc:
+            purchase = picking.purchase_id if hasattr(picking, 'purchase_id') and picking.purchase_id else False
+            if picking.picking_type_code == 'incoming' and purchase and purchase.dina_qc_needed:
+                if not purchase._dina_incoming_gate_passed():
+                    raise UserError(_('Receipt %s is blocked until physical QC, laboratory testing, incoming food-safety inspection, and the final approver all clear the purchase.') % picking.name)
+                wh = picking.picking_type_id.warehouse_id
+                for move in picking.move_ids:
+                    order_line = move.purchase_line_id or purchase.order_line.filtered(lambda line: line.product_id == move.product_id)[:1]
+                    if not order_line:
+                        continue
+                    physical, lab, food_safety = purchase._dina_incoming_checks_for_line(order_line)
+                    conditional = (physical.decision_incoming or physical.decision) in ('conditional', 'conditional_accept')
+                    destination = wh.dina_cond_release_location_id if conditional else (wh.dina_prime_location_id or wh.lot_stock_id)
+                    if not destination:
+                        raise UserError(_('Configure the %s raw-material location on warehouse %s.') % ('Conditional Release' if conditional else 'Prime', wh.display_name))
+                    move.location_dest_id = destination.id
+                    move.move_line_ids.write({'location_dest_id': destination.id})
+                    concession = self.env['dina.rbqc.concession'].sudo().search([('inspection_id', '=', physical.id)], limit=1) if conditional else self.env['dina.rbqc.concession'].sudo()
+                    if conditional and not concession:
+                        raise UserError(_('Conditional product %s requires a linked RBQC Concession Register record.') % move.product_id.display_name)
+                    if concession:
+                        concession.write({'picking_id': picking.id})
+                    for move_line in move.move_line_ids.filtered('lot_id'):
+                        physical.sudo().write({'lot_id': move_line.lot_id.id, 'batch_no': move_line.lot_id.name})
+                        lab.sudo().write({'lot_id': move_line.lot_id.id, 'batch_no': move_line.lot_id.name})
+                        food_safety.sudo().write({'lot_id': move_line.lot_id.id})
+                        if concession:
+                            concession.write({'lot_id': move_line.lot_id.id, 'qty_received': move_line.quantity or concession.qty_received})
+                destinations = picking.move_ids.mapped('location_dest_id')
+                if len(destinations) == 1:
+                    picking.location_dest_id = destinations.id
+            elif picking.picking_type_code == 'incoming' and company.dina_require_incoming_qc and not purchase:
+                if picking.dina_qc_state == 'conditional':
+                    wh = picking.picking_type_id.warehouse_id
+                    allowed_locs = (wh.dina_cond_release_location_id | wh.dina_quarantine_location_id) if wh else self.env['stock.location']
+                    has_concession = self.env['dina.rbqc.concession'].search([('picking_id', '=', picking.id)], limit=1)
+                    if has_concession and not has_concession.lot_id:
+                        move_line = picking.move_line_ids.filtered(lambda ml: ml.product_id == has_concession.product_id and ml.lot_id)[:1]
+                        if move_line:
+                            quantity = sum(picking.move_line_ids.filtered(lambda ml: ml.product_id == has_concession.product_id).mapped('quantity'))
+                            has_concession.write({'lot_id': move_line.lot_id.id, 'qty_received': quantity or has_concession.qty_received})
+                            if has_concession.inspection_id:
+                                has_concession.inspection_id.write({'lot_id': move_line.lot_id.id, 'batch_no': move_line.lot_id.name})
+                            move_line.lot_id.dina_apply_status('conditional')
+                    if picking.location_dest_id not in allowed_locs or not has_concession:
+                        raise UserError(_('Conditional receipts must be routed to Cond-Release or Quarantine with a linked Concession record.'))
                 # Check for accepted QC linked to this picking or its PO
-                po_id = picking.purchase_id.id if hasattr(picking, 'purchase_id') and picking.purchase_id else False
+                po_id = False
                 domain = ['|', ('picking_id', '=', picking.id), ('purchase_order_id', '=', po_id)] if po_id else [('picking_id', '=', picking.id)]
                 qc_records = self.env['dina.qc.inspection'].search(domain)
                 accepted = qc_records.filtered(
-                    lambda rec: rec.state == 'done' and rec.decision in ('accept', 'release'))
+                    lambda rec: rec.state == 'done' and ((rec.decision_incoming or rec.decision) in ('accept', 'release') or
+                        ((rec.decision_incoming or rec.decision) in ('conditional', 'conditional_accept') and self.env['dina.rbqc.concession'].search_count([('inspection_id', '=', rec.id)]))))
                 if not accepted:
                     raise UserError(_(
                         'Receipt %s needs a submitted Incoming QC with decision Accept before it can be validated.'
                     ) % picking.name)
                 blocked = picking.move_line_ids.lot_id.filtered(
-                    lambda lot: lot.dina_qc_status in ('hold', 'rejected'))
+                    lambda lot: lot.dina_qc_status in ('hold', 'rejected', 'conditional'))
                 fs_block = picking.dina_fs_ids.filtered(
                     lambda rec: rec.state == 'done' and rec.decision in ('hold', 'reject'))
                 if blocked or fs_block:
@@ -314,7 +377,7 @@ class StockPicking(models.Model):
                 # --- Check 2: Block unreleased lots if company requires explicit release ---
                 if company.dina_block_unreleased_delivery:
                     unreleased_lots = picking.move_line_ids.lot_id.filtered(
-                        lambda lot: lot.dina_qc_status in ('none', 'hold', 'rejected'))
+                    lambda lot: lot.dina_qc_status in ('none', 'conditional', 'hold', 'rejected'))
                     if unreleased_lots:
                         unreleased_names = ', '.join([f"{l.name} ({dict(l._fields['dina_qc_status'].selection).get(l.dina_qc_status)})" for l in unreleased_lots])
                         raise UserError(_(
@@ -362,7 +425,125 @@ class StockPicking(models.Model):
                             raise UserError(_(
                                 'Delivery %s needs an accepted Transport, Traceability and Recall checklist before validation.'
                             ) % picking.name)
-        return super().button_validate()
+        result = super().button_validate()
+        for picking in self.filtered(lambda p: p.picking_type_code == 'incoming' and p.state == 'done' and p.purchase_id and p.purchase_id.dina_qc_needed):
+            po = picking.purchase_id.sudo()
+            for move in picking.move_ids:
+                line = move.purchase_line_id or po.order_line.filtered(lambda order_line: order_line.product_id == move.product_id)[:1]
+                if not line:
+                    continue
+                physical, _lab, _fs = po._dina_incoming_checks_for_line(line)
+                status = 'conditional' if (physical.decision_incoming or physical.decision) in ('conditional', 'conditional_accept') else 'accepted'
+                move.move_line_ids.filtered('lot_id').mapped('lot_id').dina_apply_status(status)
+        return result
+
+
+class StockMove(models.Model):
+    _inherit = 'stock.move'
+
+    dina_actual_qty = fields.Float(string='Actual Quantity', digits='Product Unit of Measure')
+    dina_qty_variance = fields.Float(
+        string='Usage Variance',
+        compute='_compute_dina_qty_variance',
+        digits='Product Unit of Measure',
+    )
+    dina_actual_extraction_pct = fields.Float(
+        string='Actual Extraction (%)',
+        compute='_compute_dina_actual_extraction_pct',
+        digits=(5, 2),
+    )
+
+    @api.depends('dina_actual_qty', 'product_uom_qty')
+    def _compute_dina_qty_variance(self):
+        for move in self:
+            move.dina_qty_variance = (move.dina_actual_qty - move.product_uom_qty) if move.dina_actual_qty else 0.0
+
+    @api.depends('quantity', 'product_uom_qty', 'production_id.qty_producing', 'production_id.product_qty', 'production_id.move_byproduct_ids.quantity', 'production_id.move_byproduct_ids.product_uom_qty')
+    def _compute_dina_actual_extraction_pct(self):
+        for move in self:
+            mo = move.production_id
+            if not mo or move not in mo.move_byproduct_ids:
+                move.dina_actual_extraction_pct = 0.0
+                continue
+            output = mo.qty_producing or mo.product_qty or 0.0
+            total_byproduct = sum((m.quantity or m.product_uom_qty) for m in mo.move_byproduct_ids)
+            denom = output + total_byproduct
+            bp_qty = move.quantity or move.product_uom_qty or 0.0
+            move.dina_actual_extraction_pct = (bp_qty / denom * 100.0) if denom > 0 else 0.0
+
+
+class MrpBom(models.Model):
+    _inherit = 'mrp.bom'
+    dina_extraction_pct = fields.Float(string='Standard / Target Extraction (%)', digits=(5, 2))
+    dina_process_loss_pct = fields.Float(string='Process Loss (%)', digits=(5, 3))
+    dina_total_input_qty = fields.Float(
+        string='Total Grain Input (kg)',
+        compute='_compute_dina_total_input_qty',
+        store=True,
+        digits='Product Unit of Measure',
+    )
+    dina_process_loss_qty = fields.Float(
+        string='Process Loss (kg)',
+        compute='_compute_dina_total_input_qty',
+        store=True,
+        digits='Product Unit of Measure',
+    )
+    dina_mass_balance_pct = fields.Float(
+        string='Mass Balance Total (%)',
+        compute='_compute_dina_mass_balance',
+        digits=(5, 2),
+    )
+
+    @api.depends('product_qty', 'dina_extraction_pct', 'dina_process_loss_pct')
+    def _compute_dina_total_input_qty(self):
+        for bom in self:
+            if bom.dina_extraction_pct > 0:
+                bom.dina_total_input_qty = bom.product_qty / (bom.dina_extraction_pct / 100.0)
+                bom.dina_process_loss_qty = bom.dina_total_input_qty * (bom.dina_process_loss_pct / 100.0)
+            else:
+                bom.dina_total_input_qty = 0.0
+                bom.dina_process_loss_qty = 0.0
+
+    @api.depends('dina_extraction_pct', 'dina_process_loss_pct', 'byproduct_ids.dina_extraction_pct')
+    def _compute_dina_mass_balance(self):
+        for bom in self:
+            bp_total = sum(bom.byproduct_ids.mapped('dina_extraction_pct'))
+            bom.dina_mass_balance_pct = bom.dina_extraction_pct + bp_total + bom.dina_process_loss_pct
+
+    @api.onchange('product_qty', 'dina_extraction_pct')
+    def _onchange_dina_extraction_recompute(self):
+        if self.dina_extraction_pct <= 0:
+            return
+        total_input = self.product_qty / (self.dina_extraction_pct / 100.0)
+        for line in self.bom_line_ids:
+            if line.dina_ratio_pct > 0:
+                line.product_qty = total_input * (line.dina_ratio_pct / 100.0)
+        for bp in self.byproduct_ids:
+            if bp.dina_extraction_pct > 0:
+                bp.product_qty = total_input * (bp.dina_extraction_pct / 100.0)
+
+
+class MrpBomLine(models.Model):
+    _inherit = 'mrp.bom.line'
+
+    dina_ratio_pct = fields.Float(string='Ratio (%)', digits=(5, 2))
+
+    @api.onchange('dina_ratio_pct')
+    def _onchange_dina_ratio_pct(self):
+        if self.dina_ratio_pct > 0 and self.bom_id and self.bom_id.dina_extraction_pct > 0:
+            total_input = self.bom_id.product_qty / (self.bom_id.dina_extraction_pct / 100.0)
+            self.product_qty = total_input * (self.dina_ratio_pct / 100.0)
+
+
+class MrpBomByproduct(models.Model):
+    _inherit = 'mrp.bom.byproduct'
+    dina_extraction_pct = fields.Float(string='Standard / Target Extraction (%)', digits=(6, 4))
+
+    @api.onchange('dina_extraction_pct')
+    def _onchange_dina_extraction_pct(self):
+        if self.dina_extraction_pct > 0 and self.bom_id and self.bom_id.dina_extraction_pct > 0:
+            total_input = self.bom_id.product_qty / (self.bom_id.dina_extraction_pct / 100.0)
+            self.product_qty = total_input * (self.dina_extraction_pct / 100.0)
 
 
 class MrpProduction(models.Model):
@@ -375,6 +556,37 @@ class MrpProduction(models.Model):
         ('night', 'Night'),
     ], string='Shift')
     dina_batch_no = fields.Char(string='Batch No.', compute='_compute_dina_batch_no', store=True, readonly=False)
+    dina_standard_extraction_pct = fields.Float(
+        string='Standard Extraction (%)',
+        related='bom_id.dina_extraction_pct',
+        store=True,
+        readonly=True,
+    )
+    dina_actual_extraction_pct = fields.Float(
+        string='Actual Extraction (%)',
+        compute='_compute_dina_extractions',
+        store=True,
+        digits=(5, 2),
+    )
+    dina_extraction_variance_pct = fields.Float(
+        string='Extraction Variance (%)',
+        compute='_compute_dina_extractions',
+        store=True,
+        digits=(5, 2),
+    )
+
+    @api.depends(
+        'product_qty', 'qty_producing',
+        'dina_standard_extraction_pct',
+        'move_byproduct_ids.product_uom_qty', 'move_byproduct_ids.quantity',
+    )
+    def _compute_dina_extractions(self):
+        for mo in self:
+            output = mo.qty_producing or mo.product_qty or 0.0
+            total_byproduct = sum((m.quantity or m.product_uom_qty) for m in mo.move_byproduct_ids)
+            denom = output + total_byproduct
+            mo.dina_actual_extraction_pct = (output / denom * 100.0) if denom > 0 else 0.0
+            mo.dina_extraction_variance_pct = mo.dina_actual_extraction_pct - mo.dina_standard_extraction_pct
     dina_hold_state = fields.Selection([
         ('none', 'None'),
         ('on_hold', 'On Hold'),
@@ -435,6 +647,7 @@ class MrpProduction(models.Model):
 
     def button_start(self):
         """Standard Odoo button_start enhanced with full DINA QC & Work Order automation."""
+        self._dina_check_raw_material_lots()
         res = super().button_start() if hasattr(super(), 'button_start') else True
         for production in self:
             if production.state == 'confirmed':
@@ -790,9 +1003,52 @@ class MrpProduction(models.Model):
                 }
         return self.action_view_finished_qc()
 
+    def _check_gmp_precondition(self):
+        """Ensure Monthly and Weekly GMP, Hygiene & Sanitation checks are completed before manufacturing."""
+        from datetime import timedelta
+        FsInspection = self.env['dina.fs.inspection'].sudo()
+        now = fields.Datetime.now()
+        month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        week_start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+        for mo in self:
+            if not mo.company_id._is_dina_qc_enabled():
+                continue
+            monthly_ok = FsInspection.search_count([
+                ('company_id', '=', mo.company_id.id),
+                ('gmp_frequency', '=', 'monthly'),
+                ('state', '=', 'done'),
+                ('inspection_datetime', '>=', month_start),
+            ])
+            if not monthly_ok:
+                raise UserError(_(
+                    'Cannot start Manufacturing Order %s: Monthly GMP, Hygiene & Sanitation check for this month is not completed.'
+                ) % mo.name)
+            weekly_ok = FsInspection.search_count([
+                ('company_id', '=', mo.company_id.id),
+                ('gmp_frequency', '=', 'weekly'),
+                ('state', '=', 'done'),
+                ('inspection_datetime', '>=', week_start),
+            ])
+            if not weekly_ok:
+                raise UserError(_(
+                    'Cannot start Manufacturing Order %s: Weekly GMP, Hygiene & Sanitation check for this week is not completed.'
+                ) % mo.name)
+
+    def action_confirm(self):
+        self._dina_check_raw_material_lots()
+        self._check_gmp_precondition()
+        return super().action_confirm()
+
+    def _dina_check_raw_material_lots(self):
+        blocked = self.mapped('move_raw_ids.move_line_ids.lot_id').filtered(
+            lambda lot: lot.dina_qc_status in ('hold', 'rejected', 'conditional'))
+        if blocked:
+            raise UserError(_('Cannot mill blocked/conditional raw material lots (%s). Pass a Sheet 2 follow-up check (Release to Prime Stock) or execute a Sheet 3 Grist Blend first.') % ', '.join(blocked.mapped('name')))
+
     def button_mark_done(self):
         """Override to ensure finished product QC and auto-assign lot numbers before completion."""
         for production in self:
+            production._dina_check_raw_material_lots()
             if not production.qty_producing and production.product_qty:
                 production.qty_producing = production.product_qty
             
@@ -1005,8 +1261,16 @@ class MrpProduction(models.Model):
         self.ensure_one()
         Inspection = self.env['dina.qc.inspection']
         
-        # Get template
-        physical_template = self.env.ref('dina_food_processing.tmpl_finished_physical', raise_if_not_found=False)
+        # Get product-specific finished release template first, fallback to generic
+        physical_template = False
+        if self.product_id:
+            physical_template = self.env['dina.qc.form.template'].search([
+                ('inspection_type', '=', 'finished_physical'),
+                ('active', '=', True),
+                ('product_ids', 'in', [self.product_id.id]),
+            ], limit=1)
+        if not physical_template:
+            physical_template = self.env.ref('dina_food_processing.tmpl_finished_physical', raise_if_not_found=False)
         if not physical_template:
             physical_template = self.env['dina.qc.form.template'].search([('inspection_type', '=', 'finished_physical')], limit=1)
         

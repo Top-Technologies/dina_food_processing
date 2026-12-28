@@ -1,0 +1,1528 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="prod_bgi_corn_grits_50kg" model="product.template">
+      <field name="name">BGI Corn Grits (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_bgi_corn_grits_pp_bag_50kg" model="product.product">
+      <field name="name">BGI Corn Grits PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_binagn" model="product.product">
+      <field name="name">Binagn</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_binagn_pp_bag_50kg" model="product.product">
+      <field name="name">Binagn PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_broken_and_under_size_wheat" model="product.product">
+      <field name="name">Broken and Under Size Wheat</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_cobs_impurity" model="product.product">
+      <field name="name">Cobs Impurity</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_color_sorter_impurity" model="product.product">
+      <field name="name">Color Sorter Impurity</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_corn_grain_grade_3" model="product.product">
+      <field name="name">Corn Grain Grade 3</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_date_coder_ink" model="product.product">
+      <field name="name">Date Coder Ink</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_dust" model="product.product">
+      <field name="name">Dust</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_first_grade_corn_flour_50kg" model="product.product">
+      <field name="name">First Grade Corn Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_first_grade_corn_flour_pp_bag_50kg" model="product.product">
+      <field name="name">First Grade Corn Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_fortified_first_grade_wheat_flour_50kg" model="product.template">
+      <field name="name">Fortified First Grade Wheat Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fortified_first_grade_wheat_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Fortified First Grade Wheat Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_fortified_premium_wheat_flour_50kg" model="product.template">
+      <field name="name">Fortified Premium Wheat Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fortified_special_wheat_flour_25kg" model="product.template">
+      <field name="name">Fortified Special Wheat Flour (25kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fortified_special_wheat_flour_50kg" model="product.template">
+      <field name="name">Fortified Special Wheat Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fortified_special_wheat_flour_pp_bag_25kg" model="product.product">
+      <field name="name">Fortified Special Wheat Flour PP Bag 25kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_fortified_special_wheat_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Fortified Special Wheat Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_fortified_whole_grain_wheat_flour_50kg" model="product.template">
+      <field name="name">Fortified Whole Grain Wheat Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fortified_whole_grain_wheat_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Fortified Whole Grain Wheat Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_fursheka" model="product.product">
+      <field name="name">Fursheka</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_fursheka_pp_bag" model="product.product">
+      <field name="name">Fursheka PP Bag</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_furshekelo" model="product.product">
+      <field name="name">Furshekelo</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_furshekelo_pp_bag" model="product.product">
+      <field name="name">Furshekelo PP Bag</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_furushka_pp_bag_50kg" model="product.product">
+      <field name="name">Furushka PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_heniken_and_habesha_corn_grits_50kg" model="product.template">
+      <field name="name">Heniken and Habesha Corn Grits (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_heniken_and_habesha_corn_grits_pp_bag_50kg" model="product.product">
+      <field name="name">Heniken and Habesha Corn Grits PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_husk" model="product.product">
+      <field name="name">Husk</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_husk_pp_bag_40kg" model="product.product">
+      <field name="name">Husk PP Bag 40kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_improver" model="product.product">
+      <field name="name">Improver</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_micronutrient" model="product.product">
+      <field name="name">Micronutrient</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_mixed_wheat" model="product.product">
+      <field name="name">Mixed Wheat</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_pepsico_corn_grits_50kg" model="product.template">
+      <field name="name">Pepsico Corn Grits (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_pepsico_corn_grits_pp_bag_50kg" model="product.product">
+      <field name="name">Pepsico Corn Grits PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_red_teff_100" model="product.product">
+      <field name="name">Red Teff 100%</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_red_teff_flour_50kg" model="product.template">
+      <field name="name">Red Teff Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_red_teff_flour_binagn" model="product.product">
+      <field name="name">Red Teff Flour Binagn</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_red_teff_flour_binagn_pp_bag_40kg" model="product.product">
+      <field name="name">Red Teff Flour Binagn PP Bag 40kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_red_teff_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Red Teff Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_small_size_impurity" model="product.product">
+      <field name="name">Small Size Impurity</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_soft_wheat" model="product.product">
+      <field name="name">Soft Wheat</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_special_corn_flour_50kg" model="product.template">
+      <field name="name">Special Corn Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_special_corn_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Special Corn Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_stone" model="product.product">
+      <field name="name">Stone</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_stone_impurity" model="product.product">
+      <field name="name">Stone Impurity</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_subsidy_wheat" model="product.product">
+      <field name="name">Subsidy Wheat</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_third_grade_corn_flour_50kg" model="product.product">
+      <field name="name">Third Grade Corn Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_third_grade_corn_flour_pp_bag_50kg" model="product.product">
+      <field name="name">Third Grade Corn Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_thread" model="product.product">
+      <field name="name">Thread</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_under_size_impurity" model="product.product">
+      <field name="name">Under Size Impurity</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_under_size_impurity_pp_bag_50kg" model="product.product">
+      <field name="name">Under Size Impurity PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_water" model="product.product">
+      <field name="name">Water</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_litre"/>
+      <field name="uom_po_id" ref="uom.product_uom_litre"/>
+    </record>
+    <record id="prod_white_teff_100" model="product.product">
+      <field name="name">White Teff 100%</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_white_teff_flour_50kg" model="product.template">
+      <field name="name">White Teff Flour (50kg)</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_white_teff_flour_binagn" model="product.product">
+      <field name="name">White Teff Flour Binagn</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_kgm"/>
+      <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    </record>
+    <record id="prod_white_teff_flour_binagn_pp_bag_40kg" model="product.product">
+      <field name="name">White Teff Flour Binagn PP Bag 40kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="prod_white_teff_flour_pp_bag_50kg" model="product.product">
+      <field name="name">White Teff Flour PP Bag 50kg</field>
+      <field name="type">consu</field>
+      <field name="uom_id" ref="uom.product_uom_unit"/>
+      <field name="uom_po_id" ref="uom.product_uom_unit"/>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_fortified_special_wheat_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">76.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_soft_wheat"/>
+      <field name="product_qty">13.158</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_mixed_wheat"/>
+      <field name="product_qty">13.158</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_subsidy_wheat"/>
+      <field name="product_qty">39.474</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">60.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_micronutrient"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fortified_special_wheat_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l8" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l9" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l10" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.029</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_l11" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">19.737</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">11.64</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">17.7</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo"/>
+      <field name="product_qty">2.93</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">4.46</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_broken_and_under_size_wheat"/>
+      <field name="product_qty">0.58</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.882</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.1547</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.294</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_dust"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.05</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_50kg_bp7" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_stone"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_fortified_special_wheat_flour_25kg"/>
+      <field name="product_qty">25.0</field>
+      <field name="dina_extraction_pct">76.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_soft_wheat"/>
+      <field name="product_qty">6.579</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_mixed_wheat"/>
+      <field name="product_qty">6.579</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_subsidy_wheat"/>
+      <field name="product_qty">19.737</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">60.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_micronutrient"/>
+      <field name="product_qty">0.015</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_binagn_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_fortified_special_wheat_flour_pp_bag_25kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_fursheka_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l8" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_furshekelo_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l9" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l10" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.037</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_l11" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">9.868</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">5.82</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">17.7</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_furshekelo"/>
+      <field name="product_qty">1.47</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">4.5</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_binagn"/>
+      <field name="product_qty">0.01</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_broken_and_under_size_wheat"/>
+      <field name="product_qty">0.29</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.882</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.1</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.294</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_dust"/>
+      <field name="product_qty">0.01</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.045</field>
+    </record>
+    <record id="bom_fortified_special_wheat_flour_25kg_bp7" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_special_wheat_flour_25kg"/>
+      <field name="product_id" ref="prod_stone"/>
+      <field name="product_qty">0.01</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.027</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">78.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_soft_wheat"/>
+      <field name="product_qty">12.821</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_mixed_wheat"/>
+      <field name="product_qty">12.821</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_subsidy_wheat"/>
+      <field name="product_qty">38.462</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">60.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_micronutrient"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fortified_first_grade_wheat_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l8" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l9" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l10" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.029</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_l11" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">19.231</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">10.58</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">16.5</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo"/>
+      <field name="product_qty">2.35</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">3.7</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_broken_and_under_size_wheat"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.882</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.1885</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.294</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_dust"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.045</field>
+    </record>
+    <record id="bom_fortified_first_grade_wheat_flour_50kg_bp7" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_first_grade_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_stone"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.027</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">76.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_soft_wheat"/>
+      <field name="product_qty">13.158</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_mixed_wheat"/>
+      <field name="product_qty">13.158</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_subsidy_wheat"/>
+      <field name="product_qty">39.474</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">60.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_improver"/>
+      <field name="product_qty">0.011</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_micronutrient"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fortified_special_wheat_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l8" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l9" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l10" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l11" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.029</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_l12" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">19.737</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">11.64</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">17.7</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo"/>
+      <field name="product_qty">2.93</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">4.46</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_broken_and_under_size_wheat"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.882</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.1934</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.294</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_dust"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.05</field>
+    </record>
+    <record id="bom_fortified_premium_wheat_flour_50kg_bp7" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_premium_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_stone"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">98.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_soft_wheat"/>
+      <field name="product_qty">10.204</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_mixed_wheat"/>
+      <field name="product_qty">10.204</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">20.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_subsidy_wheat"/>
+      <field name="product_qty">30.612</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">60.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_improver"/>
+      <field name="product_qty">0.011</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_micronutrient"/>
+      <field name="product_qty">0.03</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fortified_whole_grain_wheat_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l8" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l9" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_furshekelo_pp_bag"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l10" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l11" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.018</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_l12" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">15.306</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_binagn"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_broken_and_under_size_wheat"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.882</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.15</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.294</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_dust"/>
+      <field name="product_qty">0.02</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.045</field>
+    </record>
+    <record id="bom_fortified_whole_grain_wheat_flour_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_fortified_whole_grain_wheat_flour_50kg"/>
+      <field name="product_id" ref="prod_stone"/>
+      <field name="product_qty">0.01</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.03</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_white_teff_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">93.8</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_white_teff_100"/>
+      <field name="product_qty">53.3</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_white_teff_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_white_teff_flour_binagn_pp_bag_40kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.03786</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_husk_pp_bag_40kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_under_size_impurity_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_white_teff_flour_binagn"/>
+      <field name="product_qty">0.4797</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.9</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.6663</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">1.25</field>
+    </record>
+    <record id="bom_white_teff_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_white_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_under_size_impurity"/>
+      <field name="product_qty">0.9861</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">1.85</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_red_teff_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">93.8</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_red_teff_100"/>
+      <field name="product_qty">53.3</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_red_teff_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_red_teff_flour_binagn_pp_bag_40kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.03786</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_husk_pp_bag_40kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_under_size_impurity_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_red_teff_flour_binagn"/>
+      <field name="product_qty">0.4797</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.9</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_husk"/>
+      <field name="product_qty">0.6663</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">1.25</field>
+    </record>
+    <record id="bom_red_teff_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_red_teff_flour_50kg"/>
+      <field name="product_id" ref="prod_under_size_impurity"/>
+      <field name="product_qty">0.9861</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">1.85</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">52.09</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_corn_grain_grade_3"/>
+      <field name="product_qty">95.99</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_heniken_and_habesha_corn_grits_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_furushka_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_first_grade_corn_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.0279</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">0.0001</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">1.44</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">13.5343</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">14.1</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_stone_impurity"/>
+      <field name="product_qty">0.0096</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.01</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_color_sorter_impurity"/>
+      <field name="product_qty">0.192</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.2</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_small_size_impurity"/>
+      <field name="product_qty">0.9407</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.98</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_cobs_impurity"/>
+      <field name="product_qty">0.144</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.15</field>
+    </record>
+    <record id="bom_heniken_and_habesha_corn_grits_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_heniken_and_habesha_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_first_grade_corn_flour_50kg"/>
+      <field name="product_qty">29.7562</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">31.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_special_corn_flour_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">83.01</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_corn_grain_grade_3"/>
+      <field name="product_qty">60.23</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_special_corn_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_furushka_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">0.91</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">5e-05</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.0189</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">8.5592</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">14.21</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_stone_impurity"/>
+      <field name="product_qty">0.006</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.01</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_color_sorter_impurity"/>
+      <field name="product_qty">0.1144</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.19</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_small_size_impurity"/>
+      <field name="product_qty">0.5843</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.97</field>
+    </record>
+    <record id="bom_special_corn_flour_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_special_corn_flour_50kg"/>
+      <field name="product_id" ref="prod_cobs_impurity"/>
+      <field name="product_qty">0.0904</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.15</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_pepsico_corn_grits_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">40.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_corn_grain_grade_3"/>
+      <field name="product_qty">111.11</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_pepsico_corn_grits_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_furushka_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_first_grade_corn_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">0.0001</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.0279</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">1.67</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">16.6667</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">15.0</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_stone_impurity"/>
+      <field name="product_qty">0.0111</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.01</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_color_sorter_impurity"/>
+      <field name="product_qty">0.2111</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.19</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_small_size_impurity"/>
+      <field name="product_qty">1.0778</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.97</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_cobs_impurity"/>
+      <field name="product_qty">0.1667</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.15</field>
+    </record>
+    <record id="bom_pepsico_corn_grits_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_pepsico_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_first_grade_corn_flour_50kg"/>
+      <field name="product_qty">42.47</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">42.22</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg" model="mrp.bom">
+      <field name="product_tmpl_id" ref="prod_bgi_corn_grits_50kg"/>
+      <field name="product_qty">50.0</field>
+      <field name="dina_extraction_pct">68.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l1" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_corn_grain_grade_3"/>
+      <field name="product_qty">73.53</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_ratio_pct">100.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l2" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_bgi_corn_grits_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l3" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_furushka_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l4" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_third_grade_corn_flour_pp_bag_50kg"/>
+      <field name="product_qty">1.0</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l5" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_date_coder_ink"/>
+      <field name="product_qty">0.0001</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l6" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_thread"/>
+      <field name="product_qty">0.0289</field>
+      <field name="product_uom_id" ref="uom.product_uom_unit"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_l7" model="mrp.bom.line">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_water"/>
+      <field name="product_qty">1.11</field>
+      <field name="product_uom_id" ref="uom.product_uom_litre"/>
+      <field name="dina_ratio_pct">0.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp1" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_fursheka"/>
+      <field name="product_qty">10.2941</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">14.0</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp2" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_stone_impurity"/>
+      <field name="product_qty">0.0074</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.01</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp3" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_color_sorter_impurity"/>
+      <field name="product_qty">0.1397</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.19</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp4" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_small_size_impurity"/>
+      <field name="product_qty">0.7132</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.97</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp5" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_cobs_impurity"/>
+      <field name="product_qty">0.1103</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">0.15</field>
+    </record>
+    <record id="bom_bgi_corn_grits_50kg_bp6" model="mrp.bom.byproduct">
+      <field name="bom_id" ref="bom_bgi_corn_grits_50kg"/>
+      <field name="product_id" ref="prod_third_grade_corn_flour_50kg"/>
+      <field name="product_qty">11.1912</field>
+      <field name="product_uom_id" ref="uom.product_uom_kgm"/>
+      <field name="dina_extraction_pct">15.22</field>
+    </record>
+  </data>
+</odoo>

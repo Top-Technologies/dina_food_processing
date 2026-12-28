@@ -352,6 +352,197 @@ button[name="action_stop_production"] {
 /* ADDITIONAL STYLES FOR REDESIGNED FORMS                       */
 /* ============================================================ */
 
+.dina_weekly_schedule_form {
+    .o_form_sheet_bg {
+        background: #f7f5f9 !important;
+    }
+
+    .o_form_sheet {
+        width: calc(100% - 36px) !important;
+        max-width: none !important;
+        margin: 18px auto !important;
+        padding: 0 24px 24px !important;
+        border: 1px solid #e7e1eb;
+        border-radius: 12px;
+        box-shadow: 0 3px 14px rgba(45, 20, 55, 0.06);
+    }
+
+    .dina_weekly_schedule_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin: 0 -24px 18px;
+        padding: 24px 28px 20px;
+        border-bottom: 1px solid #e9e2ed;
+        background: #fff;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .dina_weekly_title {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+
+        > i {
+            color: #893da3;
+            font-size: 42px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            color: #24172b;
+            font-size: 28px;
+            font-weight: 700;
+        }
+    }
+
+    .dina_weekly_period {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #5b5061;
+        font-size: 15px;
+
+        .o_field_widget {
+            font-weight: 600;
+        }
+    }
+
+    .dina_weekly_controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .dina_week_picker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 280px;
+        padding: 9px 13px;
+        border: 1px solid #d9d1de;
+        border-radius: 8px;
+        background: #fff;
+        color: #34263c;
+
+        > i {
+            color: #893da3;
+            font-size: 18px;
+        }
+
+        > span {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .o_field_widget {
+            margin-left: auto;
+            min-width: 110px;
+        }
+    }
+
+    .dina_weekly_load_button {
+        min-height: 42px;
+        white-space: nowrap;
+    }
+
+    .dina_weekly_stats {
+        display: flex;
+        justify-content: flex-end;
+        gap: 18px;
+        margin: 0 4px 12px;
+        color: #62596a;
+        font-size: 12px;
+
+        strong {
+            color: #34203e;
+            font-size: 14px;
+        }
+    }
+
+    .dina_weekly_table_wrap {
+        overflow-x: auto;
+        border: 1px solid #e4dce9;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .dina_weekly_grid {
+        min-width: 1160px;
+
+        thead th {
+            height: 54px;
+            border-color: #ddd3e5 !important;
+            background: #f1e9f6 !important;
+            color: #32213c;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+        }
+
+        thead th:first-child,
+        tbody td:first-child {
+            text-align: center;
+        }
+
+        tbody td {
+            height: 42px;
+            border-color: #e6e0e9 !important;
+            vertical-align: middle;
+        }
+
+        tbody td:nth-child(n + 4) {
+            text-align: right;
+        }
+
+        .o_field_float input {
+            text-align: right;
+        }
+    }
+
+    .dina_weekly_total_row {
+        display: grid;
+        grid-template-columns: 52px 180px 150px repeat(7, 92px) 125px;
+        align-items: center;
+        min-width: 1160px;
+        min-height: 48px;
+        border-top: 1px solid #d8c9e1;
+        background: #eee2f4;
+        color: #3d2049;
+
+        > strong {
+            grid-column: 1 / span 3;
+            padding-left: 20px;
+            font-size: 15px;
+        }
+
+        > .o_field_widget {
+            padding: 0 9px;
+            font-weight: 700;
+            text-align: right;
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    .dina_weekly_schedule_form {
+        .dina_weekly_schedule_header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .dina_weekly_controls {
+            width: 100%;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+    }
+}
+
 /* Form Header with Logo, Title, and Date */
 .dina_form_header {
     display: flex;

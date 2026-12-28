@@ -65,4 +65,16 @@
         <field name="model_id" ref="model_dina_fs_incident"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_dina_qc_physical_inspector" model="ir.rule">
+        <field name="name">DINA Physical QC Inspector: Physical Inspections Only</field>
+        <field name="model_id" ref="model_dina_qc_inspection"/>
+        <field name="groups" eval="[(4, ref('group_physical_qc_user'))]"/>
+        <field name="domain_force">[('inspection_type', 'in', ('incoming', 'incoming_physical', 'in_process', 'finished', 'finished_physical'))]</field>
+    </record>
+    <record id="rule_dina_qc_lab_inspector" model="ir.rule">
+        <field name="name">DINA Lab Inspector: Lab Inspections Only</field>
+        <field name="model_id" ref="model_dina_qc_inspection"/>
+        <field name="groups" eval="[(4, ref('group_lab_qc_user'))]"/>
+        <field name="domain_force">[('inspection_type', 'in', ('incoming_lab', 'in_process_lab', 'finished_lab'))]</field>
+    </record>
 </odoo>

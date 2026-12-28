@@ -26,7 +26,7 @@ class SaleOrder(models.Model):
 
     def action_confirm(self):
         """Override to check rejected batches and create transport food safety inspection only when Quality Check Needed is checked."""
-        qc_orders = self.filtered('dina_qc_needed')
+        qc_orders = self.filtered(lambda o: o.dina_qc_needed and o.company_id._is_dina_qc_enabled())
         # 1. Check if any line has a rejected batch / lot
         for so in qc_orders:
             for line in so.order_line:

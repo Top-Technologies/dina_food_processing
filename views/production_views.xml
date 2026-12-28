@@ -260,7 +260,7 @@
         <field name="name">dina.production.line.tree</field>
         <field name="model">dina.production.line</field>
         <field name="arch" type="xml">
-            <list string="Production Lines" editable="bottom">
+            <list string="Production Lines">
                 <field name="sequence" widget="handle"/>
                 <field name="name" required="1"/>
                 <field name="color" widget="color"/>

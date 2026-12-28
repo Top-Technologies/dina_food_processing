@@ -360,17 +360,30 @@ class DinaQcInspection(models.Model):
     tested_date = fields.Datetime('Tested Date & Time')
     lab_remarks = fields.Text('Lab Remarks')
     intended_use = fields.Char('Intended Use')
+    rbqc_material_type = fields.Selection([('wheat', 'Wheat'), ('maize', 'Maize'), ('teff', 'Teff'), ('other', 'Other')], string='RBQC Material')
+    is_rbqc_followup = fields.Boolean(string='RBQC Follow-Up Check', copy=False)
+    rbqc_concession_id = fields.Many2one('dina.rbqc.concession', string='RBQC Concession', copy=False, ondelete='set null')
 
     # Decisions
     decision = fields.Selection([
         ('accept', 'Accept'),
+        ('conditional', 'Conditional Accept'),
+        ('conditional_accept', 'Conditional Accept'),
         ('hold', 'Hold'),
         ('reject', 'Reject'),
         ('continue', 'Continue Production'),
         ('stop', 'Stop & Correct'),
         ('release', 'Release'),
     ], tracking=True)
-    decision_incoming = fields.Selection([('accept', 'Accept'), ('hold', 'Hold'), ('reject', 'Reject')], string='Material Status')
+    decision_incoming = fields.Selection([
+        ('accept', 'Accept'),
+        ('conditional', 'Conditional Accept'),
+        ('conditional_accept', 'Conditional Accept'),
+        ('hold', 'Hold'),
+        ('reject', 'Reject'),
+    ], string='Material Status')
+    approval_request_id = fields.Many2one('approval.request', string='Approval Request', copy=False)
+    approval_status = fields.Selection(related='approval_request_id.request_status', string='Approval Status', store=True)
     decision_finished = fields.Selection([('release', 'Release'), ('hold', 'Hold'), ('reject', 'Reject')], string='Release Decision')
     decision_process = fields.Selection([('continue', 'Continue Production'), ('hold', 'Hold Production'), ('stop', 'Stop & Correct')], string='Production Status')
     decision_comment = fields.Text(string='Comments')
@@ -488,6 +501,12 @@ class DinaQcInspection(models.Model):
     @api.onchange('template_id')
     def _onchange_template_id(self):
         for rec in self:
+            has_results = any(
+                l.result or l.result_text or l.conformity or l.doc_available or l.doc_valid
+                for l in rec.line_ids
+            )
+            if rec.state == 'done' or has_results:
+                raise UserError(_('Cannot change the QC Checklist Template after inspection results have been recorded.'))
             vals = rec.template_id._line_vals() if rec.template_id else []
             for kind in KIND_KEYS:
                 k_field = KIND_LINE_FIELDS.get(kind, kind + '_ids')
@@ -783,6 +802,31 @@ class DinaQcInspection(models.Model):
                         vals_to_write['template_id'] = phys_tmpl.id
                     rec.write(vals_to_write)
 
+            # 4a. Repair each incoming physical section independently. Older inspections may
+            # have only some sections, or lines with no template link; backfill only missing rows.
+            if itype in ('incoming', 'incoming_physical'):
+                phys_tmpl = rec.template_id if (rec.template_id and rec.template_id.inspection_type in ('incoming_physical', 'incoming')) else False
+                if not phys_tmpl:
+                    phys_tmpl = self.env.ref('dina_food_processing.tmpl_incoming_physical', raise_if_not_found=False)
+                template_vals = phys_tmpl._line_vals() if phys_tmpl else []
+                if template_vals:
+                    additions = []
+                    for kind in ('docs', 'vehicle', 'visual'):
+                        existing = rec.line_ids.filtered(lambda line: line.kind == kind or line.section == KIND_TO_SECTION[kind])
+                        existing_names = set(existing.mapped('name'))
+                        existing_template_ids = set(existing.mapped('template_line_id').ids)
+                        for vals in template_vals:
+                            if vals.get('kind') != kind:
+                                continue
+                            if vals.get('template_line_id') in existing_template_ids or vals.get('name') in existing_names:
+                                continue
+                            additions.append((0, 0, vals))
+                            existing_names.add(vals.get('name'))
+                            if vals.get('template_line_id'):
+                                existing_template_ids.add(vals['template_line_id'])
+                    if additions:
+                        rec.write({'line_ids': additions})
+
             # 5. If incoming lab inspection is missing lab_line_ids, add them
             elif itype == 'incoming_lab' and not rec.lab_line_ids:
                 lab_tmpl = rec.template_id if (rec.template_id and rec.template_id.inspection_type == 'incoming_lab') else False
@@ -992,7 +1036,7 @@ class DinaQcInspection(models.Model):
                     vals['decision'] = dec
                 if 'decision_process' not in vals and dec in ('continue', 'hold', 'stop'):
                     vals['decision_process'] = dec
-                if 'decision_incoming' not in vals and dec in ('accept', 'hold', 'reject'):
+                if 'decision_incoming' not in vals and dec in ('accept', 'conditional', 'conditional_accept', 'hold', 'reject'):
                     vals['decision_incoming'] = dec
                 if 'decision_finished' not in vals and dec in ('release', 'hold', 'reject'):
                     vals['decision_finished'] = dec
@@ -1047,6 +1091,8 @@ class DinaQcInspection(models.Model):
                         ]
         records = super().create(vals_list)
         records._ensure_template_lines()
+        for rec in records.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical')):
+            self.env['dina.rbqc.supplier.rating'].search([('partner_id', '=', rec.partner_id.id), ('company_id', '=', rec.company_id.id)], limit=1) or self.env['dina.rbqc.supplier.rating'].create({'partner_id': rec.partner_id.id, 'company_id': rec.company_id.id})
         for rec in records:
             if (rec.inspection_type in ('incoming_lab', 'in_process_lab', 'finished_lab')
                     and not rec.lab_spreadsheet_id):
@@ -1060,7 +1106,7 @@ class DinaQcInspection(models.Model):
                 vals['decision'] = dec
             if 'decision_process' not in vals and dec in ('continue', 'hold', 'stop'):
                 vals['decision_process'] = dec
-            if 'decision_incoming' not in vals and dec in ('accept', 'hold', 'reject'):
+            if 'decision_incoming' not in vals and dec in ('accept', 'conditional', 'conditional_accept', 'hold', 'reject'):
                 vals['decision_incoming'] = dec
             if 'decision_finished' not in vals and dec in ('release', 'hold', 'reject'):
                 vals['decision_finished'] = dec
@@ -1068,6 +1114,9 @@ class DinaQcInspection(models.Model):
         if dec:
             for rec in self:
                 rec._apply_decision()
+        if 'partner_id' in vals or 'inspection_type' in vals:
+            for rec in self.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical')):
+                self.env['dina.rbqc.supplier.rating'].search([('partner_id', '=', rec.partner_id.id), ('company_id', '=', rec.company_id.id)], limit=1) or self.env['dina.rbqc.supplier.rating'].create({'partner_id': rec.partner_id.id, 'company_id': rec.company_id.id})
         return res
 
     @api.onchange('production_id')
@@ -1282,6 +1331,8 @@ class DinaQcInspection(models.Model):
             return
         if not self.uom_id:
             self.uom_id = self.product_id.uom_id
+        if not self.rbqc_material_type:
+            self.rbqc_material_type = self.product_id.product_tmpl_id.dina_rbqc_material_type
         if self.product_id.categ_id and not self.product_category:
             self.product_category = self.product_id.categ_id.name
         
@@ -1311,6 +1362,27 @@ class DinaQcInspection(models.Model):
     def action_accept(self):
         self.write({'decision': 'accept', 'decision_incoming': 'accept'})
         return True
+
+    def action_conditional_accept(self):
+        self.write({'decision': 'conditional', 'decision_incoming': 'conditional'})
+        return self.action_submit()
+
+    def action_lab_accept(self):
+        self.ensure_one()
+        if self.inspection_type != 'incoming_lab':
+            raise UserError(_('This action is only available on Incoming Material Laboratory Testing.'))
+        self.write({'decision': 'accept', 'decision_incoming': 'accept'})
+        return self.action_submit()
+
+    def action_lab_conditional_accept(self):
+        self.ensure_one()
+        if self.inspection_type != 'incoming_lab':
+            raise UserError(_('This action is only available on Incoming Material Laboratory Testing.'))
+        self.write({'decision': 'conditional', 'decision_incoming': 'conditional'})
+        result = self.action_submit()
+        if not (self.purchase_order_id and self.purchase_order_id.dina_qc_needed):
+            self._apply_decision()
+        return result
 
     def action_hold(self):
         self.write({'decision': 'hold', 'decision_incoming': 'hold'})
@@ -1351,13 +1423,45 @@ class DinaQcInspection(models.Model):
             if rec.inspection_type in ('incoming_lab', 'in_process_lab', 'finished_lab'):
                 if not rec.tested_by_id:
                     raise UserError(_('Please fill "Tested By" before submitting.'))
+                if rec.inspection_type == 'incoming_lab' and rec.purchase_order_id and rec.purchase_order_id.dina_qc_needed:
+                    if not rec.line_ids or any(not (line.result or line.result_choice) for line in rec.line_ids):
+                        raise UserError(_('Record a Pass, Fail, or N/A result for every incoming laboratory parameter before submitting.'))
+                    rec.purchase_order_id._dina_validate_distinct_incoming_inspectors(
+                        rec.product_id.id, 'lab', rec.id, rec.tested_by_id.id)
+                    spec_model = self.env['dina.rbqc.spec']
+                    warehouse = rec.warehouse_id or rec.purchase_order_id.picking_type_id.warehouse_id
+                    site = spec_model.site_for_warehouse(warehouse)
+                    material_type = rec.rbqc_material_type or rec.product_id.product_tmpl_id.dina_rbqc_material_type
+                    for line in rec.line_ids.filtered(lambda item: item.result_text):
+                        try:
+                            measured = float(line.result_text)
+                        except (TypeError, ValueError):
+                            continue
+                        spec = spec_model.find_for_parameter(
+                            rec.company_id, material_type, line.name, site, rec.product_id)
+                        if not spec or spec.check_type != 'measure':
+                            continue
+                        evaluation = spec.evaluate_value(measured)
+                        line.write({'rbqc_spec_id': spec.id, 'rbqc_evaluation': evaluation})
+                        if evaluation == 'reject':
+                            line.write({'result': 'fail', 'result_choice': 'fail'})
                 rec.lab_status = 'completed'
             else:
                 missing = rec._missing_labels()
                 if missing:
                     raise UserError(_('Complete these fields before submitting:\n- %s') % '\n- '.join(missing))
+                if rec.inspection_type in ('incoming', 'incoming_physical') and rec.purchase_order_id and rec.purchase_order_id.dina_qc_needed:
+                    user = rec.decision_inspector_id or rec.qc_inspector_id or rec.inspector_id
+                    rec.purchase_order_id._dina_validate_distinct_incoming_inspectors(
+                        rec.product_id.id, 'physical', rec.id, user.id)
                 rec._apply_decision()
             rec.state = 'done'
+            if rec.is_rbqc_followup and rec.inspection_type in ('incoming_lab', 'in_process_lab', 'finished_lab'):
+                rec._apply_decision()
+            if rec.inspection_type in ('incoming_physical', 'incoming', 'incoming_lab') and not rec.approval_request_id and not (rec.purchase_order_id and rec.purchase_order_id.dina_qc_needed):
+                rec._create_qc_approval_request()
+        for po in self.mapped('purchase_order_id').filtered('dina_qc_needed'):
+            po._dina_refresh_three_check_approval()
         for rec in self.filtered(lambda r: r.inspection_type == 'in_process_lab' and r.parent_id):
             parent_rows = {l.name: l for l in rec.parent_id.line_ids.filtered(lambda l: l.kind == 'lab')}
             for l in rec.line_ids.filtered(lambda l: l.kind == 'lab'):
@@ -1373,6 +1477,8 @@ class DinaQcInspection(models.Model):
         dec = self.decision or self.decision_incoming or self.decision_finished or self.decision_process
         lot_status = {
             'accept': 'accepted',
+            'conditional': 'conditional',
+            'conditional_accept': 'conditional',
             'release': 'released',
             'hold': 'hold',
             'reject': 'rejected',
@@ -1389,6 +1495,63 @@ class DinaQcInspection(models.Model):
                 self.lot_id = lot  # back-fill for future reference
         if lot and lot_status:
             lot.dina_apply_status(lot_status)
+        if dec in ('conditional', 'conditional_accept') and self.inspection_type in ('incoming', 'incoming_physical', 'incoming_lab'):
+            warehouse = self.picking_id.picking_type_id.warehouse_id if self.picking_id and self.picking_id.picking_type_id else self.warehouse_id
+            if not warehouse:
+                warehouse = self.env['stock.warehouse'].sudo().search([
+                    ('company_id', '=', self.company_id.id),
+                    ('dina_cond_release_location_id', '!=', False),
+                ], limit=1)
+            cond_loc = warehouse.dina_cond_release_location_id if warehouse else False
+            if not cond_loc:
+                raise UserError(_('Configure "Conditional Release Location" on the Warehouse first.'))
+            if self.picking_id and self.picking_id.state not in ('done', 'cancel'):
+                self.picking_id.location_dest_id = cond_loc.id
+                self.picking_id.move_ids.write({'location_dest_id': cond_loc.id})
+            # Conditional acceptance may be submitted by a QC inspector, while
+            # concession register ownership and access belongs to Food Safety.
+            concession_model = self.env['dina.rbqc.concession'].sudo()
+            concession = concession_model.search([('inspection_id', '=', self.id)], limit=1)
+            if not concession:
+                concession = concession_model.create({
+                    'receipt_date': fields.Date.context_today(self), 'warehouse_id': warehouse.id,
+                    'picking_id': self.picking_id.id, 'inspection_id': self.id,
+                    'partner_id': self.partner_id.id or (self.picking_id.partner_id.id if self.picking_id else False),
+                    'material_type': self.rbqc_material_type or self.product_id.product_tmpl_id.dina_rbqc_material_type or 'wheat', 'product_id': self.product_id.id,
+                    'lot_id': self.lot_id.id, 'qty_received': self.qty_received,
+                    'uom_id': (self.uom_id or self.product_id.uom_id).id,
+                    'cond_location_id': cond_loc.id,
+                })
+                material_type = self.rbqc_material_type or self.product_id.product_tmpl_id.dina_rbqc_material_type or 'wheat'
+                spec_model = self.env['dina.rbqc.spec'].sudo()
+                rbqc_site = spec_model.site_for_warehouse(warehouse)
+                for line in self.line_ids.filtered(lambda l: l.result_text):
+                    spec = spec_model.find_for_parameter(self.company_id, material_type, line.name, rbqc_site, self.product_id)
+                    try:
+                        measured = float(line.result_text)
+                    except (TypeError, ValueError):
+                        continue
+                    if spec:
+                        self.env['dina.rbqc.concession.line'].sudo().create({'concession_id': concession.id, 'spec_id': spec.id, 'measured_value': measured})
+            self.rbqc_concession_id = concession
+        if self.is_rbqc_followup and self.rbqc_concession_id:
+            failed = self.line_ids.filtered(lambda line: line.result == 'fail' or line.conformity == 'nonconform')
+            spec_model = self.env['dina.rbqc.spec']
+            material_type = self.rbqc_material_type or self.rbqc_concession_id.material_type
+            rbqc_site = spec_model.site_for_warehouse(self.warehouse_id)
+            for line in self.line_ids.filtered(lambda l: l.result_text):
+                spec = spec_model.find_for_parameter(self.company_id, material_type, line.name, rbqc_site, self.product_id)
+                try:
+                    value = float(line.result_text)
+                except (TypeError, ValueError):
+                    continue
+                if not spec or spec.evaluate_value(value) != 'prime':
+                    failed |= line
+            if failed:
+                body = _('Sheet 2 follow-up %s still has failing parameters. Re-check or use Sheet 3 Grist Blending.') % self.name
+            else:
+                body = _('Sheet 2 follow-up %s PASSED all checks. Ready for "Release to Prime Stock".') % self.name
+            self.rbqc_concession_id.message_post(body=body)
         if self.inspection_type in ('incoming', 'incoming_physical') and dec == 'accept' and self.storage_location_id and self.picking_id and self.picking_id.state not in ('done', 'cancel'):
             moves = self.picking_id.move_ids.filtered(lambda move: move.product_id == self.product_id)
             moves.write({'location_dest_id': self.storage_location_id.id})
@@ -1555,6 +1718,57 @@ class DinaQcInspection(models.Model):
         if not self.parent_id:
             return False
         return self.parent_id._open_form()
+
+    def _create_qc_approval_request(self):
+        self.ensure_one()
+        Category = self.env['approval.category'].sudo()
+        category = Category.search([('name', '=', 'DINA Quality Approval')], limit=1)
+        approver_user = self.authorized_by_id or self.env.user
+        if not category:
+            category = Category.create({
+                'name': 'DINA Quality Approval',
+                'description': 'Approval for Incoming Physical & Laboratory Quality Control Inspections',
+                'approval_minimum': 1,
+                'approver_ids': [(0, 0, {'user_id': approver_user.id, 'required': True})],
+                'has_product': 'no',
+                'has_quantity': 'no',
+                'has_date': 'no',
+                'has_period': 'no',
+                'has_amount': 'no',
+                'has_reference': 'no',
+                'has_partner': 'no',
+                'has_payment_method': 'no',
+                'has_location': 'no',
+            })
+        req_vals = {
+            'name': '%s - %s' % (self.name, self.product_id.display_name or 'QC'),
+            'category_id': category.id,
+            'request_owner_id': self.env.user.id,
+            'reason': _('QC Inspection %s (%s) submitted with status: %s') % (
+                self.name,
+                dict(self._fields['inspection_type'].selection).get(self.inspection_type, self.inspection_type),
+                self.decision_incoming or self.lab_status or 'Submitted',
+            ),
+        }
+        req = self.env['approval.request'].sudo().create(req_vals)
+        if not req.approver_ids:
+            req.write({'approver_ids': [(0, 0, {'user_id': approver_user.id, 'required': True})]})
+        if hasattr(req, 'action_confirm'):
+            req.action_confirm()
+        self.approval_request_id = req.id
+        return req
+
+    def action_view_approval(self):
+        self.ensure_one()
+        if not self.approval_request_id:
+            return False
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'approval.request',
+            'res_id': self.approval_request_id.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
 
     def action_raise_incident(self):
         self.ensure_one()
@@ -1837,6 +2051,57 @@ class DinaQcLab(models.Model):
             if rec.conformity == 'nonconform':
                 rec.message_post(body=_('One or more parameters are non-conforming.'))
         return True
+
+    def _create_qc_approval_request(self):
+        self.ensure_one()
+        Category = self.env['approval.category'].sudo()
+        category = Category.search([('name', '=', 'DINA Quality Approval')], limit=1)
+        approver_user = self.authorized_by_id or self.env.user
+        if not category:
+            category = Category.create({
+                'name': 'DINA Quality Approval',
+                'description': 'Approval for Incoming Physical & Laboratory Quality Control Inspections',
+                'approval_minimum': 1,
+                'approver_ids': [(0, 0, {'user_id': approver_user.id, 'required': True})],
+                'has_product': 'no',
+                'has_quantity': 'no',
+                'has_date': 'no',
+                'has_period': 'no',
+                'has_amount': 'no',
+                'has_reference': 'no',
+                'has_partner': 'no',
+                'has_payment_method': 'no',
+                'has_location': 'no',
+            })
+        req_vals = {
+            'name': '%s - %s' % (self.name, self.product_id.display_name or 'QC'),
+            'category_id': category.id,
+            'request_owner_id': self.env.user.id,
+            'reason': _('QC Inspection %s (%s) submitted with status: %s') % (
+                self.name,
+                dict(self._fields['inspection_type'].selection).get(self.inspection_type, self.inspection_type),
+                self.decision_incoming or self.lab_status or 'Submitted',
+            ),
+        }
+        req = self.env['approval.request'].sudo().create(req_vals)
+        if not req.approver_ids:
+            req.write({'approver_ids': [(0, 0, {'user_id': approver_user.id, 'required': True})]})
+        if hasattr(req, 'action_confirm'):
+            req.action_confirm()
+        self.approval_request_id = req.id
+        return req
+
+    def action_view_approval(self):
+        self.ensure_one()
+        if not self.approval_request_id:
+            return False
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'approval.request',
+            'res_id': self.approval_request_id.id,
+            'view_mode': 'form',
+            'target': 'current',
+        }
 
     def action_raise_incident(self):
         self.ensure_one()

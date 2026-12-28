@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Incidents & CAPA -->
+    <record id="view_dina_she_incident_list" model="ir.ui.view">
+        <field name="name">dina.she.incident.list</field>
+        <field name="model">dina.she.incident</field>
+        <field name="arch" type="xml">
+            <list string="SHE Incidents &amp; CAPA" class="dina_table">
+                <field name="name"/>
+                <field name="incident_datetime"/>
+                <field name="site"/>
+                <field name="title"/>
+                <field name="category"/>
+                <field name="department"/>
+                <field name="severity" widget="badge"
+                       decoration-danger="severity in ('2', '3')"
+                       decoration-warning="severity == '1'"/>
+                <field name="assigned_to_id"/>
+                <field name="stage" widget="badge"
+                       decoration-danger="stage == 'new'"
+                       decoration-warning="stage in ('investigation', 'capa_in_progress')"
+                       decoration-success="stage == 'verified_closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_she_incident_form" model="ir.ui.view">
+        <field name="name">dina.she.incident.form</field>
+        <field name="model">dina.she.incident</field>
+        <field name="arch" type="xml">
+            <form string="SHE Incident &amp; CAPA" class="o_dina_qc">
+                <sheet>
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta"><span>Reference</span><field name="name" nolabel="1" class="dina_bigname"/></div>
+                            <div class="dina_meta"><span>Date &amp; Time</span><field name="incident_datetime" nolabel="1"/></div>
+                            <div class="dina_meta"><span>Stage</span><field name="stage" nolabel="1" widget="badge"/></div>
+                        </div>
+                    </div>
+                    <div class="dina_title">
+                        <h1>SHE Incident &amp; CAPA Register</h1>
+                        <h3>ISO 45001 / ISO 14001 / ISO 22000</h3>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-exclamation-triangle"/> A. INCIDENT DETAILS</div>
+                        <div class="dina_body">
+                            <div class="dina_grid4">
+                                <div class="dina_cell"><label for="site" string="Plant / Site *"/><field name="site" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="title" string="Title / Description *"/><field name="title" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="category" string="Category *"/><field name="category" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="severity" string="Severity *"/><field name="severity" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="department" string="Department"/><field name="department" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="location_area" string="Location / Area"/><field name="location_area" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="reported_by" string="Reported By"/><field name="reported_by" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="assigned_to_id" string="Assigned To"/><field name="assigned_to_id" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-search"/> B. INVESTIGATION &amp; CAPA</div>
+                        <div class="dina_body">
+                            <div class="dina_grid3">
+                                <div class="dina_cell"><label for="root_cause" string="Root Cause (5-Why / RCFA)"/><field name="root_cause" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="containment_action" string="Immediate Containment Action"/><field name="containment_action" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="capa_action" string="Corrective &amp; Preventive Action (CAPA)"/><field name="capa_action" nolabel="1"/></div>
+                            </div>
+                            <field name="env_log_id" invisible="1"/>
+                        </div>
+                    </div>
+
+                    <div class="dina_footer">
+                        <span class="dina_spacer"/>
+                        <button name="action_start_investigation" string="Start Investigation" type="object"
+                                class="btn_dina_draft" invisible="stage != 'new'"/>
+                        <button name="action_start_capa" string="CAPA In Progress" type="object"
+                                class="btn_dina_draft" invisible="stage != 'investigation'"/>
+                        <button name="action_verify_close" string="Verify &amp; Close" type="object"
+                                class="btn_dina_submit" invisible="stage == 'verified_closed'"
+                                groups="dina_food_processing.group_manager"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 2. Safety & Health Control Points -->
+    <record id="view_dina_she_check_point_list" model="ir.ui.view">
+        <field name="name">dina.she.check.point.list</field>
+        <field name="model">dina.she.check.point</field>
+        <field name="arch" type="xml">
+            <list string="Safety &amp; Health Checks" class="dina_table">
+                <field name="name"/>
+                <field name="site"/>
+                <field name="work_center"/>
+                <field name="frequency"/>
+                <field name="check_type"/>
+                <field name="instructions"/>
+                <field name="responsible_team"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'active'"
+                       decoration-warning="status == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_she_check_point_form" model="ir.ui.view">
+        <field name="name">dina.she.check.point.form</field>
+        <field name="model">dina.she.check.point</field>
+        <field name="arch" type="xml">
+            <form string="Safety &amp; Health Check" class="o_dina_qc">
+                <sheet>
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta"><span>Frequency</span><field name="frequency" nolabel="1"/></div>
+                            <div class="dina_meta"><span>Status</span><field name="status" nolabel="1" widget="badge"/></div>
+                        </div>
+                    </div>
+                    <div class="dina_title">
+                        <h1>Safety &amp; Health Control Point</h1>
+                        <h3>Floor Inspection Standard</h3>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-check-square-o"/> CONTROL POINT DETAILS</div>
+                        <div class="dina_body">
+                            <div class="dina_grid4">
+                                <div class="dina_cell"><label for="name" string="Control Point Title *"/><field name="name" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="site" string="Plant / Site *"/><field name="site" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="work_center" string="Work Center / Area *"/><field name="work_center" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="frequency" string="Frequency *"/><field name="frequency" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="check_type" string="Type of Check *"/><field name="check_type" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="responsible_team" string="Responsible Team"/><field name="responsible_team" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="status" string="Status *"/><field name="status" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="instructions" string="Inspection Criteria / Instructions"/><field name="instructions" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Safety Equipment (maintenance.equipment extension) -->
+    <record id="view_maintenance_equipment_form_inherit_she" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.she</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="SHE Safety Details">
+                    <div class="o_dina_qc">
+                        <div class="dina_card">
+                            <div class="dina_section"><i class="fa fa-shield"/> SHE SAFETY EQUIPMENT DETAILS</div>
+                            <div class="dina_body">
+                                <div class="dina_grid3">
+                                    <div class="dina_cell"><label for="is_she_equipment" string="SHE Safety Equipment"/><field name="is_she_equipment" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="she_site" string="Plant / Site"/><field name="she_site" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="she_category" string="Category"/><field name="she_category" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="she_pm_frequency_days" string="PM Frequency (Days)"/><field name="she_pm_frequency_days" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="she_status" string="Operational Status"/><field name="she_status" nolabel="1" widget="badge"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 4. Environmental & Waste Monitoring -->
+    <record id="view_dina_she_env_log_list" model="ir.ui.view">
+        <field name="name">dina.she.env.log.list</field>
+        <field name="model">dina.she.env.log</field>
+        <field name="arch" type="xml">
+            <list string="Environmental &amp; Waste Monitoring" class="dina_table">
+                <field name="record_date"/>
+                <field name="site"/>
+                <field name="parameter_stream"/>
+                <field name="sample_point"/>
+                <field name="measured_value"/>
+                <field name="uom_name"/>
+                <field name="compliance_norm"/>
+                <field name="result_status" widget="badge"
+                       decoration-success="result_status == 'pass'"
+                       decoration-warning="result_status == 'pending_lab'"
+                       decoration-danger="result_status == 'fail'"/>
+                <field name="disposal_manifest"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_she_env_log_form" model="ir.ui.view">
+        <field name="name">dina.she.env.log.form</field>
+        <field name="model">dina.she.env.log</field>
+        <field name="arch" type="xml">
+            <form string="Environmental / Waste Record" class="o_dina_qc">
+                <sheet>
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta"><span>Record Date</span><field name="record_date" nolabel="1"/></div>
+                            <div class="dina_meta"><span>Status</span><field name="result_status" nolabel="1" widget="badge"/></div>
+                        </div>
+                    </div>
+                    <div class="dina_title">
+                        <h1>Environmental &amp; Waste Monitoring</h1>
+                        <h3>ISO 14001 Compliance Log</h3>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-leaf"/> MONITORING PARAMETERS</div>
+                        <div class="dina_body">
+                            <div class="dina_grid4">
+                                <div class="dina_cell"><label for="site" string="Plant / Site *"/><field name="site" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="parameter_stream" string="Parameter / Waste Stream *"/><field name="parameter_stream" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="sample_point" string="Sample Point / Source"/><field name="sample_point" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="measured_value" string="Measured Value / Qty"/><field name="measured_value" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="uom_name" string="Unit of Measure"/><field name="uom_name" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="compliance_norm" string="Compliance Norm / Limit"/><field name="compliance_norm" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="result_status" string="Result Status *"/><field name="result_status" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="disposal_manifest" string="Disposal Manifest #"/><field name="disposal_manifest" nolabel="1"/></div>
+                            </div>
+                            <field name="incident_id" invisible="1"/>
+                        </div>
+                    </div>
+
+                    <div class="dina_footer">
+                        <span class="dina_spacer"/>
+                        <button name="action_create_incident" string="Escalate to SHE Incident" type="object"
+                                class="btn_dina_submit" invisible="result_status != 'fail' or incident_id"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- 5. Awareness Training & PPE Matrix -->
+    <record id="view_dina_she_training_ppe_list" model="ir.ui.view">
+        <field name="name">dina.she.training.ppe.list</field>
+        <field name="model">dina.she.training.ppe</field>
+        <field name="arch" type="xml">
+            <list string="Awareness Training &amp; PPE Matrix" class="dina_table">
+                <field name="employee_code"/>
+                <field name="employee_name"/>
+                <field name="site"/>
+                <field name="department"/>
+                <field name="training_course"/>
+                <field name="completion_date"/>
+                <field name="expiry_date"/>
+                <field name="ppe_item"/>
+                <field name="ppe_issue_date"/>
+                <field name="compliance_status" widget="badge"
+                       decoration-success="compliance_status == 'valid'"
+                       decoration-warning="compliance_status == 'renewal_due'"
+                       decoration-danger="compliance_status == 'expired'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_she_training_ppe_form" model="ir.ui.view">
+        <field name="name">dina.she.training.ppe.form</field>
+        <field name="model">dina.she.training.ppe</field>
+        <field name="arch" type="xml">
+            <form string="Awareness Training &amp; PPE Matrix" class="o_dina_qc">
+                <sheet>
+                    <div class="dina_top">
+                        <div class="dina_brand">
+                            <img src="/dina_food_processing/static/description/logo.png?v=20261119" alt="Dina"/>
+                            <div class="dina_tag">Quality You Trust. Nutrition You Deserve.<br/>Supply You Can Rely On.</div>
+                        </div>
+                        <div class="dina_meta_cards">
+                            <div class="dina_meta"><span>Employee ID</span><field name="employee_code" nolabel="1" class="dina_bigname"/></div>
+                            <div class="dina_meta"><span>Expiry Date</span><field name="expiry_date" nolabel="1"/></div>
+                            <div class="dina_meta"><span>Status</span><field name="compliance_status" nolabel="1" widget="badge"/></div>
+                        </div>
+                    </div>
+                    <div class="dina_title">
+                        <h1>Awareness Training &amp; PPE Issuance</h1>
+                        <h3>ISO 45001 / ISO 22000 Compliance</h3>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-user"/> A. EMPLOYEE INFORMATION</div>
+                        <div class="dina_body">
+                            <div class="dina_grid4">
+                                <div class="dina_cell"><label for="employee_code" string="Employee ID *"/><field name="employee_code" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="employee_name" string="Employee Name *"/><field name="employee_name" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="site" string="Plant / Site *"/><field name="site" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="department" string="Department"/><field name="department" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dina_card">
+                        <div class="dina_section"><i class="fa fa-graduation-cap"/> B. TRAINING &amp; PPE DETAILS</div>
+                        <div class="dina_body">
+                            <div class="dina_grid4">
+                                <div class="dina_cell"><label for="training_course" string="Training Course"/><field name="training_course" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="completion_date" string="Completion Date"/><field name="completion_date" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="expiry_date" string="Expiry / Refresher Date"/><field name="expiry_date" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="ppe_item" string="PPE Item Issued"/><field name="ppe_item" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="ppe_issue_date" string="PPE Issue Date"/><field name="ppe_issue_date" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="compliance_status" string="Compliance Status"/><field name="compliance_status" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_dina_she_incident" model="ir.actions.act_window">
+        <field name="name">Incidents &amp; CAPA</field>
+        <field name="res_model">dina.she.incident</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_dina_she_check_point" model="ir.actions.act_window">
+        <field name="name">Safety &amp; Health Checks</field>
+        <field name="res_model">dina.she.check.point</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_dina_she_equipment" model="ir.actions.act_window">
+        <field name="name">Safety Equipment</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_she_equipment', '=', True)]</field>
+        <field name="context">{'default_is_she_equipment': True}</field>
+    </record>
+    <record id="action_dina_she_env_log" model="ir.actions.act_window">
+        <field name="name">Env &amp; Waste Monitoring</field>
+        <field name="res_model">dina.she.env.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_dina_she_training_ppe" model="ir.actions.act_window">
+        <field name="name">Awareness &amp; PPE Matrix</field>
+        <field name="res_model">dina.she.training.ppe</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

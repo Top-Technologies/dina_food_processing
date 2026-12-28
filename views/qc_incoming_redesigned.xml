@@ -58,6 +58,7 @@
                             <group>
                                 <group>
                                     <field name="product_id" string="Material Type" options="{'no_create': True}" required="1"/>
+                                    <field name="rbqc_material_type" string="RBQC Material"/>
                                     <field name="material_grade_id" string="Material Grade" options="{'no_create': True}"/>
                                     <field name="qty_received" string="Quantity Received" required="1"/>
                                     <field name="vehicle_plate" string="Vehicle Plate No."/>
@@ -194,6 +195,10 @@
                                         <button type="object" name="action_accept" class="btn btn-success btn-lg flex-fill" style="border-radius: 8px;">
                                             <i class="fa fa-check-circle fa-2x d-block mb-2"/>
                                             <strong>Accept</strong>
+                                        </button>
+                                        <button type="object" name="action_conditional_accept" class="btn btn-warning btn-lg flex-fill" style="border-radius: 8px;" invisible="state == 'done' or inspection_type not in ('incoming', 'incoming_physical', 'incoming_lab')">
+                                            <i class="fa fa-adjust fa-2x d-block mb-2"/>
+                                            <strong>Conditional Accept</strong>
                                         </button>
                                         <button type="object" name="action_hold" class="btn btn-warning btn-lg flex-fill" style="border-radius: 8px;">
                                             <i class="fa fa-pause-circle fa-2x d-block mb-2"/>
