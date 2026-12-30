@@ -3,7 +3,7 @@
     'version': '18.0.2.2.0',
     'summary': 'Production, quality control with lab spreadsheets, and food safety integrated with Inventory & MRP',
     'category': 'Manufacturing/Quality',
-    'author': 'DINA Food Processing',
+    'author': 'Top Tech',
     'depends': ['base', 'mail', 'product', 'uom', 'stock', 'purchase', 'sale', 'sale_stock', 'mrp', 'quality_control', 'spreadsheet_edition', 'maintenance', 'hr', 'helpdesk', 'approvals'],
     'data': [
         # Security
