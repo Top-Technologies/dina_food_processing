@@ -548,7 +548,9 @@ class DinaRbqcSupplierRating(models.Model):
     _order = 'partner_id'
     _sql_constraints = [('supplier_company_unique', 'unique(partner_id, company_id)', 'Each supplier has one RBQC risk row per company.')]
 
-    name = fields.Char(string='Name', compute='_compute_display_name', store=True)
+    # Do not name this method ``_compute_display_name``: that name is used by
+    # Odoo's base model to compute the ``display_name`` field itself.
+    name = fields.Char(string='Name', compute='_compute_name', store=True)
     partner_id = fields.Many2one('res.partner', required=True, domain=[('supplier_rank', '>', 0)])
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company, required=True)
     vendor_id = fields.Char(related='partner_id.ref', string='Vendor ID', readonly=True)
@@ -568,7 +570,7 @@ class DinaRbqcSupplierRating(models.Model):
     )
 
     @api.depends('partner_id.name', 'company_id.name')
-    def _compute_display_name(self):
+    def _compute_name(self):
         for rec in self:
             supplier = rec.partner_id.name or _('Supplier Risk')
             rec.name = '%s — %s' % (supplier, rec.company_id.name) if rec.company_id else supplier
