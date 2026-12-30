@@ -21,19 +21,13 @@
                                 <field name="week_start" nolabel="1" widget="date"/>
                             </div>
                             <field name="company_id" groups="base.group_multi_company"/>
-                            <button name="action_load_from_orders" string="Load from Orders" type="object" class="btn btn-primary dina_weekly_load_button" icon="fa-refresh"/>
                         </div>
-                    </div>
-                    <div class="dina_weekly_stats">
-                        <span><strong><field name="total_orders_count" nolabel="1"/></strong> planned</span>
-                        <span><strong><field name="produced_orders_count" nolabel="1"/></strong> completed</span>
                     </div>
                     <div class="dina_weekly_table_wrap">
                         <field name="line_ids" nolabel="1">
                             <list editable="bottom" class="dina_weekly_grid" default_order="sequence,id">
                                 <field name="sequence" string="#" width="52px"/>
                                 <field name="product_id" string="Product / Output" width="180px" options="{'no_create': True}"/>
-                                <field name="production_id" string="Manufacturing Order" width="150px" options="{'no_create': True}"/>
                                 <field name="mon_qty" string="Mon" width="92px"/>
                                 <field name="tue_qty" string="Tue" width="92px"/>
                                 <field name="wed_qty" string="Wed" width="92px"/>
@@ -42,11 +36,6 @@
                                 <field name="sat_qty" string="Sat" width="92px"/>
                                 <field name="sun_qty" string="Sun" width="92px"/>
                                 <field name="weekly_total_mt" string="Weekly Total (MT)" width="125px" readonly="1"/>
-                                <field name="produced_qty" string="Produced Qty" width="115px" readonly="1"/>
-                                <field name="production_status" string="Production Result" width="135px" widget="badge"
-                                       decoration-warning="production_status in ('pending', 'in_progress', 'not_produced', 'below_plan')"
-                                       decoration-success="production_status == 'met_plan'"
-                                       decoration-info="production_status == 'above_plan'" readonly="1"/>
                             </list>
                         </field>
                         <div class="dina_weekly_total_row">
@@ -73,8 +62,6 @@
             <list string="Weekly Production Schedule">
                 <field name="name"/>
                 <field name="week_start"/>
-                <field name="total_orders_count"/>
-                <field name="produced_orders_count"/>
                 <field name="weekly_total_mt" sum="Total (MT)"/>
             </list>
         </field>
@@ -84,6 +71,52 @@
         <field name="name">Weekly Production Schedule</field>
         <field name="res_model">dina.production.weekly.schedule</field>
         <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_dina_weekly_schedule_sales_report" model="ir.ui.view">
+        <field name="name">dina.production.weekly.schedule.line.sales.report</field>
+        <field name="model">dina.production.weekly.schedule.line</field>
+        <field name="arch" type="xml">
+            <list string="Weekly Production Schedule Report" create="0" edit="0" delete="0">
+                <field name="week_name"/>
+                <field name="week_start"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="product_id"/>
+                <field name="mon_qty" string="Mon" sum="Monday Total"/>
+                <field name="tue_qty" string="Tue" sum="Tuesday Total"/>
+                <field name="wed_qty" string="Wed" sum="Wednesday Total"/>
+                <field name="thu_qty" string="Thu" sum="Thursday Total"/>
+                <field name="fri_qty" string="Fri" sum="Friday Total"/>
+                <field name="sat_qty" string="Sat" sum="Saturday Total"/>
+                <field name="sun_qty" string="Sun" sum="Sunday Total"/>
+                <field name="weekly_total_mt" string="Weekly Total (MT)" sum="Total (MT)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_dina_weekly_schedule_sales_report_search" model="ir.ui.view">
+        <field name="name">dina.production.weekly.schedule.line.sales.report.search</field>
+        <field name="model">dina.production.weekly.schedule.line</field>
+        <field name="arch" type="xml">
+            <search string="Weekly Production Schedule Report">
+                <field name="week_name"/>
+                <field name="week_start"/>
+                <field name="product_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_week" string="Week" context="{'group_by': 'week_start'}"/>
+                    <filter name="group_by_product" string="Product" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dina_weekly_schedule_sales_report" model="ir.actions.act_window">
+        <field name="name">Weekly Production Schedule Report</field>
+        <field name="res_model">dina.production.weekly.schedule.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_dina_weekly_schedule_sales_report"/>
+        <field name="search_view_id" ref="view_dina_weekly_schedule_sales_report_search"/>
+        <field name="context">{'search_default_group_by_week': 1}</field>
     </record>
 
     <record id="server_action_dina_weekly_schedule_open" model="ir.actions.server">
@@ -98,4 +131,11 @@
               parent="menu_dina_production_root"
               action="server_action_dina_weekly_schedule_open"
               sequence="15"/>
+
+    <menuitem id="menu_dina_weekly_schedule_sales_report"
+              name="Weekly Production Schedule Report"
+              parent="sale.sale_order_menu"
+              action="action_dina_weekly_schedule_sales_report"
+              groups="sales_team.group_sale_salesman,sales_team.group_sale_manager"
+              sequence="80"/>
 </odoo>

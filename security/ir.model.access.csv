@@ -81,10 +81,16 @@ acc_qc_attr_line_user,qc attribute line user,model_dina_qc_attribute_line,group_
 acc_qc_attr_line_mgr,qc attribute line mgr,model_dina_qc_attribute_line,group_manager,1,1,1,1
 acc_weekly_schedule_user,weekly schedule user,model_dina_production_weekly_schedule,base.group_user,1,1,1,0
 acc_weekly_schedule_line_user,weekly schedule line user,model_dina_production_weekly_schedule_line,base.group_user,1,1,1,0
+acc_weekly_schedule_sales_read,weekly schedule sales read,model_dina_production_weekly_schedule,sales_team.group_sale_salesman,1,0,0,0
+acc_weekly_schedule_line_sales_read,weekly schedule line sales read,model_dina_production_weekly_schedule_line,sales_team.group_sale_salesman,1,0,0,0
+acc_weekly_schedule_sales_manager_read,weekly schedule sales manager read,model_dina_production_weekly_schedule,sales_team.group_sale_manager,1,0,0,0
+acc_weekly_schedule_line_sales_manager_read,weekly schedule line sales manager read,model_dina_production_weekly_schedule_line,sales_team.group_sale_manager,1,0,0,0
 acc_she_inc_qual,she inc qual,model_dina_she_incident,group_fs_user,1,1,1,0
 acc_she_inc_mgr,she inc mgr,model_dina_she_incident,group_manager,1,1,1,1
 acc_she_chk_qual,she chk qual,model_dina_she_check_point,group_fs_user,1,1,1,0
 acc_she_chk_mgr,she chk mgr,model_dina_she_check_point,group_manager,1,1,1,1
+acc_she_inspection_fs,she inspection fs,model_dina_she_check,group_fs_user,1,1,1,0
+acc_she_inspection_mgr,she inspection mgr,model_dina_she_check,group_manager,1,1,1,1
 acc_she_env_qual,she env qual,model_dina_she_env_log,group_fs_user,1,1,1,0
 acc_she_env_mgr,she env mgr,model_dina_she_env_log,group_manager,1,1,1,1
 acc_she_ppe_qual,she ppe qual,model_dina_she_training_ppe,group_fs_user,1,1,1,0

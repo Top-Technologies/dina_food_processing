@@ -16,6 +16,7 @@
                        decoration-danger="severity in ('2', '3')"
                        decoration-warning="severity == '1'"/>
                 <field name="assigned_to_id"/>
+                <field name="helpdesk_ticket_id" optional="hide" groups="helpdesk.group_helpdesk_user"/>
                 <field name="stage" widget="badge"
                        decoration-danger="stage == 'new'"
                        decoration-warning="stage in ('investigation', 'capa_in_progress')"
@@ -58,6 +59,8 @@
                                 <div class="dina_cell"><label for="location_area" string="Location / Area"/><field name="location_area" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="reported_by" string="Reported By"/><field name="reported_by" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="assigned_to_id" string="Assigned To"/><field name="assigned_to_id" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="helpdesk_team_id" string="Helpdesk Team"/><field name="helpdesk_team_id" nolabel="1" groups="helpdesk.group_helpdesk_user" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="helpdesk_ticket_id" string="Helpdesk Ticket"/><field name="helpdesk_ticket_id" nolabel="1" readonly="1" groups="helpdesk.group_helpdesk_user"/></div>
                             </div>
                         </div>
                     </div>
@@ -83,6 +86,8 @@
                         <button name="action_verify_close" string="Verify &amp; Close" type="object"
                                 class="btn_dina_submit" invisible="stage == 'verified_closed'"
                                 groups="dina_food_processing.group_manager"/>
+                        <button name="action_create_helpdesk_ticket" string="Create / Open Helpdesk Ticket" type="object"
+                                class="btn_dina_submit" groups="helpdesk.group_helpdesk_user"/>
                     </div>
                 </sheet>
                 <chatter/>
@@ -151,6 +156,62 @@
         </field>
     </record>
 
+    <record id="view_dina_she_check_list" model="ir.ui.view">
+        <field name="name">dina.she.check.list</field>
+        <field name="model">dina.she.check</field>
+        <field name="arch" type="xml">
+            <list string="SHE Floor Inspection Log" class="dina_table">
+                <field name="name"/>
+                <field name="inspection_datetime"/>
+                <field name="site"/>
+                <field name="check_point_id"/>
+                <field name="work_center"/>
+                <field name="inspector_id"/>
+                <field name="result" widget="badge" decoration-success="result == 'pass'" decoration-danger="result == 'fail'" decoration-muted="result == 'not_applicable'"/>
+                <field name="incident_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_dina_she_check_form" model="ir.ui.view">
+        <field name="name">dina.she.check.form</field>
+        <field name="model">dina.she.check</field>
+        <field name="arch" type="xml">
+            <form string="SHE Floor Inspection">
+                <header>
+                    <button name="action_create_incident" type="object" string="Create Incident &amp; CAPA" class="btn-primary" invisible="result != 'fail' or incident_id"/>
+                    <field name="result" widget="statusbar" statusbar_visible="pass,fail,not_applicable"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="check_point_id" options="{'no_create': True}"/>
+                            <field name="check_type" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="site"/>
+                            <field name="work_center"/>
+                        </group>
+                        <group>
+                            <field name="inspection_datetime"/>
+                            <field name="inspector_id"/>
+                            <field name="measured_value" invisible="check_type != 'measure'"/>
+                            <field name="incident_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Inspection findings"/>
+                        <field name="corrective_action" placeholder="Immediate corrective action or follow-up"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_dina_she_check" model="ir.actions.act_window">
+        <field name="name">SHE Floor Inspection Log</field>
+        <field name="res_model">dina.she.check</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
     <!-- 3. Safety Equipment (maintenance.equipment extension) -->
     <record id="view_maintenance_equipment_form_inherit_she" model="ir.ui.view">
         <field name="name">maintenance.equipment.form.inherit.she</field>
@@ -167,13 +228,33 @@
                                     <div class="dina_cell"><label for="is_she_equipment" string="SHE Safety Equipment"/><field name="is_she_equipment" nolabel="1"/></div>
                                     <div class="dina_cell" invisible="not is_she_equipment"><label for="she_site" string="Plant / Site"/><field name="she_site" nolabel="1"/></div>
                                     <div class="dina_cell" invisible="not is_she_equipment"><label for="she_category" string="Category"/><field name="she_category" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="serial_no" string="Serial Number"/><field name="serial_no" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="location" string="Location"/><field name="location" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="technician_user_id" string="Technician / Inspector"/><field name="technician_user_id" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="effective_date" string="Install / Effective Date"/><field name="effective_date" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="maintenance_team_id" string="Maintenance Team"/><field name="maintenance_team_id" nolabel="1" options="{'no_create': True}"/></div>
                                     <div class="dina_cell" invisible="not is_she_equipment"><label for="she_pm_frequency_days" string="PM Frequency (Days)"/><field name="she_pm_frequency_days" nolabel="1"/></div>
+                                    <div class="dina_cell" invisible="not is_she_equipment"><label for="she_next_pm_date" string="Next Preventive Maintenance Due"/><field name="she_next_pm_date" nolabel="1"/></div>
                                     <div class="dina_cell" invisible="not is_she_equipment"><label for="she_status" string="Operational Status"/><field name="she_status" nolabel="1" widget="badge"/></div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_maintenance_equipment_tree_inherit_she" model="ir.ui.view">
+        <field name="name">maintenance.equipment.tree.inherit.she</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="she_site" optional="hide"/>
+                <field name="she_category" optional="hide"/>
+                <field name="she_pm_frequency_days" optional="hide"/>
+                <field name="she_next_pm_date" optional="hide"/>
+                <field name="she_status" optional="hide"/>
             </xpath>
         </field>
     </record>
@@ -196,6 +277,9 @@
                        decoration-warning="result_status == 'pending_lab'"
                        decoration-danger="result_status == 'fail'"/>
                 <field name="disposal_manifest"/>
+                <field name="waste_product_id" optional="hide"/>
+                <field name="waste_qty" optional="hide"/>
+                <field name="scrap_id" optional="hide"/>
             </list>
         </field>
     </record>
@@ -233,6 +317,10 @@
                                 <div class="dina_cell"><label for="compliance_norm" string="Compliance Norm / Limit"/><field name="compliance_norm" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="result_status" string="Result Status *"/><field name="result_status" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="disposal_manifest" string="Disposal Manifest #"/><field name="disposal_manifest" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="waste_product_id" string="Inventory Waste Product"/><field name="waste_product_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="waste_qty" string="Waste Qty for Inventory"/><field name="waste_qty" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="waste_location_id" string="Waste Source Location"/><field name="waste_location_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="scrap_id" string="Inventory Scrap"/><field name="scrap_id" nolabel="1" readonly="1"/></div>
                             </div>
                             <field name="incident_id" invisible="1"/>
                         </div>
@@ -242,6 +330,8 @@
                         <span class="dina_spacer"/>
                         <button name="action_create_incident" string="Escalate to SHE Incident" type="object"
                                 class="btn_dina_submit" invisible="result_status != 'fail' or incident_id"/>
+                        <button name="action_create_inventory_scrap" string="Create Inventory Waste Scrap" type="object"
+                                class="btn_dina_submit" groups="stock.group_stock_user" invisible="not waste_product_id or not waste_location_id or waste_qty &lt;= 0"/>
                     </div>
                 </sheet>
                 <chatter/>
@@ -255,6 +345,7 @@
         <field name="model">dina.she.training.ppe</field>
         <field name="arch" type="xml">
             <list string="Awareness Training &amp; PPE Matrix" class="dina_table">
+                <field name="employee_public_id" optional="hide"/>
                 <field name="employee_code"/>
                 <field name="employee_name"/>
                 <field name="site"/>
@@ -298,6 +389,7 @@
                         <div class="dina_section"><i class="fa fa-user"/> A. EMPLOYEE INFORMATION</div>
                         <div class="dina_body">
                             <div class="dina_grid4">
+                                <div class="dina_cell"><label for="employee_public_id" string="HR Employee"/><field name="employee_public_id" nolabel="1" options="{'no_create': True}"/></div>
                                 <div class="dina_cell"><label for="employee_code" string="Employee ID *"/><field name="employee_code" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="employee_name" string="Employee Name *"/><field name="employee_name" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="site" string="Plant / Site *"/><field name="site" nolabel="1"/></div>
@@ -315,9 +407,20 @@
                                 <div class="dina_cell"><label for="expiry_date" string="Expiry / Refresher Date"/><field name="expiry_date" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="ppe_item" string="PPE Item Issued"/><field name="ppe_item" nolabel="1"/></div>
                                 <div class="dina_cell"><label for="ppe_issue_date" string="PPE Issue Date"/><field name="ppe_issue_date" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="ppe_product_id" string="PPE Inventory Product"/><field name="ppe_product_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="ppe_issue_qty" string="Issue Quantity"/><field name="ppe_issue_qty" nolabel="1"/></div>
+                                <div class="dina_cell"><label for="ppe_picking_type_id" string="Internal Transfer Type"/><field name="ppe_picking_type_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="ppe_source_location_id" string="Source Location"/><field name="ppe_source_location_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="ppe_employee_location_id" string="Employee / PPE Location"/><field name="ppe_employee_location_id" nolabel="1" options="{'no_create': True}"/></div>
+                                <div class="dina_cell"><label for="ppe_picking_id" string="PPE Inventory Transfer"/><field name="ppe_picking_id" nolabel="1" readonly="1"/></div>
                                 <div class="dina_cell"><label for="compliance_status" string="Compliance Status"/><field name="compliance_status" nolabel="1"/></div>
                             </div>
                         </div>
+                    </div>
+                    <div class="dina_footer">
+                        <span class="dina_spacer"/>
+                        <button name="action_create_ppe_issue_transfer" string="Create PPE Issue Transfer" type="object"
+                                class="btn_dina_submit" groups="stock.group_stock_user" invisible="not ppe_product_id or not ppe_picking_type_id or not ppe_source_location_id or not ppe_employee_location_id or ppe_issue_qty &lt;= 0"/>
                     </div>
                 </sheet>
             </form>

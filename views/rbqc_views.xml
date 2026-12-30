@@ -67,9 +67,31 @@
             </form>
         </field>
     </record>
+    <record id="view_partner_form_dina_rbqc_origin_zone" model="ir.ui.view">
+        <field name="name">res.partner.form.dina.rbqc.origin.zone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="dina_rbqc_origin_zone" placeholder="Origin / growing zone"/>
+            </xpath>
+        </field>
+    </record>
     <record id="view_dina_rbqc_supplier_list" model="ir.ui.view">
         <field name="name">dina.rbqc.supplier.rating.list</field><field name="model">dina.rbqc.supplier.rating</field>
-        <field name="arch" type="xml"><list string="Supplier Risk Matrix"><field name="partner_id"/><field name="inspection_count"/><field name="rejected_count"/><field name="reject_rate"/><field name="tier" widget="badge" decoration-success="tier == 'low'" decoration-warning="tier == 'medium'" decoration-danger="tier in ('high', 'blacklisted')"/><field name="sampling_rule"/></list></field>
+        <field name="arch" type="xml"><list string="Supplier Risk Matrix">
+            <field name="vendor_id"/>
+            <field name="partner_id" string="Wheat Supplier Name"/>
+            <field name="origin_zone"/>
+            <field name="primary_historical_deviation"/>
+            <field name="total_wheat_lots_ytd" sum="Total Wheat Lots"/>
+            <field name="conditional_lots_ytd" sum="Conditional Lots"/>
+            <field name="rejected_lots_ytd" sum="Rejected Lots"/>
+            <field name="conditional_acceptance_rate" widget="percentage"/>
+            <field name="tier" widget="badge" decoration-success="tier == 'low'" decoration-warning="tier == 'medium'" decoration-danger="tier in ('high', 'blacklisted')"/>
+            <field name="sampling_rule"/>
+            <field name="assigned_rbqc_rule_ids" widget="many2many_tags"/>
+        </list></field>
     </record>
     <record id="view_dina_rbqc_supplier_form" model="ir.ui.view">
         <field name="name">dina.rbqc.supplier.rating.form</field><field name="model">dina.rbqc.supplier.rating</field>
@@ -77,8 +99,8 @@
             <form string="RBQC Supplier Risk Rating" class="dina_inspection_form dina_rbqc_form">
                 <sheet class="dina_sheet">
                     <div class="dina_header_section"><div class="row"><div class="col-2"><img src="/dina_food_processing/static/src/img/dina_logo.png" alt="DINA" style="height: 50px;"/></div><div class="col-7 text-center"><h2 style="color: #008751; font-weight: bold;">Supplier Risk Matrix</h2><p style="color: #666; font-size: 12px;">Vendor Quality Performance &amp; Sampling Frequency</p></div><div class="col-3"><table style="width:100%; font-size:11px;"><tr><td><strong>Risk Tier</strong></td><td><field name="tier" widget="badge" decoration-success="tier == 'low'" decoration-warning="tier == 'medium'" decoration-danger="tier in ('high', 'blacklisted')"/></td></tr></table></div></div></div>
-                    <div class="dina_form_section"><div class="dina_section_header_green"><i class="fa fa-truck"/><strong>A. Supplier Identification</strong></div><div class="dina_section_body"><group><group><field name="partner_id"/><field name="company_id"/></group><group><field name="sampling_rule"/></group></group></div></div>
-                    <div class="dina_form_section"><div class="dina_section_header_green"><i class="fa fa-bar-chart"/><strong>B. Incoming Quality Performance</strong></div><div class="dina_section_body"><group><group><field name="inspection_count"/><field name="rejected_count"/></group><group><field name="reject_rate"/><field name="tier" widget="badge" decoration-success="tier == 'low'" decoration-warning="tier == 'medium'" decoration-danger="tier in ('high', 'blacklisted')"/></group></group></div></div>
+                    <div class="dina_form_section"><div class="dina_section_header_green"><i class="fa fa-truck"/><strong>A. Supplier Identification</strong></div><div class="dina_section_body"><group><group><field name="vendor_id"/><field name="partner_id"/><field name="origin_zone"/><field name="company_id"/></group><group><field name="primary_historical_deviation"/><field name="assigned_rbqc_rule_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="sampling_rule"/></group></group></div></div>
+                    <div class="dina_form_section"><div class="dina_section_header_green"><i class="fa fa-bar-chart"/><strong>B. Incoming Quality Performance (Wheat, Year to Date)</strong></div><div class="dina_section_body"><group><group><field name="total_wheat_lots_ytd"/><field name="conditional_lots_ytd"/></group><group><field name="rejected_lots_ytd"/><field name="conditional_acceptance_rate" widget="percentage"/></group><group><field name="tier" widget="badge" decoration-success="tier == 'low'" decoration-warning="tier == 'medium'" decoration-danger="tier in ('high', 'blacklisted')"/></group></group></div></div>
                 </sheet>
             </form>
         </field>

@@ -1091,7 +1091,9 @@ class DinaQcInspection(models.Model):
                         ]
         records = super().create(vals_list)
         records._ensure_template_lines()
-        for rec in records.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical')):
+        for rec in records.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical') and (
+                r.rbqc_material_type or (r.product_id.product_tmpl_id.dina_rbqc_material_type if r.product_id else False)
+        ) == 'wheat'):
             self.env['dina.rbqc.supplier.rating'].search([('partner_id', '=', rec.partner_id.id), ('company_id', '=', rec.company_id.id)], limit=1) or self.env['dina.rbqc.supplier.rating'].create({'partner_id': rec.partner_id.id, 'company_id': rec.company_id.id})
         for rec in records:
             if (rec.inspection_type in ('incoming_lab', 'in_process_lab', 'finished_lab')
@@ -1114,8 +1116,10 @@ class DinaQcInspection(models.Model):
         if dec:
             for rec in self:
                 rec._apply_decision()
-        if 'partner_id' in vals or 'inspection_type' in vals:
-            for rec in self.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical')):
+        if {'partner_id', 'inspection_type', 'product_id', 'rbqc_material_type'} & set(vals):
+            for rec in self.filtered(lambda r: r.partner_id and r.inspection_type in ('incoming', 'incoming_physical') and (
+                    r.rbqc_material_type or (r.product_id.product_tmpl_id.dina_rbqc_material_type if r.product_id else False)
+            ) == 'wheat'):
                 self.env['dina.rbqc.supplier.rating'].search([('partner_id', '=', rec.partner_id.id), ('company_id', '=', rec.company_id.id)], limit=1) or self.env['dina.rbqc.supplier.rating'].create({'partner_id': rec.partner_id.id, 'company_id': rec.company_id.id})
         return res
 

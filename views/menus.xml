@@ -8,7 +8,8 @@
               sequence="40" 
               web_icon="dina_food_processing,static/description/icon.png"
               groups="dina_food_processing.group_production_user,dina_food_processing.group_quality_user,dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
-    
+
+
     <!-- ============================================================ -->
     <!-- TOP NAVIGATION TABS (Inside DINA Food Processing)             -->
     <!-- ============================================================ -->
@@ -317,10 +318,13 @@
               groups="dina_food_processing.group_fs_user,dina_food_processing.group_manager"/>
     <menuitem id="menu_dina_she_incident" name="Incidents &amp; CAPA"
               parent="menu_dina_she_root" action="action_dina_she_incident" sequence="10"/>
-    <menuitem id="menu_dina_she_check_point" name="Safety &amp; Health Checks"
+    <menuitem id="menu_dina_she_check_point" name="Safety &amp; Health Control Points"
               parent="menu_dina_she_root" action="action_dina_she_check_point" sequence="20"/>
+    <menuitem id="menu_dina_she_check" name="Safety &amp; Health Inspection Log"
+              parent="menu_dina_she_root" action="action_dina_she_check" sequence="25"/>
     <menuitem id="menu_dina_she_equipment" name="Safety Equipment"
-              parent="menu_dina_she_root" action="action_dina_she_equipment" sequence="30"/>
+              parent="menu_dina_she_root" action="action_dina_she_equipment" sequence="30"
+              groups="maintenance.group_equipment_manager"/>
     <menuitem id="menu_dina_she_env_log" name="Env &amp; Waste Monitoring"
               parent="menu_dina_she_root" action="action_dina_she_env_log" sequence="40"/>
     <menuitem id="menu_dina_she_training_ppe" name="Awareness &amp; PPE Matrix"

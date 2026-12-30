@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Raw material quality, conditional acceptance and blending controls."""
-from datetime import datetime, time, timedelta
+from collections import Counter
+from datetime import date, datetime, time, timedelta
 import re
 import pytz
 
@@ -24,6 +25,12 @@ class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
     dina_rbqc_material_type = fields.Selection(MATERIALS, string='RBQC Raw Material Type')
+
+
+class ResPartner(models.Model):
+    _inherit = 'res.partner'
+
+    dina_rbqc_origin_zone = fields.Char(string='RBQC Origin / Growing Zone')
 
 
 class StockWarehouse(models.Model):
@@ -537,27 +544,99 @@ class DinaRbqcBlendLine(models.Model):
 class DinaRbqcSupplierRating(models.Model):
     _name = 'dina.rbqc.supplier.rating'
     _description = 'RBQC Supplier Risk Rating'
+    _rec_name = 'name'
     _order = 'partner_id'
     _sql_constraints = [('supplier_company_unique', 'unique(partner_id, company_id)', 'Each supplier has one RBQC risk row per company.')]
 
+    name = fields.Char(string='Name', compute='_compute_display_name', store=True)
     partner_id = fields.Many2one('res.partner', required=True, domain=[('supplier_rank', '>', 0)])
     company_id = fields.Many2one('res.company', default=lambda self: self.env.company, required=True)
-    inspection_count = fields.Integer(compute='_compute_rating')
-    rejected_count = fields.Integer(compute='_compute_rating')
-    reject_rate = fields.Float(compute='_compute_rating', digits=(5, 2))
-    tier = fields.Selection([('low', 'Low'), ('medium', 'Medium'), ('high', 'High'), ('blacklisted', 'Blacklisted')], compute='_compute_rating')
-    sampling_rule = fields.Char(compute='_compute_rating')
+    vendor_id = fields.Char(related='partner_id.ref', string='Vendor ID', readonly=True)
+    origin_zone = fields.Char(related='partner_id.dina_rbqc_origin_zone', string='Origin / Growing Zone', readonly=False)
+    primary_historical_deviation = fields.Char(compute='_compute_rating', string='Primary Historical Deviation')
+    total_wheat_lots_ytd = fields.Integer(compute='_compute_rating', string='Total Wheat Lots (YTD)')
+    conditional_lots_ytd = fields.Integer(compute='_compute_rating', string='Conditionally Accepted Lots')
+    rejected_lots_ytd = fields.Integer(compute='_compute_rating', string='Rejected Lots')
+    conditional_acceptance_rate = fields.Float(compute='_compute_rating', string='Conditional Acceptance Rate (%)', digits=(5, 2))
+    tier = fields.Selection([('low', 'Low'), ('medium', 'Medium'), ('high', 'High'), ('blacklisted', 'Blacklisted')], string='Calculated Risk Tier', compute='_compute_rating')
+    sampling_rule = fields.Char(string='RBQC Sampling Frequency', compute='_compute_rating')
+    assigned_rbqc_rule_ids = fields.Many2many(
+        'dina.rbqc.spec',
+        'dina_rbqc_supplier_spec_rel', 'supplier_rating_id', 'spec_id',
+        string='Assigned Raw Wheat RBQC Rules',
+        domain="[('material_type', '=', 'wheat'), ('company_id', '=', company_id)]",
+    )
 
-    @api.depends('partner_id', 'company_id')
+    @api.depends('partner_id.name', 'company_id.name')
+    def _compute_display_name(self):
+        for rec in self:
+            supplier = rec.partner_id.name or _('Supplier Risk')
+            rec.name = '%s — %s' % (supplier, rec.company_id.name) if rec.company_id else supplier
+
+    @api.depends('partner_id', 'company_id', 'partner_id.dina_rbqc_origin_zone')
     def _compute_rating(self):
         Inspection = self.env['dina.qc.inspection']
         for rec in self:
-            rows = Inspection.search([('partner_id', '=', rec.partner_id.id), ('company_id', '=', rec.company_id.id), ('inspection_type', 'in', ('incoming', 'incoming_physical')), ('state', '=', 'done')])
-            rejects = rows.filtered(lambda i: (i.decision_incoming or i.decision) == 'reject')
-            rate = len(rejects) * 100.0 / len(rows) if rows else 0
-            tier = 'blacklisted' if len(rejects) >= 3 else 'high' if rate > 25 or rejects else 'medium' if rate >= 10 else 'low'
-            rec.inspection_count, rec.rejected_count, rec.reject_rate, rec.tier = len(rows), len(rejects), rate, tier
-            rec.sampling_rule = {'low': 'Skip-lot 1:3', 'medium': 'Every 2nd lot', 'high': '100%', 'blacklisted': 'Pre-shipment + 100%'}[tier]
+            today = fields.Date.context_today(rec)
+            tz = pytz.timezone(rec.env.context.get('tz') or rec.env.user.tz or 'UTC')
+            year_start = tz.localize(datetime.combine(date(today.year, 1, 1), time.min)).astimezone(pytz.UTC).replace(tzinfo=None)
+            next_year = tz.localize(datetime.combine(date(today.year + 1, 1, 1), time.min)).astimezone(pytz.UTC).replace(tzinfo=None)
+            rows = Inspection.search([
+                ('partner_id', '=', rec.partner_id.id),
+                ('company_id', '=', rec.company_id.id),
+                ('inspection_type', 'in', ('incoming', 'incoming_physical')),
+                ('state', '=', 'done'),
+                ('inspection_datetime', '>=', year_start),
+                ('inspection_datetime', '<', next_year),
+            ])
+            wheat_rows = rows.filtered(lambda inspection: (
+                inspection.rbqc_material_type
+                or (inspection.product_id.product_tmpl_id.dina_rbqc_material_type if inspection.product_id else False)
+            ) == 'wheat')
+
+            def lot_key(inspection):
+                return ('lot', inspection.lot_id.id) if inspection.lot_id else ('inspection', inspection.id)
+
+            latest_by_lot = {}
+            for inspection in wheat_rows.sorted(key=lambda row: (row.inspection_datetime or datetime.min, row.id)):
+                latest_by_lot[lot_key(inspection)] = inspection
+            latest_decisions = {
+                key: (inspection.decision_incoming or inspection.decision)
+                for key, inspection in latest_by_lot.items()
+            }
+            total = len(latest_by_lot)
+            conditional_lots = {key for key, decision in latest_decisions.items() if decision in ('conditional', 'conditional_accept')}
+            rejected_lots = {key for key, decision in latest_decisions.items() if decision == 'reject'}
+            rejected = len(rejected_lots)
+            conditional_rate = len(conditional_lots) / float(total) if total else 0.0
+            rejection_rate = rejected * 100.0 / total if total else 0.0
+
+            deviations = Counter()
+            for inspection in wheat_rows:
+                if (inspection.decision_incoming or inspection.decision) not in ('conditional', 'conditional_accept', 'reject'):
+                    continue
+                parameters = [
+                    line.rbqc_spec_id.parameter
+                    for line in inspection.line_ids
+                    if line.rbqc_spec_id and line.rbqc_evaluation in ('conditional', 'reject')
+                ]
+                if parameters:
+                    deviations.update(parameters)
+                else:
+                    description = (inspection.nc_description or inspection.decision_comment or inspection.decision_comments or '').strip()
+                    if description:
+                        deviations[description] += 1
+            rec.primary_historical_deviation = deviations.most_common(1)[0][0] if deviations else False
+            rec.total_wheat_lots_ytd = total
+            rec.conditional_lots_ytd = len(conditional_lots)
+            rec.rejected_lots_ytd = rejected
+            rec.conditional_acceptance_rate = conditional_rate
+
+            # Preserve the currently configured risk tier and sampling thresholds;
+            # the workbook template defines columns but contains no tier formulas.
+            tier = ('blacklisted' if rejected >= 3 else 'high' if rejection_rate > 25 or rejected else 'medium' if rejection_rate >= 10 else 'low') if total else False
+            rec.tier = tier
+            rec.sampling_rule = {'low': 'Skip-lot 1:3', 'medium': 'Every 2nd lot', 'high': '100%', 'blacklisted': 'Pre-shipment + 100%'}.get(tier, False)
 
 
 class DinaRbqcDailyLog(models.Model):

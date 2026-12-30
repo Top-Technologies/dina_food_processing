@@ -297,13 +297,24 @@ class StockPicking(models.Model):
                     ) % (invalid_names, picking.name))
         return res
 
+    def _check_for_quality_checks(self):
+        """Do not run Odoo's generic QC wizard after DINA incoming physical QC passes."""
+        pickings_to_check = super()._check_for_quality_checks()
+        dina_physical_qc_passed = self.filtered(
+            lambda picking: picking.picking_type_code == 'incoming'
+            and picking.purchase_id
+            and picking.purchase_id.dina_qc_needed
+            and picking.purchase_id._dina_incoming_gate_passed()
+        )
+        return pickings_to_check - dina_physical_qc_passed
+
     def button_validate(self):
         for picking in self:
             company = picking.company_id
             purchase = picking.purchase_id if hasattr(picking, 'purchase_id') and picking.purchase_id else False
             if picking.picking_type_code == 'incoming' and purchase and purchase.dina_qc_needed:
                 if not purchase._dina_incoming_gate_passed():
-                    raise UserError(_('Receipt %s is blocked until physical QC, laboratory testing, incoming food-safety inspection, and the final approver all clear the purchase.') % picking.name)
+                    raise UserError(_('Receipt %s is blocked until every product has a completed physical QC with an Accept or Conditional Acceptance decision.') % picking.name)
                 wh = picking.picking_type_id.warehouse_id
                 for move in picking.move_ids:
                     order_line = move.purchase_line_id or purchase.order_line.filtered(lambda line: line.product_id == move.product_id)[:1]

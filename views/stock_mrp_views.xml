@@ -82,6 +82,19 @@
         </field>
     </record>
 
+    <!-- DINA incoming receipts use the incoming QC workflow, so hide the
+         generic Odoo Quality Checks action on receipts. -->
+    <record id="view_picking_form_hide_generic_quality_check_on_receipts" model="ir.ui.view">
+        <field name="name">stock.picking.form.hide.generic.quality.check.on.receipts</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="quality_control.stock_picking_view_form_inherit_quality"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='check_quality']" position="attributes">
+                <attribute name="invisible">picking_type_code == 'incoming' or not quality_check_todo or state in ('done', 'cancel')</attribute>
+            </xpath>
+        </field>
+    </record>
+
     <!-- ============================================================ -->
     <!-- MRP PRODUCTION EXTENSIONS                                    -->
     <!-- ============================================================ -->

@@ -10,5 +10,14 @@
             <field name="interval_type">days</field>
             <field name="active">True</field>
         </record>
+        <record id="ir_cron_she_preventive_maintenance" model="ir.cron">
+            <field name="name">DINA SHE: Schedule Safety Equipment Preventive Maintenance</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_schedule_she_preventive_maintenance()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
     </data>
 </odoo>

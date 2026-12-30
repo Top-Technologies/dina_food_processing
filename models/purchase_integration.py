@@ -248,10 +248,33 @@ class PurchaseOrder(models.Model):
             po.write({'dina_qc_approval_request_id': request.id})
 
     def _dina_incoming_gate_passed(self):
+        """Receipt release is based on completed physical QC for every stock line.
+
+        Laboratory, food-safety, and approval checks may continue on the
+        purchase order, but they do not hold the incoming receipt gate.
+        Conditional acceptance is allowed here; button_validate still enforces
+        the conditional location and linked concession requirements.
+        """
         self.ensure_one()
         po = self.sudo()
-        po._compute_gate_clearance_results()
-        return po.dina_gate_clearance_status in ('cleared', 'conditional')
+        lines = po.order_line.filtered(
+            lambda line: line.product_id and line.product_id.type != 'service' and line.product_qty > 0
+        )
+        if not lines:
+            return False
+
+        for line in lines:
+            physical = po.dina_qc_ids.filtered(
+                lambda inspection: inspection.purchase_line_id == line
+                and inspection.inspection_type in ('incoming', 'incoming_physical')
+            )[:1]
+            if not physical or physical.state != 'done':
+                return False
+            if (physical.decision_incoming or physical.decision) not in (
+                'accept', 'release', 'conditional', 'conditional_accept'
+            ):
+                return False
+        return True
 
     def _dina_route_incoming_receipts(self):
         for po in self:

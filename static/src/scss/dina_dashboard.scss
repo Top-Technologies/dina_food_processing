@@ -135,6 +135,24 @@ $dina-border: #e9ecef;
                 }
             }
 
+            .btn_module_guide {
+                background: #ffffff;
+                color: $dina-green;
+                border: 1px solid $dina-green;
+                padding: 8px 14px;
+                border-radius: 6px;
+                font-size: 13px;
+                font-weight: 600;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: background-color 0.15s ease, color 0.15s ease;
+
+                &:hover {
+                    background: $dina-green;
+                    color: #ffffff;
+                }
+            }
+
             .btn_apply_orange {
                 background: $dina-orange;
                 color: #ffffff;

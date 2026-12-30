@@ -26,6 +26,9 @@
                         <span class="date_sep">to</span>
                         <input type="date" class="header_date_input" t-model="state.filters.date_to"/>
                     </div>
+                    <button type="button" class="btn_module_guide" t-on-click="openUserManual" title="Open the full DINA module guide">
+                        <i class="fa fa-book" aria-hidden="true"/> Module Guide
+                    </button>
                     <button class="btn_apply_orange" t-on-click="onApplyFilters">Apply</button>
                 </div>
             </div>

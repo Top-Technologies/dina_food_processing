@@ -48,6 +48,10 @@ export class DinaDashboard extends Component {
         return new Date().toISOString().split('T')[0];
     }
 
+    openUserManual() {
+        window.open('/dina_food_processing/static/description/user_manual.docx', '_blank', 'noopener');
+    }
+
     get dashboardKey() {
         let key = this.props.action?.params?.dashboard;
         if (!key && this.props.action?.context) {
